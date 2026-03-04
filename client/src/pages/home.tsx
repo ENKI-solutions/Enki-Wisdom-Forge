@@ -110,15 +110,15 @@ export default function Home() {
           </div>
 
           <h1
-            className="text-[#f5f0e8] text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight mb-6"
+            className="text-[#FAD6A5] text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight mb-6"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             data-testid="heading-hero"
           >
             AI built on wisdom.<br />
-            <span className="text-[#0066ff]">Results built for humans.</span>
+            <span className="text-[#7FFFD4]">Results built for humans.</span>
           </h1>
 
-          <p className="text-[#f5f0e8]/60 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto mb-10" data-testid="text-hero-sub">
+          <p className="text-[#FAD6A5]/60 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto mb-10" data-testid="text-hero-sub">
             You build the world. We handle the tech. Enki Solutions helps trades businesses and small companies use AI to win more work, follow up faster, and grow without the chaos.
           </p>
 
@@ -126,7 +126,7 @@ export default function Home() {
             <Button
               asChild
               size="lg"
-              className="bg-[#0066ff] text-white font-semibold px-8 rounded-md"
+              className="bg-[#7FFFD4] text-[#111111] font-semibold px-8 rounded-md"
               data-testid="button-hero-book-call"
             >
               <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
@@ -137,7 +137,7 @@ export default function Home() {
               asChild
               variant="outline"
               size="lg"
-              className="border-white/20 text-[#f5f0e8] bg-transparent font-semibold px-8 rounded-md"
+              className="border-white/20 text-[#FAD6A5] bg-transparent font-semibold px-8 rounded-md"
               data-testid="button-hero-services"
             >
               <Link href="/services">
@@ -149,8 +149,8 @@ export default function Home() {
           <div className="mt-16 flex flex-wrap justify-center gap-x-8 gap-y-3">
             {["CRM Automation", "AI Voice Agents", "Digital Marketing", "Website Builds"].map((tag) => (
               <div key={tag} className="flex items-center gap-2" data-testid={`tag-${tag.toLowerCase().replace(/ /g, '-')}`}>
-                <CheckCircle size={14} className="text-[#0066ff]" />
-                <span className="text-[#f5f0e8]/40 text-sm">{tag}</span>
+                <CheckCircle size={14} className="text-[#7FFFD4]" />
+                <span className="text-[#FAD6A5]/40 text-sm">{tag}</span>
               </div>
             ))}
           </div>
@@ -166,12 +166,12 @@ export default function Home() {
       <section className="py-28 px-6" data-testid="section-pain">
         <div className="max-w-4xl mx-auto">
           <RevealSection>
-            <p className="text-[#0066ff] text-sm font-semibold uppercase tracking-widest mb-6">Sound familiar?</p>
+            <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-6">Sound familiar?</p>
           </RevealSection>
 
           <RevealSection delay={100}>
             <h2
-              className="text-[#f5f0e8] text-4xl sm:text-5xl font-bold leading-tight mb-10"
+              className="text-[#FAD6A5] text-4xl sm:text-5xl font-bold leading-tight mb-10"
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               data-testid="heading-pain"
             >
@@ -182,13 +182,13 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <RevealSection delay={150}>
               <div className="space-y-6">
-                <p className="text-[#f5f0e8]/70 text-lg leading-relaxed">
+                <p className="text-[#FAD6A5]/70 text-lg leading-relaxed">
                   You've heard about it. Maybe tried something. But nothing stuck. Your team is still buried in repetitive work. Leads still fall through the cracks. Marketing still feels out of reach.
                 </p>
-                <p className="text-[#f5f0e8]/70 text-lg leading-relaxed">
+                <p className="text-[#FAD6A5]/70 text-lg leading-relaxed">
                   Meanwhile, you're spending your evenings on admin instead of with your family. Answering the same questions over and over. Chasing down estimates that never turned into jobs.
                 </p>
-                <p className="text-[#f5f0e8] text-lg leading-relaxed font-medium">
+                <p className="text-[#FAD6A5] text-lg leading-relaxed font-medium">
                   You're not behind. You're just stuck where everyone gets stuck.
                 </p>
               </div>
@@ -209,8 +209,8 @@ export default function Home() {
                     className="flex items-start gap-3 p-4 bg-white/[0.03] border border-white/[0.06] rounded-md"
                     data-testid={`pain-item-${i}`}
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0066ff]/60 mt-2 flex-shrink-0" />
-                    <span className="text-[#f5f0e8]/60 text-sm leading-relaxed">{pain}</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#7FFFD4]/60 mt-2 flex-shrink-0" />
+                    <span className="text-[#FAD6A5]/60 text-sm leading-relaxed">{pain}</span>
                   </div>
                 ))}
               </div>
@@ -219,7 +219,7 @@ export default function Home() {
 
           <RevealSection delay={250}>
             <div className="mt-14 pt-10 border-t border-white/[0.06]">
-              <p className="text-[#f5f0e8] text-xl sm:text-2xl font-semibold leading-relaxed max-w-3xl">
+              <p className="text-[#FAD6A5] text-xl sm:text-2xl font-semibold leading-relaxed max-w-3xl">
                 That's why Enki Solutions exists — to close that gap between where you are and where AI can take you.
               </p>
             </div>
@@ -233,25 +233,25 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
             <div className="lg:col-span-3">
               <RevealSection>
-                <p className="text-[#0066ff] text-sm font-semibold uppercase tracking-widest mb-5">About Enki Solutions</p>
+                <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-5">About Enki Solutions</p>
                 <h2
-                  className="text-[#f5f0e8] text-4xl sm:text-5xl font-bold leading-tight mb-8"
+                  className="text-[#FAD6A5] text-4xl sm:text-5xl font-bold leading-tight mb-8"
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                   data-testid="heading-about"
                 >
                   Built on creativity<br />and wisdom.
                 </h2>
                 <div className="space-y-5">
-                  <p className="text-[#f5f0e8]/70 text-lg leading-relaxed">
+                  <p className="text-[#FAD6A5]/70 text-lg leading-relaxed">
                     Enki is the ancient Sumerian god of creation and wisdom — a builder who believed that knowledge should be used to help people flourish. That's not just a name. It's a philosophy.
                   </p>
-                  <p className="text-[#f5f0e8]/70 text-base leading-relaxed">
+                  <p className="text-[#FAD6A5]/70 text-base leading-relaxed">
                     We believe AI should serve people, not replace them. The goal isn't to automate away the human element — it's to give you back the time and energy to do what you do best, and let the machines handle the rest.
                   </p>
-                  <p className="text-[#f5f0e8]/70 text-base leading-relaxed">
+                  <p className="text-[#FAD6A5]/70 text-base leading-relaxed">
                     My name is Benjamin Rytting. I founded Enki Solutions because I kept seeing the same problem: small business owners who were good at their craft but drowning in the operational side. The tools to fix that exist. Most people just need a trusted guide to actually use them.
                   </p>
-                  <p className="text-[#f5f0e8] text-base leading-relaxed font-medium">
+                  <p className="text-[#FAD6A5] text-base leading-relaxed font-medium">
                     That's what I do. No jargon. No hype. Just practical AI that fits your business and actually works.
                   </p>
                 </div>
@@ -268,10 +268,10 @@ export default function Home() {
                   ].map((value, i) => (
                     <div key={i} className="p-5 bg-white/[0.03] border border-white/[0.07] rounded-md" data-testid={`value-card-${i}`}>
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="w-2 h-2 rounded-full bg-[#0066ff]" />
-                        <p className="text-[#f5f0e8] text-sm font-semibold">{value.label}</p>
+                        <span className="w-2 h-2 rounded-full bg-[#7FFFD4]" />
+                        <p className="text-[#FAD6A5] text-sm font-semibold">{value.label}</p>
                       </div>
-                      <p className="text-[#f5f0e8]/50 text-sm leading-relaxed">{value.desc}</p>
+                      <p className="text-[#FAD6A5]/50 text-sm leading-relaxed">{value.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -286,9 +286,9 @@ export default function Home() {
         <div className="max-w-6xl mx-auto">
           <RevealSection>
             <div className="text-center mb-16">
-              <p className="text-[#0066ff] text-sm font-semibold uppercase tracking-widest mb-4">What We Do</p>
+              <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-4">What We Do</p>
               <h2
-                className="text-[#f5f0e8] text-4xl sm:text-5xl font-bold leading-tight"
+                className="text-[#FAD6A5] text-4xl sm:text-5xl font-bold leading-tight"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 data-testid="heading-services"
               >
@@ -304,17 +304,17 @@ export default function Home() {
                   className="group p-7 bg-white/[0.025] border border-white/[0.07] rounded-md hover-elevate transition-all duration-300"
                   data-testid={`service-card-${i}`}
                 >
-                  <div className="w-10 h-10 bg-[#0066ff]/10 rounded-md flex items-center justify-center mb-5">
+                  <div className="w-10 h-10 bg-[#7FFFD4]/10 rounded-md flex items-center justify-center mb-5">
                     {service.icon}
                   </div>
-                  <h3 className="text-[#f5f0e8] text-lg font-semibold mb-3" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                  <h3 className="text-[#FAD6A5] text-lg font-semibold mb-3" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
                     {service.title}
                   </h3>
-                  <p className="text-[#f5f0e8]/55 text-sm leading-relaxed mb-5">
+                  <p className="text-[#FAD6A5]/55 text-sm leading-relaxed mb-5">
                     {service.description}
                   </p>
                   <Link href={service.href} data-testid={`link-service-learn-more-${i}`}>
-                    <span className="text-[#0066ff] text-sm font-medium hover:text-[#3385ff] transition-colors cursor-pointer inline-flex items-center gap-1">
+                    <span className="text-[#7FFFD4] text-sm font-medium hover:text-[#afffec] transition-colors cursor-pointer inline-flex items-center gap-1">
                       Learn more <ArrowRight size={14} />
                     </span>
                   </Link>
@@ -328,7 +328,7 @@ export default function Home() {
               <Button
                 asChild
                 variant="outline"
-                className="border-white/20 text-[#f5f0e8] bg-transparent font-semibold px-8 rounded-md"
+                className="border-white/20 text-[#FAD6A5] bg-transparent font-semibold px-8 rounded-md"
                 data-testid="button-view-all-services"
               >
                 <Link href="/services">View All Services</Link>
@@ -342,25 +342,25 @@ export default function Home() {
       <section className="py-16 px-6" data-testid="section-fourth-wall">
         <div className="max-w-6xl mx-auto">
           <RevealSection>
-            <div className="relative p-8 sm:p-12 bg-[#0066ff]/[0.07] border border-[#0066ff]/25 rounded-md overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#0066ff]/5 rounded-full blur-[60px] pointer-events-none" />
+            <div className="relative p-8 sm:p-12 bg-[#7FFFD4]/[0.07] border border-[#7FFFD4]/25 rounded-md overflow-hidden">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[#7FFFD4]/5 rounded-full blur-[60px] pointer-events-none" />
               <div className="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                 <div className="max-w-xl">
-                  <p className="text-[#0066ff] text-xs font-semibold uppercase tracking-widest mb-3">Meta moment</p>
+                  <p className="text-[#7FFFD4] text-xs font-semibold uppercase tracking-widest mb-3">Meta moment</p>
                   <h3
-                    className="text-[#f5f0e8] text-2xl sm:text-3xl font-bold mb-3"
+                    className="text-[#FAD6A5] text-2xl sm:text-3xl font-bold mb-3"
                     style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                     data-testid="heading-fourth-wall"
                   >
                     Want a website like this one?
                   </h3>
-                  <p className="text-[#f5f0e8]/60 text-base leading-relaxed">
+                  <p className="text-[#FAD6A5]/60 text-base leading-relaxed">
                     Building fast, professional, conversion-focused websites for businesses like yours is one of our core services. What you're looking at right now? That's exactly the kind of work we do.
                   </p>
                 </div>
                 <Button
                   asChild
-                  className="bg-[#0066ff] text-white font-semibold px-7 flex-shrink-0 rounded-md"
+                  className="bg-[#7FFFD4] text-[#111111] font-semibold px-7 flex-shrink-0 rounded-md"
                   data-testid="button-fourth-wall-contact"
                 >
                   <Link href="/contact">Let's Build Yours</Link>
@@ -375,18 +375,18 @@ export default function Home() {
       <section className="py-28 px-6 bg-[#0d0d0d]" data-testid="section-social-proof">
         <div className="max-w-4xl mx-auto text-center">
           <RevealSection>
-            <div className="inline-flex items-center gap-2 bg-[#0066ff]/10 border border-[#0066ff]/20 rounded-full px-4 py-1.5 mb-8">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0066ff] inline-block" />
-              <span className="text-[#0066ff] text-xs font-semibold tracking-wide uppercase">Early Access</span>
+            <div className="inline-flex items-center gap-2 bg-[#7FFFD4]/10 border border-[#7FFFD4]/20 rounded-full px-4 py-1.5 mb-8">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7FFFD4] inline-block" />
+              <span className="text-[#7FFFD4] text-xs font-semibold tracking-wide uppercase">Early Access</span>
             </div>
             <h2
-              className="text-[#f5f0e8] text-4xl sm:text-5xl font-bold mb-6"
+              className="text-[#FAD6A5] text-4xl sm:text-5xl font-bold mb-6"
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               data-testid="heading-social-proof"
             >
               Currently accepting<br />founding clients.
             </h2>
-            <p className="text-[#f5f0e8]/60 text-lg leading-relaxed max-w-2xl mx-auto mb-12">
+            <p className="text-[#FAD6A5]/60 text-lg leading-relaxed max-w-2xl mx-auto mb-12">
               Be among the first businesses to experience Enki Solutions. Founding clients receive personal attention, priority scheduling, and partnership pricing as we build something great together.
             </p>
           </RevealSection>
@@ -400,13 +400,13 @@ export default function Home() {
               <RevealSection key={i} delay={i * 80}>
                 <div className="p-6 bg-white/[0.03] border border-white/[0.07] rounded-md" data-testid={`stat-card-${i}`}>
                   <p
-                    className="text-[#0066ff] text-3xl font-bold mb-2"
+                    className="text-[#7FFFD4] text-3xl font-bold mb-2"
                     style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                     data-testid={`stat-value-${i}`}
                   >
                     {item.stat}
                   </p>
-                  <p className="text-[#f5f0e8]/50 text-sm">{item.label}</p>
+                  <p className="text-[#FAD6A5]/50 text-sm">{item.label}</p>
                 </div>
               </RevealSection>
             ))}
@@ -414,10 +414,10 @@ export default function Home() {
 
           <RevealSection delay={200}>
             <div className="p-8 bg-white/[0.02] border border-white/[0.06] rounded-md italic">
-              <p className="text-[#f5f0e8]/50 text-base leading-relaxed mb-3">
+              <p className="text-[#FAD6A5]/50 text-base leading-relaxed mb-3">
                 "Testimonials from founding clients coming soon. If you'd like to be featured here, reach out — we'd love to earn that spot."
               </p>
-              <p className="text-[#f5f0e8]/30 text-sm">— Enki Solutions</p>
+              <p className="text-[#FAD6A5]/30 text-sm">— Enki Solutions</p>
             </div>
           </RevealSection>
         </div>
@@ -428,9 +428,9 @@ export default function Home() {
         <div className="max-w-3xl mx-auto">
           <RevealSection>
             <div className="text-center mb-14">
-              <p className="text-[#0066ff] text-sm font-semibold uppercase tracking-widest mb-4">Common Questions</p>
+              <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-4">Common Questions</p>
               <h2
-                className="text-[#f5f0e8] text-4xl sm:text-5xl font-bold"
+                className="text-[#FAD6A5] text-4xl sm:text-5xl font-bold"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 data-testid="heading-faq"
               >
@@ -451,15 +451,15 @@ export default function Home() {
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
                     data-testid={`button-faq-${i}`}
                   >
-                    <span className="text-[#f5f0e8] font-medium text-sm leading-relaxed pr-4">{faq.q}</span>
+                    <span className="text-[#FAD6A5] font-medium text-sm leading-relaxed pr-4">{faq.q}</span>
                     <ChevronDown
                       size={16}
-                      className={`text-[#0066ff] flex-shrink-0 mt-0.5 transition-transform duration-200 ${openFaq === i ? "rotate-180" : ""}`}
+                      className={`text-[#7FFFD4] flex-shrink-0 mt-0.5 transition-transform duration-200 ${openFaq === i ? "rotate-180" : ""}`}
                     />
                   </button>
                   {openFaq === i && (
                     <div className="px-6 pb-6 pt-0 bg-white/[0.015]" data-testid={`faq-answer-${i}`}>
-                      <p className="text-[#f5f0e8]/60 text-sm leading-relaxed border-t border-white/[0.05] pt-5">
+                      <p className="text-[#FAD6A5]/60 text-sm leading-relaxed border-t border-white/[0.05] pt-5">
                         {faq.a}
                       </p>
                     </div>
@@ -476,27 +476,27 @@ export default function Home() {
         <div className="max-w-3xl mx-auto text-center">
           <RevealSection>
             <h2
-              className="text-[#f5f0e8] text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6"
+              className="text-[#FAD6A5] text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6"
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               data-testid="heading-final-cta"
             >
               Stop surviving the AI revolution.<br />
-              <span className="text-[#0066ff]">Start leading it.</span>
+              <span className="text-[#7FFFD4]">Start leading it.</span>
             </h2>
-            <p className="text-[#f5f0e8]/60 text-lg leading-relaxed mb-10 max-w-xl mx-auto">
+            <p className="text-[#FAD6A5]/60 text-lg leading-relaxed mb-10 max-w-xl mx-auto">
               The first conversation is free. No pitch, no pressure. Just a straightforward conversation about your business and whether we can help.
             </p>
             <Button
               asChild
               size="lg"
-              className="bg-[#0066ff] text-white font-semibold px-10 rounded-md text-base"
+              className="bg-[#7FFFD4] text-[#111111] font-semibold px-10 rounded-md text-base"
               data-testid="button-final-cta"
             >
               <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
                 Book Your Free Call <ArrowRight size={16} className="ml-2" />
               </a>
             </Button>
-            <p className="mt-4 text-[#f5f0e8]/30 text-xs">No commitment. No pressure. Just a conversation.</p>
+            <p className="mt-4 text-[#FAD6A5]/30 text-xs">No commitment. No pressure. Just a conversation.</p>
           </RevealSection>
         </div>
       </section>

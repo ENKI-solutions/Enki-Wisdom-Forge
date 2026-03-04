@@ -49,19 +49,19 @@ export default function Nav() {
                   <polygon
                     points="16,2 30,26 2,26"
                     fill="none"
-                    stroke="#0066ff"
+                    stroke="#7FFFD4"
                     strokeWidth="2"
                     strokeLinejoin="round"
                   />
                   <polygon
                     points="16,9 24,23 8,23"
-                    fill="#0066ff"
+                    fill="#7FFFD4"
                     opacity="0.25"
                   />
-                  <circle cx="16" cy="16" r="2.5" fill="#0066ff" />
+                  <circle cx="16" cy="16" r="2.5" fill="#7FFFD4" />
                 </svg>
               </div>
-              <span className="text-[#f5f0e8] font-semibold text-lg tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+              <span className="text-[#FAD6A5] font-semibold text-lg tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
                 Enki Solutions
               </span>
             </div>
@@ -74,8 +74,8 @@ export default function Nav() {
                 <span
                   className={`px-4 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer ${
                     isActive(link.href)
-                      ? "text-[#f5f0e8]"
-                      : "text-[#f5f0e8]/60 hover:text-[#f5f0e8]"
+                      ? "text-[#FAD6A5]"
+                      : "text-[#FAD6A5]/60 hover:text-[#FAD6A5]"
                   }`}
                 >
                   {link.label}
@@ -85,7 +85,7 @@ export default function Nav() {
             <div className="ml-4">
               <Button
                 asChild
-                className="bg-[#0066ff] text-white font-semibold px-5 rounded-md"
+                className="bg-[#7FFFD4] text-[#111111] font-semibold px-5 rounded-md"
                 data-testid="button-nav-book-call"
               >
                 <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
@@ -97,7 +97,7 @@ export default function Nav() {
 
           {/* Mobile menu button */}
           <button
-            className="lg:hidden text-[#f5f0e8] p-2"
+            className="lg:hidden text-[#FAD6A5] p-2"
             onClick={() => setMobileOpen(!mobileOpen)}
             data-testid="button-mobile-menu"
             aria-label="Toggle menu"
@@ -119,8 +119,8 @@ export default function Nav() {
                 <span
                   className={`block px-4 py-3 rounded-md text-sm font-medium transition-colors cursor-pointer ${
                     isActive(link.href)
-                      ? "text-[#f5f0e8] bg-white/5"
-                      : "text-[#f5f0e8]/60"
+                      ? "text-[#FAD6A5] bg-white/5"
+                      : "text-[#FAD6A5]/60"
                   }`}
                 >
                   {link.label}
@@ -130,7 +130,7 @@ export default function Nav() {
             <div className="pt-2 pb-2">
               <Button
                 asChild
-                className="w-full bg-[#0066ff] text-white font-semibold rounded-md"
+                className="w-full bg-[#7FFFD4] text-[#111111] font-semibold rounded-md"
                 data-testid="button-mobile-book-call"
               >
                 <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">

@@ -37,7 +37,7 @@ function RevealSection({ children, className = "", delay = 0 }: { children: Reac
 const services = [
   {
     id: "crm",
-    icon: <Users size={28} className="text-[#0066ff]" />,
+    icon: <Users size={28} className="text-[#7FFFD4]" />,
     tag: "Most popular",
     title: "CRM Setup & Automation",
     headline: "Never lose another lead.",
@@ -53,7 +53,7 @@ const services = [
   },
   {
     id: "marketing",
-    icon: <BarChart3 size={28} className="text-[#0066ff]" />,
+    icon: <BarChart3 size={28} className="text-[#7FFFD4]" />,
     tag: "High impact",
     title: "Ads & Social Media Marketing Automation",
     headline: "Put your business where your customers are.",
@@ -69,7 +69,7 @@ const services = [
   },
   {
     id: "voice",
-    icon: <Phone size={28} className="text-[#0066ff]" />,
+    icon: <Phone size={28} className="text-[#7FFFD4]" />,
     tag: "New",
     title: "AI Voice Agents",
     headline: "Answer every call, even at 2am.",
@@ -85,7 +85,7 @@ const services = [
   },
   {
     id: "websites",
-    icon: <Globe size={28} className="text-[#0066ff]" />,
+    icon: <Globe size={28} className="text-[#7FFFD4]" />,
     tag: null,
     title: "Website Builds",
     headline: "Your business deserves a home online.",
@@ -101,7 +101,7 @@ const services = [
   },
   {
     id: "consulting",
-    icon: <Settings size={28} className="text-[#0066ff]" />,
+    icon: <Settings size={28} className="text-[#7FFFD4]" />,
     tag: null,
     title: "General AI Consulting & Automations",
     headline: "Find the hours you didn't know you were losing.",
@@ -125,15 +125,15 @@ export default function Services() {
       {/* Hero */}
       <section className="pt-40 pb-20 px-6 text-center" data-testid="section-services-hero">
         <div className="max-w-3xl mx-auto">
-          <p className="text-[#0066ff] text-sm font-semibold uppercase tracking-widest mb-5">Our Services</p>
+          <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-5">Our Services</p>
           <h1
-            className="text-[#f5f0e8] text-5xl sm:text-6xl font-bold leading-tight mb-6"
+            className="text-[#FAD6A5] text-5xl sm:text-6xl font-bold leading-tight mb-6"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             data-testid="heading-services-hero"
           >
             Everything your business needs to win with AI.
           </h1>
-          <p className="text-[#f5f0e8]/60 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
+          <p className="text-[#FAD6A5]/60 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
             We focus on the services that deliver the clearest, fastest ROI for small businesses in trades industries — then build them with the craft they deserve.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
@@ -141,7 +141,7 @@ export default function Services() {
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="px-4 py-1.5 bg-white/[0.04] border border-white/[0.08] rounded-full text-[#f5f0e8]/50 text-xs font-medium hover:text-[#f5f0e8] hover:border-white/20 transition-colors"
+                className="px-4 py-1.5 bg-white/[0.04] border border-white/[0.08] rounded-full text-[#FAD6A5]/50 text-xs font-medium hover:text-[#FAD6A5] hover:border-white/20 transition-colors"
                 data-testid={`link-jump-${s.id}`}
               >
                 {s.title}
@@ -164,27 +164,27 @@ export default function Services() {
               <RevealSection>
                 <div>
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="w-12 h-12 bg-[#0066ff]/10 rounded-md flex items-center justify-center">
+                    <div className="w-12 h-12 bg-[#7FFFD4]/10 rounded-md flex items-center justify-center">
                       {service.icon}
                     </div>
                     {service.tag && (
-                      <span className="px-3 py-1 bg-[#0066ff]/10 border border-[#0066ff]/20 rounded-full text-[#0066ff] text-xs font-semibold">
+                      <span className="px-3 py-1 bg-[#7FFFD4]/10 border border-[#7FFFD4]/20 rounded-full text-[#7FFFD4] text-xs font-semibold">
                         {service.tag}
                       </span>
                     )}
                   </div>
-                  <p className="text-[#0066ff] text-xs font-semibold uppercase tracking-widest mb-3">{service.title}</p>
+                  <p className="text-[#7FFFD4] text-xs font-semibold uppercase tracking-widest mb-3">{service.title}</p>
                   <h2
-                    className="text-[#f5f0e8] text-3xl sm:text-4xl font-bold mb-5"
+                    className="text-[#FAD6A5] text-3xl sm:text-4xl font-bold mb-5"
                     style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                     data-testid={`heading-service-${service.id}`}
                   >
                     {service.headline}
                   </h2>
-                  <p className="text-[#f5f0e8]/70 text-base leading-relaxed mb-5">
+                  <p className="text-[#FAD6A5]/70 text-base leading-relaxed mb-5">
                     {service.description}
                   </p>
-                  <p className="text-[#f5f0e8]/60 text-sm leading-relaxed">
+                  <p className="text-[#FAD6A5]/60 text-sm leading-relaxed">
                     {service.body}
                   </p>
                 </div>
@@ -192,19 +192,19 @@ export default function Services() {
 
               <RevealSection delay={100}>
                 <div className="p-7 bg-white/[0.025] border border-white/[0.07] rounded-md">
-                  <p className="text-[#f5f0e8]/40 text-xs font-semibold uppercase tracking-widest mb-5">What you get</p>
+                  <p className="text-[#FAD6A5]/40 text-xs font-semibold uppercase tracking-widest mb-5">What you get</p>
                   <ul className="space-y-4">
                     {service.outcomes.map((outcome, j) => (
                       <li key={j} className="flex items-start gap-3" data-testid={`outcome-${service.id}-${j}`}>
-                        <CheckCircle size={15} className="text-[#0066ff] flex-shrink-0 mt-0.5" />
-                        <span className="text-[#f5f0e8]/65 text-sm leading-relaxed">{outcome}</span>
+                        <CheckCircle size={15} className="text-[#7FFFD4] flex-shrink-0 mt-0.5" />
+                        <span className="text-[#FAD6A5]/65 text-sm leading-relaxed">{outcome}</span>
                       </li>
                     ))}
                   </ul>
                   <div className="mt-8 pt-6 border-t border-white/[0.06]">
                     <Button
                       asChild
-                      className="w-full bg-[#0066ff] text-white font-semibold rounded-md"
+                      className="w-full bg-[#7FFFD4] text-[#111111] font-semibold rounded-md"
                       data-testid={`button-service-cta-${service.id}`}
                     >
                       <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
@@ -223,22 +223,22 @@ export default function Services() {
       <section className="py-20 px-6" data-testid="section-tools">
         <div className="max-w-4xl mx-auto text-center">
           <RevealSection>
-            <p className="text-[#0066ff] text-sm font-semibold uppercase tracking-widest mb-4">Tools We Use</p>
+            <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-4">Tools We Use</p>
             <h2
-              className="text-[#f5f0e8] text-3xl font-bold mb-5"
+              className="text-[#FAD6A5] text-3xl font-bold mb-5"
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               data-testid="heading-tools"
             >
               The right tool for the right job.
             </h2>
-            <p className="text-[#f5f0e8]/55 text-base leading-relaxed mb-10 max-w-xl mx-auto">
+            <p className="text-[#FAD6A5]/55 text-base leading-relaxed mb-10 max-w-xl mx-auto">
               We're not wedded to any single platform. We choose based on what actually fits your business.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               {["Go High Level", "n8n", "Replit", "OpenAI", "Make.com", "Zapier", "Twilio", "Google Ads", "Meta Ads"].map((tool) => (
                 <span
                   key={tool}
-                  className="px-4 py-2 bg-white/[0.04] border border-white/[0.08] rounded-md text-[#f5f0e8]/50 text-sm font-medium"
+                  className="px-4 py-2 bg-white/[0.04] border border-white/[0.08] rounded-md text-[#FAD6A5]/50 text-sm font-medium"
                   data-testid={`tool-badge-${tool.toLowerCase().replace(/ /g, '-')}`}
                 >
                   {tool}
@@ -254,20 +254,20 @@ export default function Services() {
         <div className="max-w-2xl mx-auto text-center">
           <RevealSection>
             <h2
-              className="text-[#f5f0e8] text-4xl sm:text-5xl font-bold mb-5"
+              className="text-[#FAD6A5] text-4xl sm:text-5xl font-bold mb-5"
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               data-testid="heading-services-cta"
             >
               Not sure where to start?
             </h2>
-            <p className="text-[#f5f0e8]/60 text-lg leading-relaxed mb-8">
+            <p className="text-[#FAD6A5]/60 text-lg leading-relaxed mb-8">
               That's what the free call is for. We'll listen, ask the right questions, and tell you honestly which service would have the most impact on your business.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 asChild
                 size="lg"
-                className="bg-[#0066ff] text-white font-semibold px-8 rounded-md"
+                className="bg-[#7FFFD4] text-[#111111] font-semibold px-8 rounded-md"
                 data-testid="button-services-book-call"
               >
                 <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
@@ -278,7 +278,7 @@ export default function Services() {
                 asChild
                 variant="outline"
                 size="lg"
-                className="border-white/20 text-[#f5f0e8] bg-transparent font-semibold px-8 rounded-md"
+                className="border-white/20 text-[#FAD6A5] bg-transparent font-semibold px-8 rounded-md"
                 data-testid="button-services-contact"
               >
                 <Link href="/contact">Send a Message</Link>

@@ -19,30 +19,30 @@ export default function Blog() {
 
       <section className="pt-40 pb-32 px-6" data-testid="section-blog-hero">
         <div className="max-w-3xl mx-auto text-center">
-          <div className="w-14 h-14 bg-[#0066ff]/10 rounded-md flex items-center justify-center mx-auto mb-8">
-            <BookOpen size={24} className="text-[#0066ff]" />
+          <div className="w-14 h-14 bg-[#7FFFD4]/10 rounded-md flex items-center justify-center mx-auto mb-8">
+            <BookOpen size={24} className="text-[#7FFFD4]" />
           </div>
-          <p className="text-[#0066ff] text-sm font-semibold uppercase tracking-widest mb-5">Blog</p>
+          <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-5">Blog</p>
           <h1
-            className="text-[#f5f0e8] text-5xl sm:text-6xl font-bold leading-tight mb-6"
+            className="text-[#FAD6A5] text-5xl sm:text-6xl font-bold leading-tight mb-6"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             data-testid="heading-blog"
           >
             Practical AI.<br />Plain language.
           </h1>
-          <p className="text-[#f5f0e8]/60 text-lg leading-relaxed max-w-xl mx-auto mb-12">
+          <p className="text-[#FAD6A5]/60 text-lg leading-relaxed max-w-xl mx-auto mb-12">
             Insights, guides, and honest takes on how small businesses can use AI to grow — written for people who build things, not people who talk about building things.
           </p>
 
           <div className="inline-flex items-center gap-3 bg-white/[0.04] border border-white/[0.08] rounded-full px-5 py-2.5 mb-12">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0066ff] animate-pulse inline-block" />
-            <span className="text-[#f5f0e8]/50 text-sm">First post coming soon</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#7FFFD4] animate-pulse inline-block" />
+            <span className="text-[#FAD6A5]/50 text-sm">First post coming soon</span>
           </div>
         </div>
 
         {/* Upcoming topics */}
         <div className="max-w-2xl mx-auto">
-          <p className="text-[#f5f0e8]/30 text-xs font-semibold uppercase tracking-widest text-center mb-6">Topics on the way</p>
+          <p className="text-[#FAD6A5]/30 text-xs font-semibold uppercase tracking-widest text-center mb-6">Topics on the way</p>
           <div className="space-y-3">
             {upcomingTopics.map((topic, i) => (
               <div
@@ -50,10 +50,10 @@ export default function Blog() {
                 className="flex items-center gap-4 p-4 bg-white/[0.02] border border-white/[0.05] rounded-md"
                 data-testid={`upcoming-topic-${i}`}
               >
-                <span className="text-[#0066ff]/40 text-xs font-mono tabular-nums w-5 flex-shrink-0">
+                <span className="text-[#7FFFD4]/40 text-xs font-mono tabular-nums w-5 flex-shrink-0">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="text-[#f5f0e8]/40 text-sm leading-relaxed">{topic}</span>
+                <span className="text-[#FAD6A5]/40 text-sm leading-relaxed">{topic}</span>
               </div>
             ))}
           </div>
@@ -61,13 +61,13 @@ export default function Blog() {
 
         {/* CTA */}
         <div className="max-w-lg mx-auto mt-16 text-center">
-          <p className="text-[#f5f0e8]/40 text-sm mb-6">
+          <p className="text-[#FAD6A5]/40 text-sm mb-6">
             Don't want to wait? Let's talk now.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               asChild
-              className="bg-[#0066ff] text-white font-semibold px-7 rounded-md"
+              className="bg-[#7FFFD4] text-[#111111] font-semibold px-7 rounded-md"
               data-testid="button-blog-book-call"
             >
               <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
@@ -77,7 +77,7 @@ export default function Blog() {
             <Button
               asChild
               variant="outline"
-              className="border-white/20 text-[#f5f0e8] bg-transparent font-semibold px-7 rounded-md"
+              className="border-white/20 text-[#FAD6A5] bg-transparent font-semibold px-7 rounded-md"
               data-testid="button-blog-contact"
             >
               <Link href="/contact">
