@@ -1,0 +1,294 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Users, BarChart3, Phone, Globe, Settings, CheckCircle, Zap } from "lucide-react";
+import Nav from "@/components/nav";
+import Footer from "@/components/footer";
+
+function useScrollReveal() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return { ref, visible };
+}
+
+function RevealSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  const { ref, visible } = useScrollReveal();
+  return (
+    <div
+      ref={ref}
+      className={`transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"} ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+}
+
+const services = [
+  {
+    id: "crm",
+    icon: <Users size={28} className="text-[#0066ff]" />,
+    tag: "Most popular",
+    title: "CRM Setup & Automation",
+    headline: "Never lose another lead.",
+    description: "Most trades businesses track jobs in their head, on paper, or in a spreadsheet that hasn't been updated since last quarter. Leads fall through the cracks. Follow-ups don't happen. Good work gets lost because the business side didn't keep up.",
+    body: "We build and automate your entire customer relationship management system using platforms like Go High Level — setting up pipelines, automating follow-up sequences, organizing your contacts, and making sure every lead gets the attention it deserves. Whether it's a text, an email, or a task reminder, the system works for you even when you're on the job.",
+    outcomes: [
+      "Automated follow-up that never forgets",
+      "Clear visibility into every active lead",
+      "Pipelines built around how you actually sell",
+      "Reminders, tasks, and nurture sequences set up for you",
+      "Reports that show you what's working",
+    ],
+  },
+  {
+    id: "marketing",
+    icon: <BarChart3 size={28} className="text-[#0066ff]" />,
+    tag: "High impact",
+    title: "Ads & Social Media Marketing Automation",
+    headline: "Put your business where your customers are.",
+    description: "Most trades businesses get work through word of mouth. That's great — until it isn't. The pipeline dries up, the phone gets quiet, and there's no backup plan. Digital marketing changes that.",
+    body: "We open up a world of lead generation that most trades businesses have never touched. Targeted ad campaigns on Facebook, Instagram, and Google. Automated social media content that keeps you visible. Lead magnets that bring people in. We build the system, manage the setup, and show you what's actually bringing in business.",
+    outcomes: [
+      "Ad campaigns targeted to your local area and trade",
+      "Automated content calendar and social posting",
+      "Landing pages designed to convert",
+      "Lead tracking so you know where customers come from",
+      "Retargeting to bring warm leads back",
+    ],
+  },
+  {
+    id: "voice",
+    icon: <Phone size={28} className="text-[#0066ff]" />,
+    tag: "New",
+    title: "AI Voice Agents",
+    headline: "Answer every call, even at 2am.",
+    description: "Missed calls cost money. A customer calls for a quote, you're on a job, and they move on to the next contractor on the list. It happens dozens of times a month in most trades businesses — and it's almost invisible.",
+    body: "AI voice agents handle incoming calls, qualify leads, schedule callbacks, answer common questions, and follow up with customers automatically. They sound natural, respond instantly, and never have a bad day. You stay in control of conversations that need you — and the system handles everything else.",
+    outcomes: [
+      "24/7 call handling for your business",
+      "Lead qualification and intake without manual work",
+      "Automated scheduling and callback setup",
+      "After-hours coverage with zero overhead",
+      "Custom scripts built around your services",
+    ],
+  },
+  {
+    id: "websites",
+    icon: <Globe size={28} className="text-[#0066ff]" />,
+    tag: null,
+    title: "Website Builds",
+    headline: "Your business deserves a home online.",
+    description: "Your website is often the first thing a potential customer sees. It needs to load fast, look professional, and convince someone in under ten seconds that you're the right call to make. Most trades websites fail this test — and it costs real business.",
+    body: "We build clean, fast, conversion-focused websites that work on every device. No bloated templates, no DIY page builders, no generic design. We handle everything: copywriting, design, development, and launch. (The site you're looking at right now? This is the kind of work we do.)",
+    outcomes: [
+      "Professional design that reflects your trade",
+      "Fast-loading on mobile and desktop",
+      "Clear calls to action that drive inquiries",
+      "SEO basics built in from the start",
+      "Contact forms, booking links, and review integration",
+    ],
+  },
+  {
+    id: "consulting",
+    icon: <Settings size={28} className="text-[#0066ff]" />,
+    tag: null,
+    title: "General AI Consulting & Automations",
+    headline: "Find the hours you didn't know you were losing.",
+    description: "Not every problem needs a big system. Sometimes it's one repetitive task that eats two hours a day. Sometimes it's a reporting process that could run itself. Sometimes you just need someone to look at how your business runs and say: here's what AI can fix.",
+    body: "We dig into your operations, identify the highest-value opportunities for automation, and build targeted solutions using tools like n8n, Go High Level, Replit, and more. No bloated consulting decks. Just practical improvements that save time and reduce cost.",
+    outcomes: [
+      "Process audit to find automation opportunities",
+      "Custom automations for your specific workflows",
+      "Integration between your existing tools",
+      "Training your team to use new systems confidently",
+      "Ongoing support as your needs evolve",
+    ],
+  },
+];
+
+export default function Services() {
+  return (
+    <div className="min-h-screen bg-[#111111]" style={{ fontFamily: "'Inter', sans-serif" }}>
+      <Nav />
+
+      {/* Hero */}
+      <section className="pt-40 pb-20 px-6 text-center" data-testid="section-services-hero">
+        <div className="max-w-3xl mx-auto">
+          <p className="text-[#0066ff] text-sm font-semibold uppercase tracking-widest mb-5">Our Services</p>
+          <h1
+            className="text-[#f5f0e8] text-5xl sm:text-6xl font-bold leading-tight mb-6"
+            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+            data-testid="heading-services-hero"
+          >
+            Everything your business needs to win with AI.
+          </h1>
+          <p className="text-[#f5f0e8]/60 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
+            We focus on the services that deliver the clearest, fastest ROI for small businesses in trades industries — then build them with the craft they deserve.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            {services.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="px-4 py-1.5 bg-white/[0.04] border border-white/[0.08] rounded-full text-[#f5f0e8]/50 text-xs font-medium hover:text-[#f5f0e8] hover:border-white/20 transition-colors"
+                data-testid={`link-jump-${s.id}`}
+              >
+                {s.title}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services List */}
+      {services.map((service, i) => (
+        <section
+          key={service.id}
+          id={service.id}
+          className={`py-24 px-6 ${i % 2 === 1 ? "bg-[#0d0d0d]" : ""}`}
+          data-testid={`section-service-${service.id}`}
+        >
+          <div className="max-w-5xl mx-auto">
+            <div className={`grid grid-cols-1 lg:grid-cols-2 gap-14 items-start ${i % 2 === 1 ? "lg:flex-row-reverse" : ""}`}>
+              <RevealSection>
+                <div>
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-12 h-12 bg-[#0066ff]/10 rounded-md flex items-center justify-center">
+                      {service.icon}
+                    </div>
+                    {service.tag && (
+                      <span className="px-3 py-1 bg-[#0066ff]/10 border border-[#0066ff]/20 rounded-full text-[#0066ff] text-xs font-semibold">
+                        {service.tag}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[#0066ff] text-xs font-semibold uppercase tracking-widest mb-3">{service.title}</p>
+                  <h2
+                    className="text-[#f5f0e8] text-3xl sm:text-4xl font-bold mb-5"
+                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                    data-testid={`heading-service-${service.id}`}
+                  >
+                    {service.headline}
+                  </h2>
+                  <p className="text-[#f5f0e8]/70 text-base leading-relaxed mb-5">
+                    {service.description}
+                  </p>
+                  <p className="text-[#f5f0e8]/60 text-sm leading-relaxed">
+                    {service.body}
+                  </p>
+                </div>
+              </RevealSection>
+
+              <RevealSection delay={100}>
+                <div className="p-7 bg-white/[0.025] border border-white/[0.07] rounded-md">
+                  <p className="text-[#f5f0e8]/40 text-xs font-semibold uppercase tracking-widest mb-5">What you get</p>
+                  <ul className="space-y-4">
+                    {service.outcomes.map((outcome, j) => (
+                      <li key={j} className="flex items-start gap-3" data-testid={`outcome-${service.id}-${j}`}>
+                        <CheckCircle size={15} className="text-[#0066ff] flex-shrink-0 mt-0.5" />
+                        <span className="text-[#f5f0e8]/65 text-sm leading-relaxed">{outcome}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-8 pt-6 border-t border-white/[0.06]">
+                    <Button
+                      asChild
+                      className="w-full bg-[#0066ff] text-white font-semibold rounded-md"
+                      data-testid={`button-service-cta-${service.id}`}
+                    >
+                      <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
+                        Talk About This Service <ArrowRight size={14} className="ml-2" />
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              </RevealSection>
+            </div>
+          </div>
+        </section>
+      ))}
+
+      {/* Consulting Tools Section */}
+      <section className="py-20 px-6" data-testid="section-tools">
+        <div className="max-w-4xl mx-auto text-center">
+          <RevealSection>
+            <p className="text-[#0066ff] text-sm font-semibold uppercase tracking-widest mb-4">Tools We Use</p>
+            <h2
+              className="text-[#f5f0e8] text-3xl font-bold mb-5"
+              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              data-testid="heading-tools"
+            >
+              The right tool for the right job.
+            </h2>
+            <p className="text-[#f5f0e8]/55 text-base leading-relaxed mb-10 max-w-xl mx-auto">
+              We're not wedded to any single platform. We choose based on what actually fits your business.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {["Go High Level", "n8n", "Replit", "OpenAI", "Make.com", "Zapier", "Twilio", "Google Ads", "Meta Ads"].map((tool) => (
+                <span
+                  key={tool}
+                  className="px-4 py-2 bg-white/[0.04] border border-white/[0.08] rounded-md text-[#f5f0e8]/50 text-sm font-medium"
+                  data-testid={`tool-badge-${tool.toLowerCase().replace(/ /g, '-')}`}
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </RevealSection>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-24 px-6 bg-[#0d0d0d]" data-testid="section-services-cta">
+        <div className="max-w-2xl mx-auto text-center">
+          <RevealSection>
+            <h2
+              className="text-[#f5f0e8] text-4xl sm:text-5xl font-bold mb-5"
+              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              data-testid="heading-services-cta"
+            >
+              Not sure where to start?
+            </h2>
+            <p className="text-[#f5f0e8]/60 text-lg leading-relaxed mb-8">
+              That's what the free call is for. We'll listen, ask the right questions, and tell you honestly which service would have the most impact on your business.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button
+                asChild
+                size="lg"
+                className="bg-[#0066ff] text-white font-semibold px-8 rounded-md"
+                data-testid="button-services-book-call"
+              >
+                <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
+                  Book a Free Call
+                </a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="border-white/20 text-[#f5f0e8] bg-transparent font-semibold px-8 rounded-md"
+                data-testid="button-services-contact"
+              >
+                <Link href="/contact">Send a Message</Link>
+              </Button>
+            </div>
+          </RevealSection>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}
