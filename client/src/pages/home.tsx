@@ -105,7 +105,6 @@ export default function Home() {
         />
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#7FFFD4]/[0.06] rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 right-0 h-[300px] bg-gradient-to-t from-[#FAD6A5]/[0.03] to-transparent pointer-events-none" />
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent" />
 
         <div className="relative max-w-6xl mx-auto z-10">
           <div className="inline-flex items-center gap-2 bg-white/[0.05] border border-white/[0.1] rounded-full px-4 py-1.5 mb-8" data-testid="badge-hero">
@@ -119,7 +118,10 @@ export default function Home() {
             data-testid="heading-hero"
           >
             Smarter Tools. Stronger Business.<br />
-            <span className="text-[#7FFFD4]">People Creating the Future.</span>
+            <span className="group relative inline-block">
+              <span className="absolute inset-0 bg-[#7FFFD4]/0 blur-lg transition-all duration-300 group-hover:bg-[#7FFFD4]/20 rounded-full" />
+              <span className="relative">People</span>
+            </span> Creating the Future.
           </h1>
 
           <p className="text-[#FAD6A5]/60 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto mb-10" data-testid="text-hero-sub">
@@ -130,7 +132,7 @@ export default function Home() {
             <Button
               asChild
               size="lg"
-              className="bg-[#7FFFD4] text-[#111111] font-semibold px-8 rounded-md"
+              className="bg-[#7FFFD4] text-[#111111] font-semibold px-8 rounded-md transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-[0_0_20px_rgba(127,255,212,0.4)]"
               data-testid="button-hero-book-call"
             >
               <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
