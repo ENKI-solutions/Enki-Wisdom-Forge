@@ -103,23 +103,23 @@ export default function Home() {
           <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         </div>
 
-        <div className="relative max-w-4xl mx-auto">
+        <div className="relative max-w-6xl mx-auto">
           <div className="inline-flex items-center gap-2 bg-white/[0.05] border border-white/[0.1] rounded-full px-4 py-1.5 mb-8" data-testid="badge-hero">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0066ff] inline-block animate-pulse" />
             <span className="text-[#f5f0e8]/60 text-xs font-medium tracking-wide">Now accepting founding clients</span>
           </div>
 
           <h1
-            className="text-[#FAD6A5] text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight mb-6"
+            className="text-[#FAD6A5] text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight mb-6"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             data-testid="heading-hero"
           >
-            AI built on wisdom.<br />
-            <span className="text-[#7FFFD4]">Results built for humans.</span>
+            Smarter Tools. Stronger Business.<br />
+            <span className="text-[#7FFFD4]">People Creating the Future.</span>
           </h1>
 
           <p className="text-[#FAD6A5]/60 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto mb-10" data-testid="text-hero-sub">
-            You build the world. We handle the tech. Enki Solutions helps trades businesses and small companies use AI to win more work, follow up faster, and grow without the chaos.
+            While you build the world, we handle the tech. Enki Solutions helps companies use AI to win more work, provide elite service, and experience faster growth. We handle the tech. You focus on building a better future.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center" data-testid="cta-hero">

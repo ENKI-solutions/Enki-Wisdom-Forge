@@ -61,9 +61,7 @@ export default function Nav() {
                   <circle cx="16" cy="16" r="2.5" fill="#7FFFD4" />
                 </svg>
               </div>
-              <span className="text-[#FAD6A5] font-semibold text-lg tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-                Enki Solutions
-              </span>
+              <span className="text-[#FAD6A5] font-semibold text-lg tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>ENKI Solutions</span>
             </div>
           </Link>
 
@@ -106,7 +104,6 @@ export default function Nav() {
           </button>
         </div>
       </div>
-
       {/* Mobile Nav Drawer */}
       {mobileOpen && (
         <div
