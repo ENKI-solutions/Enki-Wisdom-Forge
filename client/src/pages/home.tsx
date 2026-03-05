@@ -147,7 +147,7 @@ export default function Home() {
           </div>
 
           <div className="mt-16 flex flex-wrap justify-center gap-x-8 gap-y-3">
-            {["CRM Automation", "AI Voice Agents", "Digital Marketing", "Website Builds"].map((tag) => (
+            {["CRM Automation", "AI Voice Agents", "Digital Marketing"].map((tag) => (
               <div key={tag} className="flex items-center gap-2" data-testid={`tag-${tag.toLowerCase().replace(/ /g, '-')}`}>
                 <CheckCircle size={14} className="text-[#7FFFD4]" />
                 <span className="text-[#FAD6A5]/40 text-sm">{tag}</span>
