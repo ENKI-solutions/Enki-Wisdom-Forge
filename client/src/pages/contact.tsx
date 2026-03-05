@@ -89,8 +89,11 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="pb-28 px-6" data-testid="section-contact-main">
-        <div className="max-w-5xl mx-auto">
+      <section className="relative pb-28 px-6 overflow-hidden" data-testid="section-contact-main">
+        {/* Background gradient */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[#7FFFD4]/[0.015] rounded-full blur-[120px] pointer-events-none" />
+        
+        <div className="max-w-5xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
 
             {/* Left: Info */}

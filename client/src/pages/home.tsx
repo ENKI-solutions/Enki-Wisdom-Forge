@@ -154,8 +154,12 @@ export default function Home() {
       </section>
 
       {/* ─── Pain Point ───────────────────────────────────── */}
-      <section className="py-28 px-6" data-testid="section-pain">
-        <div className="max-w-4xl mx-auto">
+      <section className="relative py-28 px-6 overflow-hidden" data-testid="section-pain">
+        {/* Subtle background element */}
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.05] to-transparent" />
+        <div className="absolute -right-24 top-1/4 w-96 h-96 bg-[#7FFFD4]/[0.02] rounded-full blur-[100px] pointer-events-none" />
+        
+        <div className="max-w-4xl mx-auto relative z-10">
           <RevealSection>
             <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-6">Sound familiar?</p>
           </RevealSection>
@@ -219,8 +223,15 @@ export default function Home() {
       </section>
 
       {/* ─── About / Philosophy ───────────────────────────── */}
-      <section className="py-28 px-6 bg-[#0d0d0d]" data-testid="section-about">
-        <div className="max-w-4xl mx-auto">
+      <section className="relative py-28 px-6 bg-[#0d0d0d] overflow-hidden" data-testid="section-about">
+        {/* Decorative background lines */}
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
+          <div className="absolute top-0 left-1/4 w-px h-full bg-white" />
+          <div className="absolute top-0 left-2/4 w-px h-full bg-white" />
+          <div className="absolute top-0 left-3/4 w-px h-full bg-white" />
+        </div>
+        
+        <div className="max-w-4xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
             <div className="lg:col-span-3">
               <RevealSection>
@@ -273,8 +284,11 @@ export default function Home() {
       </section>
 
       {/* ─── Services Overview ────────────────────────────── */}
-      <section className="py-28 px-6" data-testid="section-services">
-        <div className="max-w-6xl mx-auto">
+      <section className="relative py-28 px-6 overflow-hidden" data-testid="section-services">
+        {/* Subtle radial gradient */}
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-[#7FFFD4]/[0.03] rounded-full blur-[120px] pointer-events-none" />
+        
+        <div className="max-w-6xl mx-auto relative z-10">
           <RevealSection>
             <div className="text-center mb-16">
               <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-4">What We Do</p>
@@ -363,8 +377,12 @@ export default function Home() {
       </section>
 
       {/* ─── Social Proof ─────────────────────────────────── */}
-      <section className="py-28 px-6 bg-[#0d0d0d]" data-testid="section-social-proof">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="relative py-28 px-6 bg-[#0d0d0d] overflow-hidden" data-testid="section-social-proof">
+        {/* Subtle geometric design */}
+        <div className="absolute top-10 right-10 w-32 h-32 border border-white/[0.03] rotate-45 pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-48 h-48 border border-white/[0.02] -rotate-12 pointer-events-none" />
+        
+        <div className="max-w-4xl mx-auto text-center relative z-10">
           <RevealSection>
             <div className="inline-flex items-center gap-2 bg-[#7FFFD4]/10 border border-[#7FFFD4]/20 rounded-full px-4 py-1.5 mb-8">
               <span className="w-1.5 h-1.5 rounded-full bg-[#7FFFD4] inline-block" />
@@ -415,8 +433,10 @@ export default function Home() {
       </section>
 
       {/* ─── FAQ ──────────────────────────────────────────── */}
-      <section className="py-28 px-6" data-testid="section-faq">
-        <div className="max-w-3xl mx-auto">
+      <section className="relative py-28 px-6 overflow-hidden" data-testid="section-faq">
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.05] to-transparent" />
+        
+        <div className="max-w-3xl mx-auto relative z-10">
           <RevealSection>
             <div className="text-center mb-14">
               <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-4">Common Questions</p>

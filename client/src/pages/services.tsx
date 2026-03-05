@@ -156,10 +156,19 @@ export default function Services() {
         <section
           key={service.id}
           id={service.id}
-          className={`py-24 px-6 ${i % 2 === 1 ? "bg-[#0d0d0d]" : ""}`}
+          className={`relative py-24 px-6 overflow-hidden ${i % 2 === 1 ? "bg-[#0d0d0d]" : ""}`}
           data-testid={`section-service-${service.id}`}
         >
-          <div className="max-w-5xl mx-auto">
+          {/* Subtle background accents */}
+          {i % 2 === 0 ? (
+            <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#7FFFD4]/[0.02] to-transparent pointer-events-none" />
+          ) : (
+            <div className="absolute inset-0 opacity-[0.02] pointer-events-none">
+              <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:40px_40px]" />
+            </div>
+          )}
+          
+          <div className="max-w-5xl mx-auto relative z-10">
             <div className={`grid grid-cols-1 lg:grid-cols-2 gap-14 items-start ${i % 2 === 1 ? "lg:flex-row-reverse" : ""}`}>
               <RevealSection>
                 <div>

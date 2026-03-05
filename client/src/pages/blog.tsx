@@ -17,8 +17,11 @@ export default function Blog() {
     <div className="min-h-screen bg-[#111111]" style={{ fontFamily: "'Inter', sans-serif" }}>
       <Nav />
 
-      <section className="pt-40 pb-32 px-6" data-testid="section-blog-hero">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="relative pt-40 pb-32 px-6 overflow-hidden" data-testid="section-blog-hero">
+        {/* Background line design */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-full bg-gradient-to-b from-transparent via-white/[0.05] to-transparent pointer-events-none" />
+        
+        <div className="max-w-3xl mx-auto text-center relative z-10">
           <div className="w-14 h-14 bg-[#7FFFD4]/10 rounded-md flex items-center justify-center mx-auto mb-8">
             <BookOpen size={24} className="text-[#7FFFD4]" />
           </div>
