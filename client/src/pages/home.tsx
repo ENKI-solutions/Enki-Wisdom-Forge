@@ -36,25 +36,25 @@ function RevealSection({ children, className = "", delay = 0 }: { children: Reac
 
 const services = [
   {
-    icon: <Users size={22} className="text-[#0066ff]" />,
+    icon: <Users size={22} className="text-[#7FFFD4]" />,
     title: "CRM Setup & Automation",
     description: "Never lose a lead again. We build and automate your entire customer pipeline — from first contact to signed contract — so nothing falls through the cracks.",
     href: "/services#crm",
   },
   {
-    icon: <BarChart3 size={22} className="text-[#0066ff]" />,
+    icon: <BarChart3 size={22} className="text-[#7FFFD4]" />,
     title: "Ads & Social Media",
     description: "Most trades businesses have never touched digital marketing. We open that door — automated campaigns, social presence, and lead generation that runs while you work.",
     href: "/services#marketing",
   },
   {
-    icon: <Phone size={22} className="text-[#0066ff]" />,
+    icon: <Phone size={22} className="text-[#7FFFD4]" />,
     title: "AI Voice Agents",
     description: "Automated voice systems that handle incoming calls, follow-ups, and customer interactions — without hiring more staff or missing a single opportunity.",
     href: "/services#voice",
   },
   {
-    icon: <Globe size={22} className="text-[#0066ff]" />,
+    icon: <Globe size={22} className="text-[#7FFFD4]" />,
     title: "Website Builds",
     description: "Professional, fast, conversion-focused websites. (You're looking at one right now — want something like this for your business? That's exactly what we build.)",
     href: "/services#websites",
@@ -99,14 +99,14 @@ export default function Home() {
       <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20" data-testid="section-hero">
         {/* Subtle background gradient */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#0066ff]/5 rounded-full blur-[120px]" />
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#7FFFD4]/5 rounded-full blur-[120px]" />
           <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         </div>
 
         <div className="relative max-w-6xl mx-auto">
           <div className="inline-flex items-center gap-2 bg-white/[0.05] border border-white/[0.1] rounded-full px-4 py-1.5 mb-8" data-testid="badge-hero">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0066ff] inline-block animate-pulse" />
-            <span className="text-[#f5f0e8]/60 text-xs font-medium tracking-wide">Now accepting founding clients</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#7FFFD4] inline-block animate-pulse" />
+            <span className="text-[#FAD6A5]/60 text-xs font-medium tracking-wide">Now accepting founding clients</span>
           </div>
 
           <h1
@@ -146,7 +146,21 @@ export default function Home() {
             </Button>
           </div>
 
-    
+          <div className="mt-16 flex flex-wrap justify-center gap-x-8 gap-y-3">
+            {["CRM Automation", "AI Voice Agents", "Digital Marketing"].map((tag) => (
+              <div key={tag} className="flex items-center gap-2" data-testid={`tag-${tag.toLowerCase().replace(/ /g, '-')}`}>
+                <CheckCircle size={14} className="text-[#7FFFD4]" />
+                <span className="text-[#FAD6A5]/40 text-sm">{tag}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Scroll hint */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce opacity-30">
+          <ChevronDown size={20} className="text-[#FAD6A5]" />
+        </div>
+      </section>
 
       {/* ─── Pain Point ───────────────────────────────────── */}
       <section className="py-28 px-6" data-testid="section-pain">
