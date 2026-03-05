@@ -118,6 +118,14 @@ const services = [
   },
 ];
 
+const serviceGradients = [
+  { right: 0, top: "25%", width: 400, height: 500, background: "rgba(127,255,212,0.025)" },
+  { left: 0, bottom: "25%", width: 350, height: 400, background: "rgba(250,214,165,0.025)" },
+  { right: 0, bottom: "33%", width: 500, height: 400, background: "rgba(127,255,212,0.02)" },
+  { left: 0, top: "33%", width: 400, height: 500, background: "rgba(250,214,165,0.02)" },
+  { right: 0, top: "50%", width: 350, height: 350, background: "rgba(127,255,212,0.025)" },
+];
+
 export default function Services() {
   return (
     <div className="min-h-screen bg-[#111111]" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -125,8 +133,8 @@ export default function Services() {
 
       {/* Hero */}
       <section className="relative pt-40 pb-20 px-6 text-center dot-grid overflow-hidden" data-testid="section-services-hero">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#7FFFD4]/[0.05] rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#7FFFD4]/[0.05] rounded-full blur-[160px] pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-[#FAD6A5]/[0.02] rounded-full blur-[120px] pointer-events-none" />
         <div className="max-w-3xl mx-auto relative z-10">
           <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-5">Our Services</p>
           <h1
@@ -159,20 +167,25 @@ export default function Services() {
         <section
           key={service.id}
           id={service.id}
-          className={`relative py-24 px-6 overflow-hidden dot-grid ${i % 2 === 1 ? "bg-[#0d0d0d]" : ""}`}
+          className="relative py-24 px-6 overflow-hidden dot-grid"
           data-testid={`section-service-${service.id}`}
         >
-          {/* Per-service constellation */}
           {i === 0 && <Constellation opacity={0.07} points={[[80,15],[90,30],[85,50],[92,65],[78,75]]} connections={[[0,1],[1,2],[2,3],[3,4],[1,3],[0,2]]} />}
           {i === 1 && <Constellation opacity={0.07} points={[[8,20],[5,40],[12,60],[6,78],[18,50],[15,30]]} connections={[[0,1],[1,2],[2,3],[1,4],[4,5],[0,5],[4,2]]} />}
           {i === 2 && <Constellation opacity={0.07} points={[[82,12],[92,28],[88,48],[96,62],[84,72],[76,55]]} connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,2],[0,2]]} />}
           {i === 3 && <Constellation opacity={0.07} points={[[6,15],[10,35],[4,55],[12,72],[20,42],[16,22]]} connections={[[0,1],[1,2],[2,3],[2,4],[4,5],[0,5],[1,4]]} />}
           {i === 4 && <Constellation opacity={0.07} points={[[85,20],[94,38],[90,58],[82,74],[76,48],[80,30]]} connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,4]]} />}
-          {/* Right gradient */}
-          {i % 2 === 0 && <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#7FFFD4]/[0.015] to-transparent pointer-events-none" />}
-          
+          <div
+            className="absolute rounded-full pointer-events-none"
+            style={{
+              ...serviceGradients[i],
+              filter: "blur(140px)",
+              position: "absolute",
+            }}
+          />
+
           <div className="max-w-5xl mx-auto relative z-10">
-            <div className={`grid grid-cols-1 lg:grid-cols-2 gap-14 items-start ${i % 2 === 1 ? "lg:flex-row-reverse" : ""}`}>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
               <RevealSection>
                 <div>
                   <div className="flex items-center gap-3 mb-6">
@@ -202,7 +215,7 @@ export default function Services() {
                 </div>
               </RevealSection>
 
-              <RevealSection delay={100}>
+              <RevealSection delay={100} className={i % 2 === 1 ? "lg:order-first" : ""}>
                 <div className="p-7 bg-white/[0.025] border border-white/[0.07] rounded-md">
                   <p className="text-[#FAD6A5]/40 text-xs font-semibold uppercase tracking-widest mb-5">What you get</p>
                   <ul className="space-y-4">
@@ -216,7 +229,7 @@ export default function Services() {
                   <div className="mt-8 pt-6 border-t border-white/[0.06]">
                     <Button
                       asChild
-                      className="w-full bg-[#7FFFD4] text-[#111111] font-semibold rounded-md"
+                      className="w-full bg-[#7FFFD4] text-[#111111] font-semibold rounded-md btn-glow"
                       data-testid={`button-service-cta-${service.id}`}
                     >
                       <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
@@ -238,7 +251,8 @@ export default function Services() {
           points={[[5,30],[12,58],[6,82],[88,22],[95,50],[90,78]]}
           connections={[[0,1],[1,2],[3,4],[4,5],[0,2],[3,5]]}
         />
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="absolute left-1/2 top-0 -translate-x-1/2 w-[500px] h-[400px] bg-[#FAD6A5]/[0.02] rounded-full blur-[140px] pointer-events-none" />
+        <div className="max-w-4xl mx-auto text-center relative z-10">
           <RevealSection>
             <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-4">Tools We Use</p>
             <h2
@@ -267,15 +281,15 @@ export default function Services() {
       </section>
 
       {/* CTA */}
-      <section className="relative py-24 px-6 bg-[#0d0d0d] dot-grid overflow-hidden" data-testid="section-services-cta">
+      <section className="relative py-24 px-6 dot-grid overflow-hidden" data-testid="section-services-cta">
         <Constellation
           opacity={0.08}
           points={[[15,20],[30,12],[50,18],[70,12],[85,22],[90,50],[80,75],[55,82],[30,75],[10,55]]}
           connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,0],[2,7],[1,8]]}
         />
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#7FFFD4]/[0.06] rounded-full blur-[120px] pointer-events-none" />
-        
-        <div className="max-w-2xl mx-auto text-center">
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-[#7FFFD4]/[0.05] rounded-full blur-[150px] pointer-events-none" />
+
+        <div className="max-w-2xl mx-auto text-center relative z-10">
           <RevealSection>
             <h2
               className="text-[#FAD6A5] text-4xl sm:text-5xl font-bold mb-5"
@@ -291,7 +305,7 @@ export default function Services() {
               <Button
                 asChild
                 size="lg"
-                className="bg-[#7FFFD4] text-[#111111] font-semibold px-8 rounded-md"
+                className="bg-[#7FFFD4] text-[#111111] font-semibold px-8 rounded-md btn-glow"
                 data-testid="button-services-book-call"
               >
                 <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
@@ -302,7 +316,7 @@ export default function Services() {
                 asChild
                 variant="outline"
                 size="lg"
-                className="border-white/20 text-[#FAD6A5] bg-transparent font-semibold px-8 rounded-md"
+                className="border-white/20 text-[#FAD6A5] bg-transparent font-semibold px-8 rounded-md btn-outline-glow"
                 data-testid="button-services-contact"
               >
                 <Link href="/contact">Send a Message</Link>

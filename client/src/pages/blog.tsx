@@ -24,8 +24,9 @@ export default function Blog() {
           points={[[10,20],[18,42],[8,62],[20,78],[30,55],[25,32],[42,18],[38,48]]}
           connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,5],[2,4],[0,6],[6,7],[7,4]]}
         />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#7FFFD4]/[0.04] rounded-full blur-[130px] pointer-events-none" />
-        
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#7FFFD4]/[0.04] rounded-full blur-[150px] pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 w-[300px] h-[300px] bg-[#FAD6A5]/[0.02] rounded-full blur-[120px] pointer-events-none" />
+
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <div className="w-14 h-14 bg-[#7FFFD4]/10 rounded-md flex items-center justify-center mx-auto mb-8">
             <BookOpen size={24} className="text-[#7FFFD4]" />
@@ -49,7 +50,7 @@ export default function Blog() {
         </div>
 
         {/* Upcoming topics */}
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-2xl mx-auto relative z-10">
           <p className="text-[#FAD6A5]/30 text-xs font-semibold uppercase tracking-widest text-center mb-6">Topics on the way</p>
           <div className="space-y-3">
             {upcomingTopics.map((topic, i) => (
@@ -68,14 +69,14 @@ export default function Blog() {
         </div>
 
         {/* CTA */}
-        <div className="max-w-lg mx-auto mt-16 text-center">
+        <div className="max-w-lg mx-auto mt-16 text-center relative z-10">
           <p className="text-[#FAD6A5]/40 text-sm mb-6">
             Don't want to wait? Let's talk now.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               asChild
-              className="bg-[#7FFFD4] text-[#111111] font-semibold px-7 rounded-md"
+              className="bg-[#7FFFD4] text-[#111111] font-semibold px-7 rounded-md btn-glow"
               data-testid="button-blog-book-call"
             >
               <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
@@ -85,7 +86,7 @@ export default function Blog() {
             <Button
               asChild
               variant="outline"
-              className="border-white/20 text-[#FAD6A5] bg-transparent font-semibold px-7 rounded-md"
+              className="border-white/20 text-[#FAD6A5] bg-transparent font-semibold px-7 rounded-md btn-outline-glow"
               data-testid="button-blog-contact"
             >
               <Link href="/contact">

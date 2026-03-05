@@ -80,10 +80,14 @@ export default function Contact() {
           points={[[8,15],[15,38],[6,60],[14,80],[82,20],[90,45],[84,68],[78,88]]}
           connections={[[0,1],[1,2],[2,3],[0,2],[4,5],[5,6],[6,7],[4,6]]}
         />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#7FFFD4]/[0.04] rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
-        
-        <div className="max-w-2xl mx-auto">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#7FFFD4]/[0.04] rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-[#FAD6A5]/[0.02] rounded-full blur-[120px] pointer-events-none" />
+
+        <div className="max-w-2xl mx-auto relative z-10">
+          <div className="inline-flex items-center gap-2 bg-white/[0.05] border border-white/[0.1] rounded-full px-4 py-1.5 mb-8" data-testid="badge-founding-clients">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#7FFFD4] inline-block animate-pulse" />
+            <span className="text-[#FAD6A5]/60 text-xs font-medium tracking-wide">Now accepting founding clients</span>
+          </div>
           <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-5">Get in Touch</p>
           <h1
             className="text-[#FAD6A5] text-5xl sm:text-6xl font-bold leading-tight mb-5"
@@ -104,9 +108,8 @@ export default function Contact() {
           points={[[5,25],[10,50],[4,75],[88,18],[95,42],[90,65],[84,85]]}
           connections={[[0,1],[1,2],[3,4],[4,5],[5,6],[0,2],[4,6]]}
         />
-        {/* Background gradient */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[#7FFFD4]/[0.015] rounded-full blur-[120px] pointer-events-none" />
-        
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-[#7FFFD4]/[0.015] rounded-full blur-[150px] pointer-events-none" />
+
         <div className="max-w-5xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
 
@@ -128,7 +131,7 @@ export default function Contact() {
                 </p>
                 <Button
                   asChild
-                  className="w-full bg-[#7FFFD4] text-[#111111] font-semibold rounded-md"
+                  className="w-full bg-[#7FFFD4] text-[#111111] font-semibold rounded-md btn-glow"
                   data-testid="button-book-call-calendly"
                 >
                   <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
@@ -330,7 +333,7 @@ export default function Contact() {
                   <Button
                     type="submit"
                     disabled={submitting}
-                    className="w-full bg-[#7FFFD4] text-[#111111] font-semibold py-3 rounded-md"
+                    className="w-full bg-[#7FFFD4] text-[#111111] font-semibold py-3 rounded-md btn-glow"
                     data-testid="button-contact-submit"
                   >
                     {submitting ? "Sending..." : "Send Message"}

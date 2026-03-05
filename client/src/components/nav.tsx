@@ -83,7 +83,7 @@ export default function Nav() {
             <div className="ml-4">
               <Button
                 asChild
-                className="bg-[#7FFFD4] text-[#111111] font-semibold px-5 rounded-md"
+                className="bg-[#7FFFD4] text-[#111111] font-semibold px-5 rounded-md btn-glow"
                 data-testid="button-nav-book-call"
               >
                 <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
@@ -127,7 +127,7 @@ export default function Nav() {
             <div className="pt-2 pb-2">
               <Button
                 asChild
-                className="w-full bg-[#7FFFD4] text-[#111111] font-semibold rounded-md"
+                className="w-full bg-[#7FFFD4] text-[#111111] font-semibold rounded-md btn-glow"
                 data-testid="button-mobile-book-call"
               >
                 <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">

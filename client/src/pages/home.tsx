@@ -104,22 +104,16 @@ export default function Home() {
           connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[2,6],[1,7],[3,5]]}
         />
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#7FFFD4]/[0.06] rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 right-0 h-[300px] bg-gradient-to-t from-[#FAD6A5]/[0.03] to-transparent pointer-events-none" />
-        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-[400px] bg-gradient-to-t from-[#FAD6A5]/[0.025] to-transparent pointer-events-none" />
 
         <div className="relative max-w-6xl mx-auto z-10">
-          <div className="inline-flex items-center gap-2 bg-white/[0.05] border border-white/[0.1] rounded-full px-4 py-1.5 mb-8" data-testid="badge-hero">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#7FFFD4] inline-block animate-pulse" />
-            <span className="text-[#FAD6A5]/60 text-xs font-medium tracking-wide">Now accepting founding clients</span>
-          </div>
-
           <h1
             className="text-[#FAD6A5] text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight mb-6"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             data-testid="heading-hero"
           >
             Smarter Tools. Stronger Business.<br />
-            <span className="text-[#7FFFD4]">People Creating the Future.</span>
+            <span className="text-[#7FFFD4]"><span className="lightning-hover">People</span> Creating the Future.</span>
           </h1>
 
           <p className="text-[#FAD6A5]/60 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto mb-10" data-testid="text-hero-sub">
@@ -130,7 +124,7 @@ export default function Home() {
             <Button
               asChild
               size="lg"
-              className="bg-[#7FFFD4] text-[#111111] font-semibold px-8 rounded-md"
+              className="bg-[#7FFFD4] text-[#111111] font-semibold px-8 rounded-md btn-glow"
               data-testid="button-hero-book-call"
             >
               <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
@@ -141,7 +135,7 @@ export default function Home() {
               asChild
               variant="outline"
               size="lg"
-              className="border-white/20 text-[#FAD6A5] bg-transparent font-semibold px-8 rounded-md"
+              className="border-white/20 text-[#FAD6A5] bg-transparent font-semibold px-8 rounded-md btn-outline-glow"
               data-testid="button-hero-services"
             >
               <Link href="/services">
@@ -163,9 +157,8 @@ export default function Home() {
           points={[[6,18],[14,42],[20,28],[28,55],[10,68],[18,80],[35,65]]}
           connections={[[0,1],[1,2],[2,0],[1,3],[3,4],[4,5],[5,6],[3,6],[2,3]]}
         />
-        <div className="absolute -left-32 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FAD6A5]/[0.04] rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.04] to-transparent" />
+        <div className="absolute -left-32 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FAD6A5]/[0.035] rounded-full blur-[150px] pointer-events-none" />
+        <div className="absolute right-0 bottom-0 w-[300px] h-[300px] bg-[#7FFFD4]/[0.02] rounded-full blur-[120px] pointer-events-none" />
 
         <div className="max-w-4xl mx-auto relative z-10">
           <RevealSection>
@@ -231,13 +224,14 @@ export default function Home() {
       </section>
 
       {/* ─── About / Philosophy ───────────────────────────── */}
-      <section className="relative py-28 px-6 bg-[#0d0d0d] dot-grid overflow-hidden" data-testid="section-about">
+      <section className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-about">
         <Constellation
           opacity={0.07}
           points={[[75,12],[88,28],[82,48],[92,62],[78,78],[65,58],[70,35]]}
           connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[1,6],[2,5]]}
         />
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[400px] h-[600px] bg-[#7FFFD4]/[0.025] blur-[100px] pointer-events-none" />
+        <div className="absolute right-0 top-1/3 w-[500px] h-[600px] bg-[#7FFFD4]/[0.03] rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute left-0 bottom-0 w-[400px] h-[400px] bg-[#0d0d0d]/60 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="max-w-4xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
@@ -298,8 +292,8 @@ export default function Home() {
           points={[[12,72],[25,58],[38,78],[50,50],[62,68],[78,55],[90,72],[70,85],[40,88]]}
           connections={[[0,1],[1,2],[1,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,2],[4,7],[3,5]]}
         />
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#7FFFD4]/[0.04] rounded-full blur-[130px] pointer-events-none" />
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-[#7FFFD4]/[0.035] rounded-full blur-[160px] pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-[300px] h-[300px] bg-[#FAD6A5]/[0.02] rounded-full blur-[120px] pointer-events-none" />
 
         <div className="max-w-6xl mx-auto relative z-10">
           <RevealSection>
@@ -346,7 +340,7 @@ export default function Home() {
               <Button
                 asChild
                 variant="outline"
-                className="border-white/20 text-[#FAD6A5] bg-transparent font-semibold px-8 rounded-md"
+                className="border-white/20 text-[#FAD6A5] bg-transparent font-semibold px-8 rounded-md btn-outline-glow"
                 data-testid="button-view-all-services"
               >
                 <Link href="/services">View All Services</Link>
@@ -363,7 +357,7 @@ export default function Home() {
           points={[[5,20],[12,50],[8,80],[20,35],[22,70]]}
           connections={[[0,1],[1,2],[0,3],[3,1],[1,4],[4,2]]}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#7FFFD4]/[0.03] via-transparent to-[#FAD6A5]/[0.02] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#7FFFD4]/[0.025] via-transparent to-[#FAD6A5]/[0.015] pointer-events-none" />
 
         <div className="max-w-6xl mx-auto relative z-10">
           <RevealSection>
@@ -385,7 +379,7 @@ export default function Home() {
                 </div>
                 <Button
                   asChild
-                  className="bg-[#7FFFD4] text-[#111111] font-semibold px-7 flex-shrink-0 rounded-md"
+                  className="bg-[#7FFFD4] text-[#111111] font-semibold px-7 flex-shrink-0 rounded-md btn-glow"
                   data-testid="button-fourth-wall-contact"
                 >
                   <Link href="/contact">Let's Build Yours</Link>
@@ -397,14 +391,14 @@ export default function Home() {
       </section>
 
       {/* ─── Social Proof ─────────────────────────────────── */}
-      <section className="relative py-28 px-6 bg-[#0d0d0d] dot-grid overflow-hidden" data-testid="section-social-proof">
+      <section className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-social-proof">
         <Constellation
           opacity={0.08}
           points={[[72,10],[84,22],[90,8],[78,32],[92,38],[86,52],[74,46]]}
           connections={[[0,1],[1,2],[0,2],[1,3],[3,4],[4,5],[5,6],[6,3],[1,6]]}
         />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#FAD6A5]/[0.03] rounded-full blur-[100px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.05] to-transparent" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-[#FAD6A5]/[0.025] rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 w-[400px] h-[300px] bg-[#0d0d0d]/50 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <RevealSection>
@@ -463,8 +457,8 @@ export default function Home() {
           points={[[88,15],[94,30],[86,48],[92,62],[84,78],[78,60],[82,35]]}
           connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,1],[2,6],[3,5]]}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#7FFFD4]/[0.02] via-transparent to-[#FAD6A5]/[0.02] pointer-events-none" />
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div className="absolute left-0 top-1/3 w-[400px] h-[500px] bg-[#7FFFD4]/[0.02] rounded-full blur-[130px] pointer-events-none" />
+        <div className="absolute right-0 bottom-1/4 w-[350px] h-[350px] bg-[#FAD6A5]/[0.02] rounded-full blur-[120px] pointer-events-none" />
 
         <div className="max-w-3xl mx-auto relative z-10">
           <RevealSection>
@@ -513,14 +507,14 @@ export default function Home() {
       </section>
 
       {/* ─── Final CTA ────────────────────────────────────── */}
-      <section className="relative py-28 px-6 bg-[#0d0d0d] dot-grid overflow-hidden" data-testid="section-final-cta">
+      <section className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-final-cta">
         <Constellation
           opacity={0.09}
           points={[[20,25],[38,14],[58,22],[76,16],[88,38],[80,62],[60,76],[38,70],[18,55],[10,38]]}
           connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,0],[2,6],[1,7],[4,7]]}
         />
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#7FFFD4]/[0.07] rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#7FFFD4]/[0.15] to-transparent" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-[#7FFFD4]/[0.06] rounded-full blur-[160px] pointer-events-none" />
+        <div className="absolute top-0 left-1/3 w-[300px] h-[300px] bg-[#FAD6A5]/[0.015] rounded-full blur-[100px] pointer-events-none" />
 
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <RevealSection>
@@ -538,7 +532,7 @@ export default function Home() {
             <Button
               asChild
               size="lg"
-              className="bg-[#7FFFD4] text-[#111111] font-semibold px-10 rounded-md text-base"
+              className="bg-[#7FFFD4] text-[#111111] font-semibold px-10 rounded-md text-base btn-glow"
               data-testid="button-final-cta"
             >
               <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
