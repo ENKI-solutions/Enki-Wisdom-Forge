@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Users, BarChart3, Phone, Globe, Settings, CheckCircle, Zap } from "lucide-react";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
+import Constellation from "@/components/constellation";
 
 function useScrollReveal() {
   const ref = useRef<HTMLDivElement>(null);
@@ -161,14 +162,14 @@ export default function Services() {
           className={`relative py-24 px-6 overflow-hidden dot-grid ${i % 2 === 1 ? "bg-[#0d0d0d]" : ""}`}
           data-testid={`section-service-${service.id}`}
         >
-          {/* Subtle background accents */}
-          {i % 2 === 0 ? (
-            <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#7FFFD4]/[0.02] to-transparent pointer-events-none" />
-          ) : (
-            <div className="absolute inset-0 opacity-[0.02] pointer-events-none">
-              <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:40px_40px]" />
-            </div>
-          )}
+          {/* Per-service constellation */}
+          {i === 0 && <Constellation opacity={0.07} points={[[80,15],[90,30],[85,50],[92,65],[78,75]]} connections={[[0,1],[1,2],[2,3],[3,4],[1,3],[0,2]]} />}
+          {i === 1 && <Constellation opacity={0.07} points={[[8,20],[5,40],[12,60],[6,78],[18,50],[15,30]]} connections={[[0,1],[1,2],[2,3],[1,4],[4,5],[0,5],[4,2]]} />}
+          {i === 2 && <Constellation opacity={0.07} points={[[82,12],[92,28],[88,48],[96,62],[84,72],[76,55]]} connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,2],[0,2]]} />}
+          {i === 3 && <Constellation opacity={0.07} points={[[6,15],[10,35],[4,55],[12,72],[20,42],[16,22]]} connections={[[0,1],[1,2],[2,3],[2,4],[4,5],[0,5],[1,4]]} />}
+          {i === 4 && <Constellation opacity={0.07} points={[[85,20],[94,38],[90,58],[82,74],[76,48],[80,30]]} connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,4]]} />}
+          {/* Right gradient */}
+          {i % 2 === 0 && <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#7FFFD4]/[0.015] to-transparent pointer-events-none" />}
           
           <div className="max-w-5xl mx-auto relative z-10">
             <div className={`grid grid-cols-1 lg:grid-cols-2 gap-14 items-start ${i % 2 === 1 ? "lg:flex-row-reverse" : ""}`}>
@@ -232,7 +233,11 @@ export default function Services() {
 
       {/* Consulting Tools Section */}
       <section className="relative py-20 px-6 dot-grid overflow-hidden" data-testid="section-tools">
-        
+        <Constellation
+          opacity={0.06}
+          points={[[5,30],[12,58],[6,82],[88,22],[95,50],[90,78]]}
+          connections={[[0,1],[1,2],[3,4],[4,5],[0,2],[3,5]]}
+        />
         <div className="max-w-4xl mx-auto text-center">
           <RevealSection>
             <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-4">Tools We Use</p>
@@ -263,6 +268,11 @@ export default function Services() {
 
       {/* CTA */}
       <section className="relative py-24 px-6 bg-[#0d0d0d] dot-grid overflow-hidden" data-testid="section-services-cta">
+        <Constellation
+          opacity={0.08}
+          points={[[15,20],[30,12],[50,18],[70,12],[85,22],[90,50],[80,75],[55,82],[30,75],[10,55]]}
+          connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,0],[2,7],[1,8]]}
+        />
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#7FFFD4]/[0.06] rounded-full blur-[120px] pointer-events-none" />
         
         <div className="max-w-2xl mx-auto text-center">

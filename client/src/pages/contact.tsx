@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar, Mail, Clock } from "lucide-react";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
+import Constellation from "@/components/constellation";
 
 const budgetOptions = [
   "Not sure yet",
@@ -74,6 +75,11 @@ export default function Contact() {
 
       {/* Hero */}
       <section className="relative pt-40 pb-16 px-6 text-center dot-grid overflow-hidden" data-testid="section-contact-hero">
+        <Constellation
+          opacity={0.07}
+          points={[[8,15],[15,38],[6,60],[14,80],[82,20],[90,45],[84,68],[78,88]]}
+          connections={[[0,1],[1,2],[2,3],[0,2],[4,5],[5,6],[6,7],[4,6]]}
+        />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#7FFFD4]/[0.04] rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
         
@@ -93,6 +99,11 @@ export default function Contact() {
       </section>
 
       <section className="relative pb-28 px-6 dot-grid overflow-hidden" data-testid="section-contact-main">
+        <Constellation
+          opacity={0.06}
+          points={[[5,25],[10,50],[4,75],[88,18],[95,42],[90,65],[84,85]]}
+          connections={[[0,1],[1,2],[3,4],[4,5],[5,6],[0,2],[4,6]]}
+        />
         {/* Background gradient */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[#7FFFD4]/[0.015] rounded-full blur-[120px] pointer-events-none" />
         

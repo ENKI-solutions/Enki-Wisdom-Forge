@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle, ChevronDown, Phone, Globe, BarChart3, Users } from "lucide-react";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
+import Constellation from "@/components/constellation";
 
 function useScrollReveal() {
   const ref = useRef<HTMLDivElement>(null);
@@ -97,9 +98,12 @@ export default function Home() {
 
       {/* ─── Hero ─────────────────────────────────────────── */}
       <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 dot-grid overflow-hidden" data-testid="section-hero">
-        {/* Aquamarine center glow */}
+        <Constellation
+          opacity={0.07}
+          points={[[18,22],[32,14],[50,32],[68,16],[80,38],[72,62],[50,72],[28,58],[10,45]]}
+          connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[2,6],[1,7],[3,5]]}
+        />
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#7FFFD4]/[0.06] rounded-full blur-[140px] pointer-events-none" />
-        {/* Warm peach edge tint */}
         <div className="absolute bottom-0 left-0 right-0 h-[300px] bg-gradient-to-t from-[#FAD6A5]/[0.03] to-transparent pointer-events-none" />
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent" />
 
@@ -154,9 +158,12 @@ export default function Home() {
 
       {/* ─── Pain Point ───────────────────────────────────── */}
       <section className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-pain">
-        {/* Left-side amber warmth */}
+        <Constellation
+          opacity={0.08}
+          points={[[6,18],[14,42],[20,28],[28,55],[10,68],[18,80],[35,65]]}
+          connections={[[0,1],[1,2],[2,0],[1,3],[3,4],[4,5],[5,6],[3,6],[2,3]]}
+        />
         <div className="absolute -left-32 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FAD6A5]/[0.04] rounded-full blur-[120px] pointer-events-none" />
-        {/* Faint horizontal rule at top */}
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
         <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.04] to-transparent" />
 
@@ -225,11 +232,11 @@ export default function Home() {
 
       {/* ─── About / Philosophy ───────────────────────────── */}
       <section className="relative py-28 px-6 bg-[#0d0d0d] dot-grid overflow-hidden" data-testid="section-about">
-        {/* Three faint vertical lines */}
-        <div className="absolute top-0 left-1/4 w-px h-full bg-gradient-to-b from-transparent via-white/[0.04] to-transparent pointer-events-none" />
-        <div className="absolute top-0 left-2/4 w-px h-full bg-gradient-to-b from-transparent via-white/[0.03] to-transparent pointer-events-none" />
-        <div className="absolute top-0 left-3/4 w-px h-full bg-gradient-to-b from-transparent via-white/[0.04] to-transparent pointer-events-none" />
-        {/* Right-side cool glow */}
+        <Constellation
+          opacity={0.07}
+          points={[[75,12],[88,28],[82,48],[92,62],[78,78],[65,58],[70,35]]}
+          connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[1,6],[2,5]]}
+        />
         <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[400px] h-[600px] bg-[#7FFFD4]/[0.025] blur-[100px] pointer-events-none" />
 
         <div className="max-w-4xl mx-auto relative z-10">
@@ -286,11 +293,12 @@ export default function Home() {
 
       {/* ─── Services Overview ────────────────────────────── */}
       <section className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-services">
-        {/* Bottom-center aquamarine pool */}
+        <Constellation
+          opacity={0.08}
+          points={[[12,72],[25,58],[38,78],[50,50],[62,68],[78,55],[90,72],[70,85],[40,88]]}
+          connections={[[0,1],[1,2],[1,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,2],[4,7],[3,5]]}
+        />
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#7FFFD4]/[0.04] rounded-full blur-[130px] pointer-events-none" />
-        {/* Diagonal faint rectangle outlines */}
-        <div className="absolute top-12 right-12 w-40 h-24 border border-white/[0.035] rounded-sm rotate-6 pointer-events-none" />
-        <div className="absolute bottom-16 left-16 w-28 h-16 border border-white/[0.025] rounded-sm -rotate-3 pointer-events-none" />
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
 
         <div className="max-w-6xl mx-auto relative z-10">
@@ -350,6 +358,11 @@ export default function Home() {
 
       {/* ─── Fourth Wall ──────────────────────────────────── */}
       <section className="relative py-16 px-6 dot-grid overflow-hidden" data-testid="section-fourth-wall">
+        <Constellation
+          opacity={0.06}
+          points={[[5,20],[12,50],[8,80],[20,35],[22,70]]}
+          connections={[[0,1],[1,2],[0,3],[3,1],[1,4],[4,2]]}
+        />
         <div className="absolute inset-0 bg-gradient-to-br from-[#7FFFD4]/[0.03] via-transparent to-[#FAD6A5]/[0.02] pointer-events-none" />
 
         <div className="max-w-6xl mx-auto relative z-10">
@@ -385,11 +398,12 @@ export default function Home() {
 
       {/* ─── Social Proof ─────────────────────────────────── */}
       <section className="relative py-28 px-6 bg-[#0d0d0d] dot-grid overflow-hidden" data-testid="section-social-proof">
-        {/* Warm peach top-center gradient */}
+        <Constellation
+          opacity={0.08}
+          points={[[72,10],[84,22],[90,8],[78,32],[92,38],[86,52],[74,46]]}
+          connections={[[0,1],[1,2],[0,2],[1,3],[3,4],[4,5],[5,6],[6,3],[1,6]]}
+        />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#FAD6A5]/[0.03] rounded-full blur-[100px] pointer-events-none" />
-        {/* Rotated rectangle corner accents */}
-        <div className="absolute top-8 right-8 w-36 h-36 border border-white/[0.03] rotate-12 pointer-events-none" />
-        <div className="absolute bottom-8 left-8 w-52 h-20 border border-white/[0.025] -rotate-6 pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.05] to-transparent" />
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
@@ -444,15 +458,13 @@ export default function Home() {
 
       {/* ─── FAQ ──────────────────────────────────────────── */}
       <section className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-faq">
-        {/* Left-to-right horizontal gradient sweep */}
+        <Constellation
+          opacity={0.07}
+          points={[[88,15],[94,30],[86,48],[92,62],[84,78],[78,60],[82,35]]}
+          connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,1],[2,6],[3,5]]}
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-[#7FFFD4]/[0.02] via-transparent to-[#FAD6A5]/[0.02] pointer-events-none" />
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
-        {/* Stacked rectangle lines on the right */}
-        <div className="absolute right-8 top-1/2 -translate-y-1/2 flex flex-col gap-3 opacity-[0.04] pointer-events-none">
-          {[120, 80, 100, 60, 90].map((w, i) => (
-            <div key={i} style={{ width: w }} className="h-px bg-white" />
-          ))}
-        </div>
 
         <div className="max-w-3xl mx-auto relative z-10">
           <RevealSection>
@@ -502,11 +514,12 @@ export default function Home() {
 
       {/* ─── Final CTA ────────────────────────────────────── */}
       <section className="relative py-28 px-6 bg-[#0d0d0d] dot-grid overflow-hidden" data-testid="section-final-cta">
-        {/* Strong aquamarine bottom glow */}
+        <Constellation
+          opacity={0.09}
+          points={[[20,25],[38,14],[58,22],[76,16],[88,38],[80,62],[60,76],[38,70],[18,55],[10,38]]}
+          connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,0],[2,6],[1,7],[4,7]]}
+        />
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#7FFFD4]/[0.07] rounded-full blur-[120px] pointer-events-none" />
-        {/* Corner rectangle accents */}
-        <div className="absolute top-6 left-6 w-20 h-20 border border-white/[0.04] pointer-events-none" />
-        <div className="absolute top-6 right-6 w-20 h-20 border border-white/[0.04] pointer-events-none" />
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#7FFFD4]/[0.15] to-transparent" />
 
         <div className="max-w-3xl mx-auto text-center relative z-10">
