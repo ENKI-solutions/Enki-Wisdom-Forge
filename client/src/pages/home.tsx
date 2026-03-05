@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle, ChevronDown, Zap, Phone, Globe, Settings, BarChart3, MessageSquare, Users } from "lucide-react";
+import { ArrowRight, CheckCircle, ChevronDown, Phone, Globe, BarChart3, Users } from "lucide-react";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 
@@ -96,14 +96,14 @@ export default function Home() {
       <Nav />
 
       {/* ─── Hero ─────────────────────────────────────────── */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20" data-testid="section-hero">
-        {/* Subtle background gradient */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#7FFFD4]/5 rounded-full blur-[120px]" />
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-        </div>
+      <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 dot-grid overflow-hidden" data-testid="section-hero">
+        {/* Aquamarine center glow */}
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#7FFFD4]/[0.06] rounded-full blur-[140px] pointer-events-none" />
+        {/* Warm peach edge tint */}
+        <div className="absolute bottom-0 left-0 right-0 h-[300px] bg-gradient-to-t from-[#FAD6A5]/[0.03] to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent" />
 
-        <div className="relative max-w-6xl mx-auto">
+        <div className="relative max-w-6xl mx-auto z-10">
           <div className="inline-flex items-center gap-2 bg-white/[0.05] border border-white/[0.1] rounded-full px-4 py-1.5 mb-8" data-testid="badge-hero">
             <span className="w-1.5 h-1.5 rounded-full bg-[#7FFFD4] inline-block animate-pulse" />
             <span className="text-[#FAD6A5]/60 text-xs font-medium tracking-wide">Now accepting founding clients</span>
@@ -147,18 +147,19 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Scroll hint */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce opacity-30">
           <ChevronDown size={20} className="text-[#FAD6A5]" />
         </div>
       </section>
 
       {/* ─── Pain Point ───────────────────────────────────── */}
-      <section className="relative py-28 px-6 overflow-hidden" data-testid="section-pain">
-        {/* Subtle background element */}
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.05] to-transparent" />
-        <div className="absolute -right-24 top-1/4 w-96 h-96 bg-[#7FFFD4]/[0.02] rounded-full blur-[100px] pointer-events-none" />
-        
+      <section className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-pain">
+        {/* Left-side amber warmth */}
+        <div className="absolute -left-32 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FAD6A5]/[0.04] rounded-full blur-[120px] pointer-events-none" />
+        {/* Faint horizontal rule at top */}
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.04] to-transparent" />
+
         <div className="max-w-4xl mx-auto relative z-10">
           <RevealSection>
             <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-6">Sound familiar?</p>
@@ -223,14 +224,14 @@ export default function Home() {
       </section>
 
       {/* ─── About / Philosophy ───────────────────────────── */}
-      <section className="relative py-28 px-6 bg-[#0d0d0d] overflow-hidden" data-testid="section-about">
-        {/* Decorative background lines */}
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-px h-full bg-white" />
-          <div className="absolute top-0 left-2/4 w-px h-full bg-white" />
-          <div className="absolute top-0 left-3/4 w-px h-full bg-white" />
-        </div>
-        
+      <section className="relative py-28 px-6 bg-[#0d0d0d] dot-grid overflow-hidden" data-testid="section-about">
+        {/* Three faint vertical lines */}
+        <div className="absolute top-0 left-1/4 w-px h-full bg-gradient-to-b from-transparent via-white/[0.04] to-transparent pointer-events-none" />
+        <div className="absolute top-0 left-2/4 w-px h-full bg-gradient-to-b from-transparent via-white/[0.03] to-transparent pointer-events-none" />
+        <div className="absolute top-0 left-3/4 w-px h-full bg-gradient-to-b from-transparent via-white/[0.04] to-transparent pointer-events-none" />
+        {/* Right-side cool glow */}
+        <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[400px] h-[600px] bg-[#7FFFD4]/[0.025] blur-[100px] pointer-events-none" />
+
         <div className="max-w-4xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
             <div className="lg:col-span-3">
@@ -284,10 +285,14 @@ export default function Home() {
       </section>
 
       {/* ─── Services Overview ────────────────────────────── */}
-      <section className="relative py-28 px-6 overflow-hidden" data-testid="section-services">
-        {/* Subtle radial gradient */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-[#7FFFD4]/[0.03] rounded-full blur-[120px] pointer-events-none" />
-        
+      <section className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-services">
+        {/* Bottom-center aquamarine pool */}
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#7FFFD4]/[0.04] rounded-full blur-[130px] pointer-events-none" />
+        {/* Diagonal faint rectangle outlines */}
+        <div className="absolute top-12 right-12 w-40 h-24 border border-white/[0.035] rounded-sm rotate-6 pointer-events-none" />
+        <div className="absolute bottom-16 left-16 w-28 h-16 border border-white/[0.025] rounded-sm -rotate-3 pointer-events-none" />
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+
         <div className="max-w-6xl mx-auto relative z-10">
           <RevealSection>
             <div className="text-center mb-16">
@@ -344,8 +349,10 @@ export default function Home() {
       </section>
 
       {/* ─── Fourth Wall ──────────────────────────────────── */}
-      <section className="py-16 px-6" data-testid="section-fourth-wall">
-        <div className="max-w-6xl mx-auto">
+      <section className="relative py-16 px-6 dot-grid overflow-hidden" data-testid="section-fourth-wall">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#7FFFD4]/[0.03] via-transparent to-[#FAD6A5]/[0.02] pointer-events-none" />
+
+        <div className="max-w-6xl mx-auto relative z-10">
           <RevealSection>
             <div className="relative p-8 sm:p-12 bg-[#7FFFD4]/[0.07] border border-[#7FFFD4]/25 rounded-md overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-[#7FFFD4]/5 rounded-full blur-[60px] pointer-events-none" />
@@ -377,11 +384,14 @@ export default function Home() {
       </section>
 
       {/* ─── Social Proof ─────────────────────────────────── */}
-      <section className="relative py-28 px-6 bg-[#0d0d0d] overflow-hidden" data-testid="section-social-proof">
-        {/* Subtle geometric design */}
-        <div className="absolute top-10 right-10 w-32 h-32 border border-white/[0.03] rotate-45 pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-48 h-48 border border-white/[0.02] -rotate-12 pointer-events-none" />
-        
+      <section className="relative py-28 px-6 bg-[#0d0d0d] dot-grid overflow-hidden" data-testid="section-social-proof">
+        {/* Warm peach top-center gradient */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#FAD6A5]/[0.03] rounded-full blur-[100px] pointer-events-none" />
+        {/* Rotated rectangle corner accents */}
+        <div className="absolute top-8 right-8 w-36 h-36 border border-white/[0.03] rotate-12 pointer-events-none" />
+        <div className="absolute bottom-8 left-8 w-52 h-20 border border-white/[0.025] -rotate-6 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.05] to-transparent" />
+
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <RevealSection>
             <div className="inline-flex items-center gap-2 bg-[#7FFFD4]/10 border border-[#7FFFD4]/20 rounded-full px-4 py-1.5 mb-8">
@@ -433,9 +443,17 @@ export default function Home() {
       </section>
 
       {/* ─── FAQ ──────────────────────────────────────────── */}
-      <section className="relative py-28 px-6 overflow-hidden" data-testid="section-faq">
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.05] to-transparent" />
-        
+      <section className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-faq">
+        {/* Left-to-right horizontal gradient sweep */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#7FFFD4]/[0.02] via-transparent to-[#FAD6A5]/[0.02] pointer-events-none" />
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        {/* Stacked rectangle lines on the right */}
+        <div className="absolute right-8 top-1/2 -translate-y-1/2 flex flex-col gap-3 opacity-[0.04] pointer-events-none">
+          {[120, 80, 100, 60, 90].map((w, i) => (
+            <div key={i} style={{ width: w }} className="h-px bg-white" />
+          ))}
+        </div>
+
         <div className="max-w-3xl mx-auto relative z-10">
           <RevealSection>
             <div className="text-center mb-14">
@@ -483,8 +501,15 @@ export default function Home() {
       </section>
 
       {/* ─── Final CTA ────────────────────────────────────── */}
-      <section className="py-28 px-6 bg-[#0d0d0d]" data-testid="section-final-cta">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="relative py-28 px-6 bg-[#0d0d0d] dot-grid overflow-hidden" data-testid="section-final-cta">
+        {/* Strong aquamarine bottom glow */}
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#7FFFD4]/[0.07] rounded-full blur-[120px] pointer-events-none" />
+        {/* Corner rectangle accents */}
+        <div className="absolute top-6 left-6 w-20 h-20 border border-white/[0.04] pointer-events-none" />
+        <div className="absolute top-6 right-6 w-20 h-20 border border-white/[0.04] pointer-events-none" />
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#7FFFD4]/[0.15] to-transparent" />
+
+        <div className="max-w-3xl mx-auto text-center relative z-10">
           <RevealSection>
             <h2
               className="text-[#FAD6A5] text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6"

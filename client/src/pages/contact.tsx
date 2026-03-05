@@ -73,7 +73,10 @@ export default function Contact() {
       <Nav />
 
       {/* Hero */}
-      <section className="pt-40 pb-16 px-6 text-center" data-testid="section-contact-hero">
+      <section className="relative pt-40 pb-16 px-6 text-center dot-grid overflow-hidden" data-testid="section-contact-hero">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#7FFFD4]/[0.04] rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        
         <div className="max-w-2xl mx-auto">
           <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-5">Get in Touch</p>
           <h1
@@ -89,7 +92,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="relative pb-28 px-6 overflow-hidden" data-testid="section-contact-main">
+      <section className="relative pb-28 px-6 dot-grid overflow-hidden" data-testid="section-contact-main">
         {/* Background gradient */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[#7FFFD4]/[0.015] rounded-full blur-[120px] pointer-events-none" />
         

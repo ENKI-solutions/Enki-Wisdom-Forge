@@ -123,8 +123,10 @@ export default function Services() {
       <Nav />
 
       {/* Hero */}
-      <section className="pt-40 pb-20 px-6 text-center" data-testid="section-services-hero">
-        <div className="max-w-3xl mx-auto">
+      <section className="relative pt-40 pb-20 px-6 text-center dot-grid overflow-hidden" data-testid="section-services-hero">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#7FFFD4]/[0.05] rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div className="max-w-3xl mx-auto relative z-10">
           <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-5">Our Services</p>
           <h1
             className="text-[#FAD6A5] text-5xl sm:text-6xl font-bold leading-tight mb-6"
@@ -156,7 +158,7 @@ export default function Services() {
         <section
           key={service.id}
           id={service.id}
-          className={`relative py-24 px-6 overflow-hidden ${i % 2 === 1 ? "bg-[#0d0d0d]" : ""}`}
+          className={`relative py-24 px-6 overflow-hidden dot-grid ${i % 2 === 1 ? "bg-[#0d0d0d]" : ""}`}
           data-testid={`section-service-${service.id}`}
         >
           {/* Subtle background accents */}
@@ -229,7 +231,8 @@ export default function Services() {
       ))}
 
       {/* Consulting Tools Section */}
-      <section className="py-20 px-6" data-testid="section-tools">
+      <section className="relative py-20 px-6 dot-grid overflow-hidden" data-testid="section-tools">
+        
         <div className="max-w-4xl mx-auto text-center">
           <RevealSection>
             <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-4">Tools We Use</p>
@@ -259,7 +262,9 @@ export default function Services() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 px-6 bg-[#0d0d0d]" data-testid="section-services-cta">
+      <section className="relative py-24 px-6 bg-[#0d0d0d] dot-grid overflow-hidden" data-testid="section-services-cta">
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#7FFFD4]/[0.06] rounded-full blur-[120px] pointer-events-none" />
+        
         <div className="max-w-2xl mx-auto text-center">
           <RevealSection>
             <h2

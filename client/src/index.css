@@ -197,6 +197,13 @@
  */
 @layer utilities {
 
+  /* Dotted rectangle grid background — like floor tiling */
+  .dot-grid {
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
   /* Hide ugly search cancel button in Chrome until we can style it properly */
   input[type="search"]::-webkit-search-cancel-button {
     @apply hidden;

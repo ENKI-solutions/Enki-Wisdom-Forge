@@ -17,7 +17,9 @@ export default function Blog() {
     <div className="min-h-screen bg-[#111111]" style={{ fontFamily: "'Inter', sans-serif" }}>
       <Nav />
 
-      <section className="relative pt-40 pb-32 px-6 overflow-hidden" data-testid="section-blog-hero">
+      <section className="relative pt-40 pb-32 px-6 dot-grid overflow-hidden" data-testid="section-blog-hero">
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#7FFFD4]/[0.04] rounded-full blur-[130px] pointer-events-none" />
+        
         {/* Background line design */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-full bg-gradient-to-b from-transparent via-white/[0.05] to-transparent pointer-events-none" />
         
