@@ -101,8 +101,8 @@ const painStats = [
   {
     value: 21,
     suffix: "x",
-    label: "drop in odds if you wait 30 minutes instead of five",
-    source: "MIT / InsideSales",
+    label: "more likely to lose a lead if response time is 30 minutes instead of five",
+    source: "MIT",
     ring: null,
     accent: true,
   },
@@ -123,11 +123,12 @@ const painStats = [
     accent: true,
   },
   {
-    value: 75,
-    suffix: "%",
-    label: "of small businesses are already investing in AI",
-    source: "Salesforce",
-    ring: 75,
+    value: 100,
+    suffix: "K+",
+    prefix: "$",
+    label: "in revenue lost per year from leads that never got a response",
+    source: "Industry Research",
+    ring: null,
     accent: false,
   },
 ];
