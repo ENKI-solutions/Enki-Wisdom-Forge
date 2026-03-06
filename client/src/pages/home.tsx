@@ -335,7 +335,6 @@ export default function Home() {
           connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[2,6],[1,7],[3,5]]}
         />
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#7FFFD4]/[0.06] rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 right-0 h-[400px] bg-gradient-to-t from-[#FAD6A5]/[0.025] to-transparent pointer-events-none" />
 
         <div className="relative max-w-6xl mx-auto z-10">
           <h1
