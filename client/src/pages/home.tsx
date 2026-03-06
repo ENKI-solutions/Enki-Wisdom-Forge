@@ -531,8 +531,11 @@ export default function Home() {
           points={[[5,20],[12,50],[8,80],[20,35],[22,70]]}
           connections={[[0,1],[1,2],[0,3],[3,1],[1,4],[4,2]]}
         />
-        <div style={{ opacity: fourthWallGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
-          <div className="absolute inset-0 bg-gradient-to-br from-[#7FFFD4]/[0.025] via-transparent to-[#FAD6A5]/[0.015] pointer-events-none" />
+        <div style={{ opacity: fourthWallGradIn ? 1 : 0, transition: 'opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1)' }}>
+          <div className="absolute inset-0 bg-gradient-to-br from-[#7FFFD4]/[0.09] via-transparent to-[#FAD6A5]/[0.06] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-[#7FFFD4]/[0.10] rounded-full blur-[120px] pointer-events-none" />
+          <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#FAD6A5]/[0.07] rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-[#7FFFD4]/[0.05] rounded-full blur-[100px] pointer-events-none" />
         </div>
 
         <div className="max-w-6xl mx-auto relative z-10">
