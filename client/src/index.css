@@ -351,6 +351,25 @@
     animation: ticker-up 11s linear infinite;
   }
 
+  @keyframes orb-drift-a {
+    0%, 100% { transform: translate(0px,   0px)  scale(1);    }
+    30%       { transform: translate(10px, -22px) scale(1.06); }
+    65%       { transform: translate(-8px,  14px) scale(0.95); }
+  }
+  @keyframes orb-drift-b {
+    0%, 100% { transform: translate(0px,   0px)  scale(1);    }
+    40%       { transform: translate(-14px, 18px) scale(1.05); }
+    75%       { transform: translate(11px, -10px) scale(0.97); }
+  }
+  @keyframes orb-drift-c {
+    0%, 100% { transform: translate(0px,   0px)  scale(1);    }
+    50%       { transform: translate(18px,  16px) scale(1.07); }
+  }
+  @keyframes orb-pulse {
+    0%, 100% { opacity: 1;   }
+    50%       { opacity: 0.45; }
+  }
+
   /* Hide ugly search cancel button in Chrome until we can style it properly */
   input[type="search"]::-webkit-search-cancel-button {
     @apply hidden;

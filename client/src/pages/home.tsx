@@ -224,16 +224,6 @@ function PainSection() {
           </div>
         )}
 
-        <RevealSection delay={350}>
-          <div className="max-w-2xl mx-auto text-center pt-4">
-            <p className="text-[#FAD6A5]/60 text-base sm:text-lg leading-relaxed mb-3">
-              Meanwhile, you're spending your evenings on admin instead of with your family. Chasing estimates that never turned into jobs.
-            </p>
-            <p className="text-[#FAD6A5] text-base sm:text-lg leading-relaxed font-medium">
-              You're not behind. You're just stuck where everyone gets stuck.
-            </p>
-          </div>
-        </RevealSection>
 
       </div>
     </section>
@@ -255,97 +245,160 @@ const tickerLines = [
   "A review you never got a chance to ask for.",
 ];
 
+const orbData = [
+  { x: 12,  y: 18,  size: 110, aqua: true,  driftAnim: "orb-drift-a", driftDur: 9,  pulseDur: 7,  delay: 0   },
+  { x: 68,  y: 62,  size: 75,  aqua: false, driftAnim: "orb-drift-b", driftDur: 12, pulseDur: 9,  delay: 1.8 },
+  { x: 38,  y: 78,  size: 52,  aqua: true,  driftAnim: "orb-drift-c", driftDur: 8,  pulseDur: 11, delay: 0.9 },
+  { x: 82,  y: 22,  size: 88,  aqua: false, driftAnim: "orb-drift-a", driftDur: 14, pulseDur: 8,  delay: 3.2 },
+  { x: 22,  y: 52,  size: 40,  aqua: true,  driftAnim: "orb-drift-b", driftDur: 10, pulseDur: 12, delay: 5.1 },
+  { x: 58,  y: 8,   size: 64,  aqua: false, driftAnim: "orb-drift-c", driftDur: 11, pulseDur: 7,  delay: 2.4 },
+  { x: 48,  y: 42,  size: 32,  aqua: true,  driftAnim: "orb-drift-a", driftDur: 7,  pulseDur: 10, delay: 4.0 },
+  { x: 88,  y: 85,  size: 58,  aqua: false, driftAnim: "orb-drift-b", driftDur: 13, pulseDur: 6,  delay: 1.2 },
+];
+
 function CinematicBridge() {
-  const { ref, visible } = useScrollReveal(0.2);
+  const { ref, visible } = useScrollReveal(0.15);
   const doubled = [...tickerLines, ...tickerLines];
+
+  const revealStyle = (delay: number) => ({
+    opacity: visible ? 1 : 0,
+    transform: visible ? "translateY(0)" : "translateY(20px)",
+    filter: visible ? "blur(0)" : "blur(6px)",
+    transition: `opacity 900ms cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 900ms cubic-bezier(0.16,1,0.3,1) ${delay}ms, filter 900ms cubic-bezier(0.16,1,0.3,1) ${delay}ms`,
+  });
 
   return (
     <section
       ref={ref}
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 dot-grid overflow-hidden"
+      className="relative py-28 px-6 sm:px-10 dot-grid overflow-hidden"
       data-testid="section-cinematic"
     >
-      <div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full pointer-events-none"
-        style={{
-          background: "radial-gradient(ellipse, rgba(127,255,212,0.055), transparent 62%)",
-          opacity: visible ? 1 : 0,
-          transition: "opacity 2000ms ease",
-        }}
-      />
       <div className="absolute top-0 w-full h-44 bg-gradient-to-b from-[#111111] to-transparent pointer-events-none z-10" />
       <div className="absolute bottom-0 w-full h-44 bg-gradient-to-t from-[#111111] to-transparent pointer-events-none z-10" />
 
-      <div className="relative z-20 w-full max-w-3xl mx-auto flex flex-col items-center gap-14">
+      <div className="relative z-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[65fr_35fr] gap-16 lg:gap-20 items-center">
 
-        <div
-          className="w-full overflow-hidden select-none"
-          style={{
-            height: 320,
-            maskImage: "linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)",
-          }}
-          data-testid="ticker-container"
-        >
-          <div className={visible ? "ticker-scroll" : ""}>
-            {doubled.map((line, i) => (
-              <p
-                key={i}
-                className="text-center leading-none py-[18px]"
-                style={{
-                  fontFamily: "'Space Grotesk', sans-serif",
-                  fontSize: "clamp(1.05rem, 2.5vw, 1.35rem)",
-                  color: i % 2 === 0 ? "rgba(250,214,165,0.55)" : "rgba(250,214,165,0.35)",
-                  letterSpacing: "0.01em",
-                }}
-              >
-                {line}
-              </p>
-            ))}
-          </div>
-        </div>
+        {/* ── LEFT: story arc focal point ── */}
+        <div className="flex flex-col gap-7" data-testid="cinematic-left">
 
-        <div className="text-center" data-testid="cinematic-resolution">
-          <div
-            className="flex items-center justify-center gap-3 mb-7"
-            style={{
-              opacity: visible ? 1 : 0,
-              transition: "opacity 1000ms ease 400ms",
-            }}
-          >
-            <span className="h-px w-10 bg-[#7FFFD4]/40" />
-            <span className="text-[#7FFFD4] text-[11px] font-semibold uppercase tracking-[0.4em]">Enki Solutions</span>
-            <span className="h-px w-10 bg-[#7FFFD4]/40" />
+          <div className="flex items-center gap-3" style={revealStyle(0)}>
+            <span className="h-px w-8 bg-[#7FFFD4]/40" />
+            <span className="text-[#7FFFD4] text-[11px] font-semibold uppercase tracking-[0.45em]">The reality</span>
           </div>
 
           <h2
-            className="font-bold leading-[1.05] tracking-tight"
+            className="font-bold leading-[1.08] tracking-tight text-[#FAD6A5]"
             style={{
               fontFamily: "'Space Grotesk', sans-serif",
-              fontSize: "clamp(2.6rem, 7.5vw, 6.5rem)",
-              opacity: visible ? 1 : 0,
-              transform: visible ? "translateY(0)" : "translateY(24px)",
-              filter: visible ? "blur(0)" : "blur(8px)",
-              transition: "opacity 1000ms cubic-bezier(0.16,1,0.3,1) 600ms, transform 1000ms cubic-bezier(0.16,1,0.3,1) 600ms, filter 1000ms cubic-bezier(0.16,1,0.3,1) 600ms",
+              fontSize: "clamp(2.2rem, 5vw, 3.8rem)",
+              ...revealStyle(120),
             }}
             data-testid="heading-cinematic"
           >
-            <span className="text-[#FAD6A5]">What if you never missed</span>
-            <br />
-            <span className="text-[#7FFFD4]">another lead?</span>
+            Meanwhile, you're spending your evenings on admin instead of with your family.
           </h2>
 
           <p
-            className="mt-5 text-[#FAD6A5]/50 text-lg sm:text-xl"
+            className="text-[#FAD6A5]/60 leading-relaxed"
+            style={{ fontSize: "clamp(1.05rem, 2vw, 1.25rem)", ...revealStyle(260) }}
+          >
+            Chasing estimates that never turned into jobs. Calls you missed while you were on site. Leads that went cold before you could follow up.
+          </p>
+
+          <p
+            className="text-[#FAD6A5] font-medium"
+            style={{ fontSize: "clamp(1.05rem, 2vw, 1.2rem)", ...revealStyle(380) }}
+          >
+            You're not behind. You're just stuck where everyone gets stuck.
+          </p>
+
+          <div className="h-px w-16 bg-[#7FFFD4]/25" style={revealStyle(480)} />
+
+          <h3
+            className="font-bold leading-tight"
             style={{
               fontFamily: "'Space Grotesk', sans-serif",
-              opacity: visible ? 1 : 0,
-              transition: "opacity 900ms ease 1100ms",
+              fontSize: "clamp(1.9rem, 3.8vw, 3rem)",
+              ...revealStyle(580),
             }}
+          >
+            <span className="text-[#FAD6A5]">What if you never missed </span>
+            <span className="text-[#7FFFD4]">another lead?</span>
+          </h3>
+
+          <p
+            className="text-[#FAD6A5]/50"
+            style={{ fontSize: "clamp(1rem, 1.8vw, 1.15rem)", ...revealStyle(720) }}
           >
             That's not a hypothetical. That's what we build.
           </p>
         </div>
+
+        {/* ── RIGHT: ticker + energy orbs ── */}
+        <div className="relative flex items-center justify-center" data-testid="cinematic-right">
+
+          <div
+            className="relative w-full rounded-2xl overflow-hidden"
+            style={{ minHeight: 480 }}
+          >
+            {/* energy orbs */}
+            {orbData.map((orb, i) => (
+              <div
+                key={i}
+                className="absolute rounded-full pointer-events-none"
+                style={{
+                  left: `${orb.x}%`,
+                  top: `${orb.y}%`,
+                  width: orb.size,
+                  height: orb.size,
+                  transform: "translate(-50%, -50%)",
+                  background: orb.aqua
+                    ? `radial-gradient(circle, rgba(127,255,212,0.18) 0%, transparent 70%)`
+                    : `radial-gradient(circle, rgba(250,214,165,0.14) 0%, transparent 70%)`,
+                  filter: "blur(18px)",
+                  animation: `${orb.driftAnim} ${orb.driftDur}s ease-in-out ${orb.delay}s infinite, orb-pulse ${orb.pulseDur}s ease-in-out ${orb.delay * 0.7}s infinite`,
+                  opacity: visible ? 1 : 0,
+                  transition: `opacity 1800ms ease ${i * 120}ms`,
+                }}
+              />
+            ))}
+
+            {/* ticker */}
+            <div
+              className="relative z-10 overflow-hidden select-none"
+              style={{
+                height: 480,
+                maskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
+                WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
+                opacity: visible ? 1 : 0,
+                transition: "opacity 1200ms ease 300ms",
+              }}
+              data-testid="ticker-container"
+            >
+              <div className={visible ? "ticker-scroll" : ""}>
+                {doubled.map((line, i) => (
+                  <p
+                    key={i}
+                    className="text-right leading-none py-4 pr-2"
+                    style={{
+                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontSize: "clamp(0.85rem, 1.6vw, 1.05rem)",
+                      color: i % 3 === 0
+                        ? "rgba(250,214,165,0.65)"
+                        : i % 3 === 1
+                        ? "rgba(250,214,165,0.38)"
+                        : "rgba(127,255,212,0.45)",
+                      letterSpacing: "0.01em",
+                    }}
+                  >
+                    {line}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
   );
