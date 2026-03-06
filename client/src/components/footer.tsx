@@ -3,7 +3,6 @@ import { Link } from "wouter";
 export default function Footer() {
   return (
     <footer className="relative bg-[#111111]" data-testid="footer">
-      <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-transparent to-[#0d0d0d]/40 pointer-events-none" />
       <div className="relative bg-[#0d0d0d]/40">
         <div className="max-w-6xl mx-auto px-6 lg:px-8 py-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
