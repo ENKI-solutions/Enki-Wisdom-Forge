@@ -224,183 +224,22 @@ function PainSection() {
           </div>
         )}
 
+        <RevealSection delay={350}>
+          <div className="max-w-2xl mx-auto text-center pt-4 flex flex-col gap-3">
+            <p className="text-[#FAD6A5] text-base sm:text-lg leading-relaxed font-medium">
+              You're not behind. You're just stuck where everyone gets stuck.
+            </p>
+            <p className="text-[#FAD6A5]/60 text-base sm:text-lg leading-relaxed">
+              No more leads that fall through or missed calls while on site.
+            </p>
+          </div>
+        </RevealSection>
 
       </div>
     </section>
   );
 }
 
-const tickerLines = [
-  "A lead came in while you were on the roof.",
-  "The phone rang at midnight.",
-  "A quote went out — then silence.",
-  "A customer called twice. Then moved on.",
-  "Your best day eaten by admin.",
-  "Another follow-up fell through the cracks.",
-  "A job worth $3,000 — gone.",
-  "You got home too late for dinner.",
-  "A voicemail you never heard.",
-  "A new customer who went with someone else.",
-  "An estimate sitting unread in their inbox.",
-  "A review you never got a chance to ask for.",
-];
-
-const orbData = [
-  { x: 8,   y: 20,  size: 77,  aqua: true,  driftAnim: "orb-drift-a", driftDur: 9,  pulseDur: 7,  delay: 0   },
-  { x: 72,  y: 65,  size: 53,  aqua: false, driftAnim: "orb-drift-b", driftDur: 12, pulseDur: 9,  delay: 1.8 },
-  { x: 42,  y: 80,  size: 36,  aqua: true,  driftAnim: "orb-drift-c", driftDur: 8,  pulseDur: 11, delay: 0.9 },
-  { x: 85,  y: 18,  size: 62,  aqua: false, driftAnim: "orb-drift-a", driftDur: 14, pulseDur: 8,  delay: 3.2 },
-  { x: 25,  y: 55,  size: 28,  aqua: true,  driftAnim: "orb-drift-b", driftDur: 10, pulseDur: 12, delay: 5.1 },
-  { x: 60,  y: 10,  size: 45,  aqua: false, driftAnim: "orb-drift-c", driftDur: 11, pulseDur: 7,  delay: 2.4 },
-  { x: 50,  y: 40,  size: 22,  aqua: true,  driftAnim: "orb-drift-a", driftDur: 7,  pulseDur: 10, delay: 4.0 },
-  { x: 91,  y: 82,  size: 41,  aqua: false, driftAnim: "orb-drift-b", driftDur: 13, pulseDur: 6,  delay: 1.2 },
-  { x: 16,  y: 72,  size: 48,  aqua: false, driftAnim: "orb-drift-c", driftDur: 10, pulseDur: 9,  delay: 3.7 },
-  { x: 33,  y: 30,  size: 31,  aqua: true,  driftAnim: "orb-drift-b", driftDur: 9,  pulseDur: 8,  delay: 6.2 },
-  { x: 78,  y: 45,  size: 54,  aqua: true,  driftAnim: "orb-drift-a", driftDur: 11, pulseDur: 13, delay: 2.0 },
-  { x: 5,   y: 45,  size: 38,  aqua: false, driftAnim: "orb-drift-c", driftDur: 15, pulseDur: 10, delay: 0.5 },
-];
-
-function CinematicBridge() {
-  const { ref, visible } = useScrollReveal(0.15);
-  const doubled = [...tickerLines, ...tickerLines];
-
-  const revealStyle = (delay: number) => ({
-    opacity: visible ? 1 : 0,
-    transform: visible ? "translateY(0)" : "translateY(20px)",
-    filter: visible ? "blur(0)" : "blur(6px)",
-    transition: `opacity 900ms cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 900ms cubic-bezier(0.16,1,0.3,1) ${delay}ms, filter 900ms cubic-bezier(0.16,1,0.3,1) ${delay}ms`,
-  });
-
-  return (
-    <section
-      ref={ref}
-      className="relative py-28 px-6 sm:px-10 dot-grid overflow-hidden"
-      data-testid="section-cinematic"
-    >
-      <div className="absolute top-0 w-full h-44 bg-gradient-to-b from-[#111111] to-transparent pointer-events-none z-10" />
-      <div className="absolute bottom-0 w-full h-44 bg-gradient-to-t from-[#111111] to-transparent pointer-events-none z-10" />
-
-      {/* ── energy orbs — section-level, full width ── */}
-      {orbData.map((orb, i) => (
-        <div
-          key={i}
-          className="absolute rounded-full pointer-events-none"
-          style={{
-            left: `${orb.x}%`,
-            top: `${orb.y}%`,
-            width: orb.size,
-            height: orb.size,
-            transform: "translate(-50%, -50%)",
-            background: orb.aqua
-              ? `radial-gradient(circle, rgba(127,255,212,0.144) 0%, transparent 70%)`
-              : `radial-gradient(circle, rgba(250,214,165,0.112) 0%, transparent 70%)`,
-            filter: "blur(20px)",
-            animation: `${orb.driftAnim} ${orb.driftDur}s ease-in-out ${orb.delay}s infinite, orb-pulse ${orb.pulseDur}s ease-in-out ${orb.delay * 0.7}s infinite`,
-            opacity: visible ? 1 : 0,
-            transition: `opacity 1800ms ease ${i * 100}ms`,
-            zIndex: 5,
-          }}
-        />
-      ))}
-
-      <div className="relative z-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[65fr_35fr] gap-16 lg:gap-20 items-center">
-
-        {/* ── LEFT: story arc focal point ── */}
-        <div className="flex flex-col gap-7" data-testid="cinematic-left">
-
-          <div className="flex items-center gap-3" style={revealStyle(0)}>
-            <span className="h-px w-8 bg-[#7FFFD4]/40" />
-            <span className="text-[#7FFFD4] text-[11px] font-semibold uppercase tracking-[0.45em]">The reality</span>
-          </div>
-
-          <h2
-            className="font-bold leading-[1.08] tracking-tight text-[#FAD6A5]"
-            style={{
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontSize: "clamp(2.2rem, 5vw, 3.8rem)",
-              ...revealStyle(120),
-            }}
-            data-testid="heading-cinematic"
-          >
-            Meanwhile, you're spending your evenings on admin instead of with your family.
-          </h2>
-
-          <p
-            className="text-[#FAD6A5]/60 leading-relaxed"
-            style={{ fontSize: "clamp(1.05rem, 2vw, 1.25rem)", ...revealStyle(260) }}
-          >
-            Chasing estimates that never turned into jobs. Calls you missed while you were on site. Leads that went cold before you could follow up.
-          </p>
-
-          <p
-            className="text-[#FAD6A5] font-medium"
-            style={{ fontSize: "clamp(1.05rem, 2vw, 1.2rem)", ...revealStyle(380) }}
-          >
-            You're not behind. You're just stuck where everyone gets stuck.
-          </p>
-
-          <div className="h-px w-16 bg-[#7FFFD4]/25" style={revealStyle(480)} />
-
-          <h3
-            className="font-bold leading-tight"
-            style={{
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontSize: "clamp(1.9rem, 3.8vw, 3rem)",
-              ...revealStyle(580),
-            }}
-          >
-            <span className="text-[#FAD6A5]">What if you never missed </span>
-            <span className="text-[#7FFFD4]">another lead?</span>
-          </h3>
-
-          <p
-            className="text-[#FAD6A5]/50"
-            style={{ fontSize: "clamp(1rem, 1.8vw, 1.15rem)", ...revealStyle(720) }}
-          >
-            That's not a hypothetical. That's what we build.
-          </p>
-        </div>
-
-        {/* ── RIGHT: ticker ── */}
-        <div className="relative flex items-center justify-center" data-testid="cinematic-right">
-          <div
-            className="relative z-10 w-full overflow-hidden select-none"
-            style={{
-              height: 480,
-              maskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
-              WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
-              opacity: visible ? 1 : 0,
-              transition: "opacity 1200ms ease 300ms",
-            }}
-            data-testid="ticker-container"
-          >
-            <div className={visible ? "ticker-scroll" : ""}>
-              {doubled.map((line, i) => (
-                <p
-                  key={i}
-                  className="text-right leading-none py-4 pr-2"
-                  style={{
-                    fontFamily: "'Space Grotesk', sans-serif",
-                    fontSize: "clamp(0.85rem, 1.6vw, 1.05rem)",
-                    color: i % 3 === 0
-                      ? "rgba(250,214,165,0.65)"
-                      : i % 3 === 1
-                      ? "rgba(250,214,165,0.38)"
-                      : "rgba(127,255,212,0.45)",
-                    letterSpacing: "0.01em",
-                  }}
-                >
-                  {line}
-                </p>
-              ))}
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  );
-}
 
 const services = [
   {
@@ -519,9 +358,6 @@ export default function Home() {
 
       {/* ─── Pain Point ───────────────────────────────────── */}
       <PainSection />
-
-      {/* ─── Cinematic Bridge ─────────────────────────────── */}
-      <CinematicBridge />
 
       {/* ─── About / Philosophy ───────────────────────────── */}
       <section className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-about">
