@@ -246,14 +246,18 @@ const tickerLines = [
 ];
 
 const orbData = [
-  { x: 12,  y: 18,  size: 110, aqua: true,  driftAnim: "orb-drift-a", driftDur: 9,  pulseDur: 7,  delay: 0   },
-  { x: 68,  y: 62,  size: 75,  aqua: false, driftAnim: "orb-drift-b", driftDur: 12, pulseDur: 9,  delay: 1.8 },
-  { x: 38,  y: 78,  size: 52,  aqua: true,  driftAnim: "orb-drift-c", driftDur: 8,  pulseDur: 11, delay: 0.9 },
-  { x: 82,  y: 22,  size: 88,  aqua: false, driftAnim: "orb-drift-a", driftDur: 14, pulseDur: 8,  delay: 3.2 },
-  { x: 22,  y: 52,  size: 40,  aqua: true,  driftAnim: "orb-drift-b", driftDur: 10, pulseDur: 12, delay: 5.1 },
-  { x: 58,  y: 8,   size: 64,  aqua: false, driftAnim: "orb-drift-c", driftDur: 11, pulseDur: 7,  delay: 2.4 },
-  { x: 48,  y: 42,  size: 32,  aqua: true,  driftAnim: "orb-drift-a", driftDur: 7,  pulseDur: 10, delay: 4.0 },
-  { x: 88,  y: 85,  size: 58,  aqua: false, driftAnim: "orb-drift-b", driftDur: 13, pulseDur: 6,  delay: 1.2 },
+  { x: 8,   y: 20,  size: 77,  aqua: true,  driftAnim: "orb-drift-a", driftDur: 9,  pulseDur: 7,  delay: 0   },
+  { x: 72,  y: 65,  size: 53,  aqua: false, driftAnim: "orb-drift-b", driftDur: 12, pulseDur: 9,  delay: 1.8 },
+  { x: 42,  y: 80,  size: 36,  aqua: true,  driftAnim: "orb-drift-c", driftDur: 8,  pulseDur: 11, delay: 0.9 },
+  { x: 85,  y: 18,  size: 62,  aqua: false, driftAnim: "orb-drift-a", driftDur: 14, pulseDur: 8,  delay: 3.2 },
+  { x: 25,  y: 55,  size: 28,  aqua: true,  driftAnim: "orb-drift-b", driftDur: 10, pulseDur: 12, delay: 5.1 },
+  { x: 60,  y: 10,  size: 45,  aqua: false, driftAnim: "orb-drift-c", driftDur: 11, pulseDur: 7,  delay: 2.4 },
+  { x: 50,  y: 40,  size: 22,  aqua: true,  driftAnim: "orb-drift-a", driftDur: 7,  pulseDur: 10, delay: 4.0 },
+  { x: 91,  y: 82,  size: 41,  aqua: false, driftAnim: "orb-drift-b", driftDur: 13, pulseDur: 6,  delay: 1.2 },
+  { x: 16,  y: 72,  size: 48,  aqua: false, driftAnim: "orb-drift-c", driftDur: 10, pulseDur: 9,  delay: 3.7 },
+  { x: 33,  y: 30,  size: 31,  aqua: true,  driftAnim: "orb-drift-b", driftDur: 9,  pulseDur: 8,  delay: 6.2 },
+  { x: 78,  y: 45,  size: 54,  aqua: true,  driftAnim: "orb-drift-a", driftDur: 11, pulseDur: 13, delay: 2.0 },
+  { x: 5,   y: 45,  size: 38,  aqua: false, driftAnim: "orb-drift-c", driftDur: 15, pulseDur: 10, delay: 0.5 },
 ];
 
 function CinematicBridge() {
@@ -275,6 +279,29 @@ function CinematicBridge() {
     >
       <div className="absolute top-0 w-full h-44 bg-gradient-to-b from-[#111111] to-transparent pointer-events-none z-10" />
       <div className="absolute bottom-0 w-full h-44 bg-gradient-to-t from-[#111111] to-transparent pointer-events-none z-10" />
+
+      {/* ── energy orbs — section-level, full width ── */}
+      {orbData.map((orb, i) => (
+        <div
+          key={i}
+          className="absolute rounded-full pointer-events-none"
+          style={{
+            left: `${orb.x}%`,
+            top: `${orb.y}%`,
+            width: orb.size,
+            height: orb.size,
+            transform: "translate(-50%, -50%)",
+            background: orb.aqua
+              ? `radial-gradient(circle, rgba(127,255,212,0.144) 0%, transparent 70%)`
+              : `radial-gradient(circle, rgba(250,214,165,0.112) 0%, transparent 70%)`,
+            filter: "blur(20px)",
+            animation: `${orb.driftAnim} ${orb.driftDur}s ease-in-out ${orb.delay}s infinite, orb-pulse ${orb.pulseDur}s ease-in-out ${orb.delay * 0.7}s infinite`,
+            opacity: visible ? 1 : 0,
+            transition: `opacity 1800ms ease ${i * 100}ms`,
+            zIndex: 5,
+          }}
+        />
+      ))}
 
       <div className="relative z-20 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[65fr_35fr] gap-16 lg:gap-20 items-center">
 
@@ -334,67 +361,38 @@ function CinematicBridge() {
           </p>
         </div>
 
-        {/* ── RIGHT: ticker + energy orbs ── */}
+        {/* ── RIGHT: ticker ── */}
         <div className="relative flex items-center justify-center" data-testid="cinematic-right">
-
           <div
-            className="relative w-full rounded-2xl overflow-hidden"
-            style={{ minHeight: 480 }}
+            className="relative z-10 w-full overflow-hidden select-none"
+            style={{
+              height: 480,
+              maskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
+              WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
+              opacity: visible ? 1 : 0,
+              transition: "opacity 1200ms ease 300ms",
+            }}
+            data-testid="ticker-container"
           >
-            {/* energy orbs */}
-            {orbData.map((orb, i) => (
-              <div
-                key={i}
-                className="absolute rounded-full pointer-events-none"
-                style={{
-                  left: `${orb.x}%`,
-                  top: `${orb.y}%`,
-                  width: orb.size,
-                  height: orb.size,
-                  transform: "translate(-50%, -50%)",
-                  background: orb.aqua
-                    ? `radial-gradient(circle, rgba(127,255,212,0.18) 0%, transparent 70%)`
-                    : `radial-gradient(circle, rgba(250,214,165,0.14) 0%, transparent 70%)`,
-                  filter: "blur(18px)",
-                  animation: `${orb.driftAnim} ${orb.driftDur}s ease-in-out ${orb.delay}s infinite, orb-pulse ${orb.pulseDur}s ease-in-out ${orb.delay * 0.7}s infinite`,
-                  opacity: visible ? 1 : 0,
-                  transition: `opacity 1800ms ease ${i * 120}ms`,
-                }}
-              />
-            ))}
-
-            {/* ticker */}
-            <div
-              className="relative z-10 overflow-hidden select-none"
-              style={{
-                height: 480,
-                maskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
-                WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
-                opacity: visible ? 1 : 0,
-                transition: "opacity 1200ms ease 300ms",
-              }}
-              data-testid="ticker-container"
-            >
-              <div className={visible ? "ticker-scroll" : ""}>
-                {doubled.map((line, i) => (
-                  <p
-                    key={i}
-                    className="text-right leading-none py-4 pr-2"
-                    style={{
-                      fontFamily: "'Space Grotesk', sans-serif",
-                      fontSize: "clamp(0.85rem, 1.6vw, 1.05rem)",
-                      color: i % 3 === 0
-                        ? "rgba(250,214,165,0.65)"
-                        : i % 3 === 1
-                        ? "rgba(250,214,165,0.38)"
-                        : "rgba(127,255,212,0.45)",
-                      letterSpacing: "0.01em",
-                    }}
-                  >
-                    {line}
-                  </p>
-                ))}
-              </div>
+            <div className={visible ? "ticker-scroll" : ""}>
+              {doubled.map((line, i) => (
+                <p
+                  key={i}
+                  className="text-right leading-none py-4 pr-2"
+                  style={{
+                    fontFamily: "'Space Grotesk', sans-serif",
+                    fontSize: "clamp(0.85rem, 1.6vw, 1.05rem)",
+                    color: i % 3 === 0
+                      ? "rgba(250,214,165,0.65)"
+                      : i % 3 === 1
+                      ? "rgba(250,214,165,0.38)"
+                      : "rgba(127,255,212,0.45)",
+                    letterSpacing: "0.01em",
+                  }}
+                >
+                  {line}
+                </p>
+              ))}
             </div>
           </div>
         </div>
