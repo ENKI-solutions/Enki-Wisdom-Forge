@@ -95,15 +95,15 @@ const painStats = [
     suffix: "x",
     label: "more likely to qualify a lead if you respond within one hour",
     source: "Harvard Business Review",
-    ring: null,
+    ring: 100,
     accent: false,
   },
   {
     value: 21,
     suffix: "x",
-    label: "more likely to lose a lead if response time is 30 minutes instead of five",
+    label: "more likely to lose a lead if response time is 30 minutes instead of 5",
     source: "MIT",
-    ring: null,
+    ring: 100,
     accent: true,
   },
   {
