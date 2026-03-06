@@ -174,6 +174,21 @@ function StatBubble({ stat, active, index }: { stat: typeof painStats[0]; active
 
 function PainSection() {
   const { ref, visible } = useScrollReveal(0.15);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!scrollRef.current) return;
+      const rect = scrollRef.current.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      const progress = Math.max(0, Math.min(1, (windowHeight - rect.top) / (windowHeight + rect.height)));
+      setScrollProgress(progress);
+    };
+    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <section ref={ref} className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-pain">
@@ -186,7 +201,7 @@ function PainSection() {
       <div className="absolute right-0 bottom-0 w-[300px] h-[300px] bg-[#7FFFD4]/[0.02] rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute left-1/2 top-0 -translate-x-1/2 w-[600px] h-[300px] bg-[#7FFFD4]/[0.015] rounded-full blur-[130px] pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto relative z-10">
+      <div ref={scrollRef} className="max-w-6xl mx-auto relative z-10">
         <div className="text-center mb-16">
           <RevealSection>
             <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-5">The reality</p>
@@ -226,10 +241,20 @@ function PainSection() {
 
         <RevealSection delay={350}>
           <div className="max-w-2xl mx-auto text-center pt-4 flex flex-col gap-3">
-            <p className="text-[#FAD6A5] text-base sm:text-lg leading-relaxed font-medium">
+            <p 
+              className="text-base sm:text-lg leading-relaxed font-medium transition-colors duration-500"
+              style={{ 
+                color: `rgba(250, 214, 165, ${1 - (0.4 * scrollProgress)})`,
+              }}
+            >
               You're not behind. You're just stuck where everyone gets stuck.
             </p>
-            <p className="text-[#FAD6A5]/60 text-base sm:text-lg leading-relaxed">
+            <p 
+              className="text-base sm:text-lg leading-relaxed transition-colors duration-500"
+              style={{ 
+                color: `rgba(250, 214, 165, ${0.6 + (0.4 * scrollProgress)})`,
+              }}
+            >
               No more leads that fall through or missed calls while on site.
             </p>
           </div>
