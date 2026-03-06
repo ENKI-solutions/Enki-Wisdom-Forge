@@ -438,7 +438,7 @@ export default function Home() {
                     src={benjaminPhoto}
                     alt="Benjamin Rytting, founder of Enki Solutions"
                     className="w-full h-full object-cover"
-                    style={{ objectPosition: 'center 10%', filter: 'grayscale(85%) brightness(0.72)' }}
+                    style={{ objectPosition: 'center 10%', filter: 'grayscale(65%) brightness(0.72)' }}
                     data-testid="img-benjamin"
                   />
                   <div className="absolute inset-0 bg-[#7FFFD4]/[0.06] pointer-events-none" />
