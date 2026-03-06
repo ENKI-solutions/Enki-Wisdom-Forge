@@ -397,9 +397,9 @@ export default function Home() {
       {/* ─── About / Philosophy ───────────────────────────── */}
       <section ref={aboutGradRef} className="relative py-28 px-6 dot-grid overflow-x-hidden" data-testid="section-about">
         <Constellation
-          opacity={0.07}
-          points={[[75,12],[88,28],[82,48],[92,62],[78,78],[65,58],[70,35]]}
-          connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[1,6],[2,5]]}
+          opacity={0.13}
+          points={[[72,-6],[100,10],[112,32],[106,58],[95,85],[75,102],[60,72],[65,38],[84,48],[90,22]]}
+          connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[1,8],[8,3],[7,8],[8,9],[9,1],[0,9],[6,4]]}
         />
         <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: aboutGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
           <div className="absolute right-0 top-1/3 w-[500px] h-[600px] bg-[#7FFFD4]/[0.03] rounded-full blur-[140px] pointer-events-none" />
@@ -438,7 +438,7 @@ export default function Home() {
                     src={benjaminPhoto}
                     alt="Benjamin Rytting, founder of Enki Solutions"
                     className="w-full h-full object-cover"
-                    style={{ objectPosition: 'center 10%', filter: 'grayscale(65%) brightness(0.72)' }}
+                    style={{ objectPosition: 'center 10%', filter: 'grayscale(45%) brightness(0.72)' }}
                     data-testid="img-benjamin"
                   />
                   <div className="absolute inset-0 bg-[#7FFFD4]/[0.06] pointer-events-none" />
