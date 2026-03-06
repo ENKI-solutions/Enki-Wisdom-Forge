@@ -203,7 +203,7 @@ function PainSection() {
           </RevealSection>
           <RevealSection delay={120}>
             <p className="text-[#FAD6A5]/55 text-lg leading-relaxed max-w-2xl mx-auto">
-              While you're on the job, spending time with loved ones, or even sleeping, you can't answer calls.But customers move on to whoever picks up first.
+              While you're on the job, spending time with loved ones, or even sleeping, you can't answer calls. But customers move on to whoever picks up first.
             </p>
           </RevealSection>
         </div>
@@ -224,78 +224,122 @@ function PainSection() {
           </div>
         )}
 
+        <RevealSection delay={350}>
+          <div className="max-w-2xl mx-auto text-center pt-4">
+            <p className="text-[#FAD6A5]/60 text-base sm:text-lg leading-relaxed mb-3">
+              Meanwhile, you're spending your evenings on admin instead of with your family. Chasing estimates that never turned into jobs.
+            </p>
+            <p className="text-[#FAD6A5] text-base sm:text-lg leading-relaxed font-medium">
+              You're not behind. You're just stuck where everyone gets stuck.
+            </p>
+          </div>
+        </RevealSection>
+
       </div>
     </section>
   );
 }
 
+function CinematicWord({ word, visible, delay, color }: {
+  word: string; visible: boolean; delay: number; color?: string;
+}) {
+  return (
+    <span
+      className="inline-block"
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "translateY(0) scale(1)" : "translateY(36px) scale(0.96)",
+        filter: visible ? "blur(0px)" : "blur(10px)",
+        transition: "opacity 900ms cubic-bezier(0.16,1,0.3,1), transform 900ms cubic-bezier(0.16,1,0.3,1), filter 900ms cubic-bezier(0.16,1,0.3,1)",
+        transitionDelay: visible ? `${delay}ms` : "0ms",
+        color: color,
+        marginRight: "0.28em",
+      }}
+    >
+      {word}
+    </span>
+  );
+}
+
 function CinematicBridge() {
-  const { ref, visible } = useScrollReveal(0.3);
+  const { ref, visible } = useScrollReveal(0.25);
+
+  const line1 = ["What", "if", "you", "never", "missed"];
+  const line2 = ["another", "lead?"];
+  const sub1 = ["That's", "not", "a", "hypothetical."];
+  const sub2 = ["That's", "what", "we", "build."];
+
+  const baseDelay = 100;
+  const wordGap = 95;
+  const l1End = baseDelay + line1.length * wordGap;
+  const l2End = l1End + 120 + line2.length * wordGap;
+  const s1End = l2End + 260 + sub1.length * wordGap;
+
   return (
     <section
       ref={ref}
-      className="relative min-h-[80vh] flex items-center justify-center px-6 overflow-hidden bg-[#111111]"
+      className="relative min-h-screen flex items-center justify-center px-6 dot-grid overflow-hidden"
       data-testid="section-cinematic"
     >
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(127,255,212,0.05), transparent)" }} />
-      <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#111111] to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#111111] to-transparent pointer-events-none" />
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#7FFFD4]/[0.04] rounded-full blur-[160px] pointer-events-none" />
+      <div
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full pointer-events-none"
+        style={{
+          background: "radial-gradient(ellipse, rgba(127,255,212,0.07), transparent 65%)",
+          opacity: visible ? 1 : 0,
+          transition: "opacity 2400ms ease",
+        }}
+      />
+      <div className="absolute top-0 w-full h-48 bg-gradient-to-b from-[#111111] to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 w-full h-48 bg-gradient-to-t from-[#111111] to-transparent pointer-events-none" />
 
-      <div className="relative z-10 text-center max-w-4xl mx-auto">
+      <div className="relative z-10 text-center max-w-5xl mx-auto select-none">
         <div
-          className="cinematic-line mb-10 flex items-center justify-center gap-4"
-          style={{ animationDelay: visible ? "0ms" : "9999s" }}
+          className="flex items-center justify-center gap-4 mb-12"
+          style={{
+            opacity: visible ? 1 : 0,
+            transform: visible ? "none" : "translateY(16px)",
+            filter: visible ? "blur(0)" : "blur(6px)",
+            transition: "opacity 800ms ease, transform 800ms ease, filter 800ms ease",
+            transitionDelay: visible ? "0ms" : "0ms",
+          }}
         >
-          <span className="block w-10 h-px bg-[#7FFFD4]/40" />
-          <span className="text-[#7FFFD4] text-xs font-semibold uppercase tracking-[0.35em]">The solution</span>
-          <span className="block w-10 h-px bg-[#7FFFD4]/40" />
+          <span className="block h-px bg-gradient-to-r from-transparent to-[#7FFFD4]/50" style={{ width: 48 }} />
+          <span className="text-[#7FFFD4] text-[11px] font-semibold uppercase tracking-[0.45em]">Enki Solutions</span>
+          <span className="block h-px bg-gradient-to-l from-transparent to-[#7FFFD4]/50" style={{ width: 48 }} />
         </div>
 
         <h2
-          className="cinematic-line text-[#FAD6A5] font-bold leading-[1.05] tracking-tight mb-6"
-          style={{
-            fontFamily: "'Space Grotesk', sans-serif",
-            fontSize: "clamp(2.8rem, 7vw, 6rem)",
-            animationDelay: visible ? "180ms" : "9999s",
-          }}
+          className="font-bold leading-[1.06] tracking-tight mb-8"
+          style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(3.2rem, 9vw, 7.5rem)" }}
           data-testid="heading-cinematic"
         >
-          What if you never missed<br />
-          <span className="text-[#7FFFD4]">another lead?</span>
+          <span className="block mb-1">
+            {line1.map((w, i) => (
+              <CinematicWord key={i} word={w} visible={visible} delay={baseDelay + i * wordGap} color="#FAD6A5" />
+            ))}
+          </span>
+          <span className="block">
+            {line2.map((w, i) => (
+              <CinematicWord key={i} word={w} visible={visible} delay={l1End + 120 + i * wordGap} color="#7FFFD4" />
+            ))}
+          </span>
         </h2>
 
         <p
-          className="cinematic-line text-[#FAD6A5]/50 text-lg sm:text-xl leading-relaxed mb-14 max-w-xl mx-auto"
-          style={{ animationDelay: visible ? "420ms" : "9999s" }}
+          className="text-lg sm:text-xl leading-relaxed"
+          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
         >
-          That's not a hypothetical.<br />That's what we build.
+          <span className="block mb-1">
+            {sub1.map((w, i) => (
+              <CinematicWord key={i} word={w} visible={visible} delay={l2End + 260 + i * wordGap} color="rgba(250,214,165,0.45)" />
+            ))}
+          </span>
+          <span className="block">
+            {sub2.map((w, i) => (
+              <CinematicWord key={i} word={w} visible={visible} delay={s1End + 80 + i * wordGap} color="rgba(250,214,165,0.7)" />
+            ))}
+          </span>
         </p>
-
-        <div
-          className="cinematic-line flex flex-col sm:flex-row items-center justify-center gap-5"
-          style={{ animationDelay: visible ? "640ms" : "9999s" }}
-        >
-          <Button
-            asChild
-            size="lg"
-            className="bg-[#7FFFD4] text-[#111111] font-semibold px-10 rounded-md btn-glow"
-            data-testid="button-cinematic-cta"
-          >
-            <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
-              Book a Free Call
-            </a>
-          </Button>
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="border-white/20 text-[#FAD6A5] bg-transparent font-semibold px-8 rounded-md btn-outline-glow"
-            data-testid="button-cinematic-services"
-          >
-            <Link href="/services">See How It Works <ArrowRight size={16} className="ml-2" /></Link>
-          </Button>
-        </div>
       </div>
     </section>
   );
