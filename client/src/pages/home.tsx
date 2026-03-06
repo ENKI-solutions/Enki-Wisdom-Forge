@@ -402,7 +402,8 @@ export default function Home() {
           connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[1,8],[8,3],[7,8],[8,9],[9,1],[0,9],[6,4]]}
         />
         <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: aboutGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
-          <div className="absolute right-0 top-1/3 w-[500px] h-[600px] bg-[#7FFFD4]/[0.03] rounded-full blur-[140px] pointer-events-none" />
+          <div className="absolute right-0 top-0 w-[400px] h-[400px] bg-[#7FFFD4]/[0.015] rounded-full blur-[160px] pointer-events-none" />
+          <div className="absolute left-0 bottom-0 w-[400px] h-[400px] bg-[#0d0d0d]/60 rounded-full blur-[100px] pointer-events-none" />
         </div>
 
         <div className="max-w-4xl mx-auto relative z-10">
