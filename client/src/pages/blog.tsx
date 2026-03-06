@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import Constellation from "@/components/constellation";
+import { useInView } from "@/hooks/use-in-view";
 
 const upcomingTopics = [
   "Why most trades businesses are losing leads without knowing it",
@@ -14,18 +15,22 @@ const upcomingTopics = [
 ];
 
 export default function Blog() {
+  const { ref: blogHeroGradRef, inView: blogHeroGradIn } = useInView();
+
   return (
     <div className="min-h-screen bg-[#111111]" style={{ fontFamily: "'Inter', sans-serif" }}>
       <Nav />
 
-      <section className="relative pt-40 pb-32 px-6 dot-grid overflow-hidden" data-testid="section-blog-hero">
+      <section ref={blogHeroGradRef} className="relative pt-40 pb-32 px-6 dot-grid overflow-hidden" data-testid="section-blog-hero">
         <Constellation
           opacity={0.07}
           points={[[10,20],[18,42],[8,62],[20,78],[30,55],[25,32],[42,18],[38,48]]}
           connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,5],[2,4],[0,6],[6,7],[7,4]]}
         />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#7FFFD4]/[0.04] rounded-full blur-[150px] pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-[300px] h-[300px] bg-[#FAD6A5]/[0.02] rounded-full blur-[120px] pointer-events-none" />
+        <div style={{ opacity: blogHeroGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#7FFFD4]/[0.04] rounded-full blur-[150px] pointer-events-none" />
+          <div className="absolute bottom-0 right-1/4 w-[300px] h-[300px] bg-[#FAD6A5]/[0.02] rounded-full blur-[120px] pointer-events-none" />
+        </div>
 
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <div className="w-14 h-14 bg-[#7FFFD4]/10 rounded-md flex items-center justify-center mx-auto mb-8">
