@@ -197,13 +197,13 @@ function PainSection() {
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               data-testid="heading-pain"
             >
-              Your business is leaking money<br />
+              Your business is losing money<br />
               <span className="text-[#7FFFD4]">and you might not even know it.</span>
             </h2>
           </RevealSection>
           <RevealSection delay={120}>
             <p className="text-[#FAD6A5]/55 text-lg leading-relaxed max-w-2xl mx-auto">
-              While you're on the job, leads go cold, calls go unanswered, and customers move on to whoever picks up first. These aren't guesses — they're industry numbers.
+              While you're on the job, spending time with loved ones, or even sleeping, you can't answer calls.But customers move on to whoever picks up first.
             </p>
           </RevealSection>
         </div>
@@ -224,31 +224,78 @@ function PainSection() {
           </div>
         )}
 
-        <RevealSection delay={300}>
-          <div className="max-w-3xl mx-auto">
-            <div className="p-8 bg-white/[0.025] border border-white/[0.07] rounded-xl">
-              <div className="flex flex-col md:flex-row gap-8 items-start">
-                <div className="flex-1 space-y-4">
-                  <p className="text-[#FAD6A5]/70 text-base leading-relaxed">
-                    Meanwhile, you're spending your evenings on admin instead of with your family. Answering the same questions over and over. Chasing down estimates that never turned into jobs.
-                  </p>
-                  <p className="text-[#FAD6A5] text-base leading-relaxed font-medium">
-                    You're not behind — you're just stuck where every small business owner gets stuck. And now there's a way out.
-                  </p>
-                </div>
-                <div className="flex-shrink-0 w-px h-auto self-stretch bg-gradient-to-b from-transparent via-[#7FFFD4]/20 to-transparent hidden md:block" />
-                <div className="flex-shrink-0 md:max-w-[200px]">
-                  <p className="text-[#7FFFD4] text-sm font-semibold mb-2" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-                    That's where we come in.
-                  </p>
-                  <p className="text-[#FAD6A5]/50 text-sm leading-relaxed">
-                    Enki Solutions closes the gap between where you are and where AI can take you.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </RevealSection>
+      </div>
+    </section>
+  );
+}
+
+function CinematicBridge() {
+  const { ref, visible } = useScrollReveal(0.3);
+  return (
+    <section
+      ref={ref}
+      className="relative min-h-[80vh] flex items-center justify-center px-6 overflow-hidden bg-[#111111]"
+      data-testid="section-cinematic"
+    >
+      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(127,255,212,0.05), transparent)" }} />
+      <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#111111] to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#111111] to-transparent pointer-events-none" />
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#7FFFD4]/[0.04] rounded-full blur-[160px] pointer-events-none" />
+
+      <div className="relative z-10 text-center max-w-4xl mx-auto">
+        <div
+          className="cinematic-line mb-10 flex items-center justify-center gap-4"
+          style={{ animationDelay: visible ? "0ms" : "9999s" }}
+        >
+          <span className="block w-10 h-px bg-[#7FFFD4]/40" />
+          <span className="text-[#7FFFD4] text-xs font-semibold uppercase tracking-[0.35em]">The solution</span>
+          <span className="block w-10 h-px bg-[#7FFFD4]/40" />
+        </div>
+
+        <h2
+          className="cinematic-line text-[#FAD6A5] font-bold leading-[1.05] tracking-tight mb-6"
+          style={{
+            fontFamily: "'Space Grotesk', sans-serif",
+            fontSize: "clamp(2.8rem, 7vw, 6rem)",
+            animationDelay: visible ? "180ms" : "9999s",
+          }}
+          data-testid="heading-cinematic"
+        >
+          What if you never missed<br />
+          <span className="text-[#7FFFD4]">another lead?</span>
+        </h2>
+
+        <p
+          className="cinematic-line text-[#FAD6A5]/50 text-lg sm:text-xl leading-relaxed mb-14 max-w-xl mx-auto"
+          style={{ animationDelay: visible ? "420ms" : "9999s" }}
+        >
+          That's not a hypothetical.<br />That's what we build.
+        </p>
+
+        <div
+          className="cinematic-line flex flex-col sm:flex-row items-center justify-center gap-5"
+          style={{ animationDelay: visible ? "640ms" : "9999s" }}
+        >
+          <Button
+            asChild
+            size="lg"
+            className="bg-[#7FFFD4] text-[#111111] font-semibold px-10 rounded-md btn-glow"
+            data-testid="button-cinematic-cta"
+          >
+            <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
+              Book a Free Call
+            </a>
+          </Button>
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="border-white/20 text-[#FAD6A5] bg-transparent font-semibold px-8 rounded-md btn-outline-glow"
+            data-testid="button-cinematic-services"
+          >
+            <Link href="/services">See How It Works <ArrowRight size={16} className="ml-2" /></Link>
+          </Button>
+        </div>
       </div>
     </section>
   );
@@ -336,7 +383,7 @@ export default function Home() {
           </h1>
 
           <p className="text-[#FAD6A5]/60 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto mb-10" data-testid="text-hero-sub">
-            While you build the world, we handle the tech. Enki Solutions helps companies use AI to win more work, provide elite service, and experience faster growth. We handle the tech. You focus on building a better future.
+            While you change the world, we handle the tech. Enki Solutions helps companies use AI to win more work, provide elite service, and experience faster growth. We provide the tech so you can focus on building a better future.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center" data-testid="cta-hero">
@@ -371,6 +418,9 @@ export default function Home() {
 
       {/* ─── Pain Point ───────────────────────────────────── */}
       <PainSection />
+
+      {/* ─── Cinematic Bridge ─────────────────────────────── */}
+      <CinematicBridge />
 
       {/* ─── About / Philosophy ───────────────────────────── */}
       <section className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-about">

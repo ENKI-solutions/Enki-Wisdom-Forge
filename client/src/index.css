@@ -331,6 +331,15 @@
     animation: float-up 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
+  @keyframes cinematic-up {
+    0%   { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+    100% { opacity: 1; transform: translateY(0);    filter: blur(0); }
+  }
+  .cinematic-line {
+    opacity: 0;
+    animation: cinematic-up 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
   /* Hide ugly search cancel button in Chrome until we can style it properly */
   input[type="search"]::-webkit-search-cancel-button {
     @apply hidden;
