@@ -240,106 +240,112 @@ function PainSection() {
   );
 }
 
-function CinematicWord({ word, visible, delay, color }: {
-  word: string; visible: boolean; delay: number; color?: string;
-}) {
-  return (
-    <span
-      className="inline-block"
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0) scale(1)" : "translateY(36px) scale(0.96)",
-        filter: visible ? "blur(0px)" : "blur(10px)",
-        transition: "opacity 900ms cubic-bezier(0.16,1,0.3,1), transform 900ms cubic-bezier(0.16,1,0.3,1), filter 900ms cubic-bezier(0.16,1,0.3,1)",
-        transitionDelay: visible ? `${delay}ms` : "0ms",
-        color: color,
-        marginRight: "0.28em",
-      }}
-    >
-      {word}
-    </span>
-  );
-}
+const tickerLines = [
+  "A lead came in while you were on the roof.",
+  "The phone rang at midnight.",
+  "A quote went out — then silence.",
+  "A customer called twice. Then moved on.",
+  "Your best day eaten by admin.",
+  "Another follow-up fell through the cracks.",
+  "A job worth $3,000 — gone.",
+  "You got home too late for dinner.",
+  "A voicemail you never heard.",
+  "A new customer who went with someone else.",
+  "An estimate sitting unread in their inbox.",
+  "A review you never got a chance to ask for.",
+];
 
 function CinematicBridge() {
-  const { ref, visible } = useScrollReveal(0.25);
-
-  const line1 = ["What", "if", "you", "never", "missed"];
-  const line2 = ["another", "lead?"];
-  const sub1 = ["That's", "not", "a", "hypothetical."];
-  const sub2 = ["That's", "what", "we", "build."];
-
-  const baseDelay = 100;
-  const wordGap = 95;
-  const l1End = baseDelay + line1.length * wordGap;
-  const l2End = l1End + 120 + line2.length * wordGap;
-  const s1End = l2End + 260 + sub1.length * wordGap;
+  const { ref, visible } = useScrollReveal(0.2);
+  const doubled = [...tickerLines, ...tickerLines];
 
   return (
     <section
       ref={ref}
-      className="relative min-h-screen flex items-center justify-center px-6 dot-grid overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center px-6 dot-grid overflow-hidden"
       data-testid="section-cinematic"
     >
       <div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full pointer-events-none"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse, rgba(127,255,212,0.07), transparent 65%)",
+          background: "radial-gradient(ellipse, rgba(127,255,212,0.055), transparent 62%)",
           opacity: visible ? 1 : 0,
-          transition: "opacity 2400ms ease",
+          transition: "opacity 2000ms ease",
         }}
       />
-      <div className="absolute top-0 w-full h-48 bg-gradient-to-b from-[#111111] to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 w-full h-48 bg-gradient-to-t from-[#111111] to-transparent pointer-events-none" />
+      <div className="absolute top-0 w-full h-44 bg-gradient-to-b from-[#111111] to-transparent pointer-events-none z-10" />
+      <div className="absolute bottom-0 w-full h-44 bg-gradient-to-t from-[#111111] to-transparent pointer-events-none z-10" />
 
-      <div className="relative z-10 text-center max-w-5xl mx-auto select-none">
+      <div className="relative z-20 w-full max-w-3xl mx-auto flex flex-col items-center gap-14">
+
         <div
-          className="flex items-center justify-center gap-4 mb-12"
+          className="w-full overflow-hidden select-none"
           style={{
-            opacity: visible ? 1 : 0,
-            transform: visible ? "none" : "translateY(16px)",
-            filter: visible ? "blur(0)" : "blur(6px)",
-            transition: "opacity 800ms ease, transform 800ms ease, filter 800ms ease",
-            transitionDelay: visible ? "0ms" : "0ms",
+            height: 320,
+            maskImage: "linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)",
           }}
+          data-testid="ticker-container"
         >
-          <span className="block h-px bg-gradient-to-r from-transparent to-[#7FFFD4]/50" style={{ width: 48 }} />
-          <span className="text-[#7FFFD4] text-[11px] font-semibold uppercase tracking-[0.45em]">Enki Solutions</span>
-          <span className="block h-px bg-gradient-to-l from-transparent to-[#7FFFD4]/50" style={{ width: 48 }} />
+          <div className={visible ? "ticker-scroll" : ""}>
+            {doubled.map((line, i) => (
+              <p
+                key={i}
+                className="text-center leading-none py-[18px]"
+                style={{
+                  fontFamily: "'Space Grotesk', sans-serif",
+                  fontSize: "clamp(1.05rem, 2.5vw, 1.35rem)",
+                  color: i % 2 === 0 ? "rgba(250,214,165,0.55)" : "rgba(250,214,165,0.35)",
+                  letterSpacing: "0.01em",
+                }}
+              >
+                {line}
+              </p>
+            ))}
+          </div>
         </div>
 
-        <h2
-          className="font-bold leading-[1.06] tracking-tight mb-8"
-          style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(3.2rem, 9vw, 7.5rem)" }}
-          data-testid="heading-cinematic"
-        >
-          <span className="block mb-1">
-            {line1.map((w, i) => (
-              <CinematicWord key={i} word={w} visible={visible} delay={baseDelay + i * wordGap} color="#FAD6A5" />
-            ))}
-          </span>
-          <span className="block">
-            {line2.map((w, i) => (
-              <CinematicWord key={i} word={w} visible={visible} delay={l1End + 120 + i * wordGap} color="#7FFFD4" />
-            ))}
-          </span>
-        </h2>
+        <div className="text-center" data-testid="cinematic-resolution">
+          <div
+            className="flex items-center justify-center gap-3 mb-7"
+            style={{
+              opacity: visible ? 1 : 0,
+              transition: "opacity 1000ms ease 400ms",
+            }}
+          >
+            <span className="h-px w-10 bg-[#7FFFD4]/40" />
+            <span className="text-[#7FFFD4] text-[11px] font-semibold uppercase tracking-[0.4em]">Enki Solutions</span>
+            <span className="h-px w-10 bg-[#7FFFD4]/40" />
+          </div>
 
-        <p
-          className="text-lg sm:text-xl leading-relaxed"
-          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-        >
-          <span className="block mb-1">
-            {sub1.map((w, i) => (
-              <CinematicWord key={i} word={w} visible={visible} delay={l2End + 260 + i * wordGap} color="rgba(250,214,165,0.45)" />
-            ))}
-          </span>
-          <span className="block">
-            {sub2.map((w, i) => (
-              <CinematicWord key={i} word={w} visible={visible} delay={s1End + 80 + i * wordGap} color="rgba(250,214,165,0.7)" />
-            ))}
-          </span>
-        </p>
+          <h2
+            className="font-bold leading-[1.05] tracking-tight"
+            style={{
+              fontFamily: "'Space Grotesk', sans-serif",
+              fontSize: "clamp(2.6rem, 7.5vw, 6.5rem)",
+              opacity: visible ? 1 : 0,
+              transform: visible ? "translateY(0)" : "translateY(24px)",
+              filter: visible ? "blur(0)" : "blur(8px)",
+              transition: "opacity 1000ms cubic-bezier(0.16,1,0.3,1) 600ms, transform 1000ms cubic-bezier(0.16,1,0.3,1) 600ms, filter 1000ms cubic-bezier(0.16,1,0.3,1) 600ms",
+            }}
+            data-testid="heading-cinematic"
+          >
+            <span className="text-[#FAD6A5]">What if you never missed</span>
+            <br />
+            <span className="text-[#7FFFD4]">another lead?</span>
+          </h2>
+
+          <p
+            className="mt-5 text-[#FAD6A5]/50 text-lg sm:text-xl"
+            style={{
+              fontFamily: "'Space Grotesk', sans-serif",
+              opacity: visible ? 1 : 0,
+              transition: "opacity 900ms ease 1100ms",
+            }}
+          >
+            That's not a hypothetical. That's what we build.
+          </p>
+        </div>
       </div>
     </section>
   );

@@ -340,6 +340,17 @@
     animation: cinematic-up 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
+  @keyframes ticker-up {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+  }
+  .ticker-scroll {
+    animation: ticker-up 18s linear infinite;
+  }
+  .ticker-scroll-fast {
+    animation: ticker-up 11s linear infinite;
+  }
+
   /* Hide ugly search cancel button in Chrome until we can style it properly */
   input[type="search"]::-webkit-search-cancel-button {
     @apply hidden;
