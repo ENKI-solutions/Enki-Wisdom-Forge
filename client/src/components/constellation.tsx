@@ -8,6 +8,7 @@ export default function Constellation({ points, connections, opacity = 0.09 }: {
       className="absolute inset-0 w-full h-full pointer-events-none"
       xmlns="http://www.w3.org/2000/svg"
       preserveAspectRatio="none"
+      overflow="visible"
       style={{ opacity }}
     >
       {connections.map(([a, b], i) => (

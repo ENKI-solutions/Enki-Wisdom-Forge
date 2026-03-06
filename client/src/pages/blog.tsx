@@ -21,13 +21,13 @@ export default function Blog() {
     <div className="min-h-screen bg-[#111111]" style={{ fontFamily: "'Inter', sans-serif" }}>
       <Nav />
 
-      <section ref={blogHeroGradRef} className="relative pt-40 pb-32 px-6 dot-grid overflow-hidden" data-testid="section-blog-hero">
+      <section ref={blogHeroGradRef} className="relative pt-40 pb-32 px-6 dot-grid overflow-x-hidden" data-testid="section-blog-hero">
         <Constellation
           opacity={0.07}
           points={[[10,20],[18,42],[8,62],[20,78],[30,55],[25,32],[42,18],[38,48]]}
           connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,5],[2,4],[0,6],[6,7],[7,4]]}
         />
-        <div style={{ opacity: blogHeroGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: blogHeroGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
           <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#7FFFD4]/[0.04] rounded-full blur-[150px] pointer-events-none" />
           <div className="absolute bottom-0 right-1/4 w-[300px] h-[300px] bg-[#FAD6A5]/[0.02] rounded-full blur-[120px] pointer-events-none" />
         </div>

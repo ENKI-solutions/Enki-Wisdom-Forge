@@ -193,13 +193,13 @@ function PainSection() {
   }, []);
 
   return (
-    <section ref={ref} className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-pain">
+    <section ref={ref} className="relative py-28 px-6 dot-grid overflow-x-hidden" data-testid="section-pain">
       <Constellation
         opacity={0.08}
         points={[[6,18],[14,42],[20,28],[28,55],[10,68],[18,80],[35,65]]}
         connections={[[0,1],[1,2],[2,0],[1,3],[3,4],[4,5],[5,6],[3,6],[2,3]]}
       />
-      <div ref={painGradRef} style={{ opacity: painGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
+      <div ref={painGradRef} className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: painGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
         <div className="absolute -left-32 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FAD6A5]/[0.035] rounded-full blur-[150px] pointer-events-none" />
         <div className="absolute right-0 bottom-0 w-[300px] h-[300px] bg-[#7FFFD4]/[0.02] rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute left-1/2 top-0 -translate-x-1/2 w-[600px] h-[300px] bg-[#7FFFD4]/[0.015] rounded-full blur-[130px] pointer-events-none" />
@@ -338,7 +338,7 @@ export default function Home() {
       <Nav />
 
       {/* ─── Hero ─────────────────────────────────────────── */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 dot-grid overflow-hidden" data-testid="section-hero">
+      <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 dot-grid overflow-x-hidden" data-testid="section-hero">
         <Constellation
           opacity={0.07}
           points={[[18,22],[32,14],[50,32],[68,16],[80,38],[72,62],[50,72],[28,58],[10,45]]}
@@ -394,13 +394,13 @@ export default function Home() {
       <PainSection />
 
       {/* ─── About / Philosophy ───────────────────────────── */}
-      <section ref={aboutGradRef} className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-about">
+      <section ref={aboutGradRef} className="relative py-28 px-6 dot-grid overflow-x-hidden" data-testid="section-about">
         <Constellation
           opacity={0.07}
           points={[[75,12],[88,28],[82,48],[92,62],[78,78],[65,58],[70,35]]}
           connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[1,6],[2,5]]}
         />
-        <div style={{ opacity: aboutGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: aboutGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
           <div className="absolute right-0 top-1/3 w-[500px] h-[600px] bg-[#7FFFD4]/[0.03] rounded-full blur-[140px] pointer-events-none" />
           <div className="absolute left-0 bottom-0 w-[400px] h-[400px] bg-[#0d0d0d]/60 rounded-full blur-[100px] pointer-events-none" />
         </div>
@@ -458,13 +458,13 @@ export default function Home() {
       </section>
 
       {/* ─── Services Overview ────────────────────────────── */}
-      <section ref={servicesGradRef} className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-services">
+      <section ref={servicesGradRef} className="relative py-28 px-6 dot-grid overflow-x-hidden" data-testid="section-services">
         <Constellation
           opacity={0.08}
           points={[[12,72],[25,58],[38,78],[50,50],[62,68],[78,55],[90,72],[70,85],[40,88]]}
           connections={[[0,1],[1,2],[1,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,2],[4,7],[3,5]]}
         />
-        <div style={{ opacity: servicesGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: servicesGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-[#7FFFD4]/[0.035] rounded-full blur-[160px] pointer-events-none" />
           <div className="absolute top-0 right-1/4 w-[300px] h-[300px] bg-[#FAD6A5]/[0.02] rounded-full blur-[120px] pointer-events-none" />
         </div>
@@ -525,13 +525,13 @@ export default function Home() {
       </section>
 
       {/* ─── Fourth Wall ──────────────────────────────────── */}
-      <section ref={fourthWallGradRef} className="relative py-16 px-6 dot-grid overflow-hidden" data-testid="section-fourth-wall">
+      <section ref={fourthWallGradRef} className="relative py-16 px-6 dot-grid overflow-x-hidden" data-testid="section-fourth-wall">
         <Constellation
           opacity={0.06}
           points={[[5,20],[12,50],[8,80],[20,35],[22,70]]}
           connections={[[0,1],[1,2],[0,3],[3,1],[1,4],[4,2]]}
         />
-        <div style={{ opacity: fourthWallGradIn ? 1 : 0, transition: 'opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1)', maskImage: 'linear-gradient(to top, black 55%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to top, black 55%, transparent 100%)' }}>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: fourthWallGradIn ? 1 : 0, transition: 'opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1)', maskImage: 'linear-gradient(to top, black 55%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to top, black 55%, transparent 100%)' }}>
           <div className="absolute inset-0 bg-gradient-to-br from-[#7FFFD4]/[0.09] via-transparent to-[#FAD6A5]/[0.06] pointer-events-none" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-[#7FFFD4]/[0.10] rounded-full blur-[120px] pointer-events-none" />
           <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#FAD6A5]/[0.07] rounded-full blur-[100px] pointer-events-none" />
@@ -570,13 +570,13 @@ export default function Home() {
       </section>
 
       {/* ─── Social Proof ─────────────────────────────────── */}
-      <section ref={socialProofGradRef} className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-social-proof">
+      <section ref={socialProofGradRef} className="relative py-28 px-6 dot-grid overflow-x-hidden" data-testid="section-social-proof">
         <Constellation
           opacity={0.08}
           points={[[72,10],[84,22],[90,8],[78,32],[92,38],[86,52],[74,46]]}
           connections={[[0,1],[1,2],[0,2],[1,3],[3,4],[4,5],[5,6],[6,3],[1,6]]}
         />
-        <div style={{ opacity: socialProofGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: socialProofGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-[#FAD6A5]/[0.025] rounded-full blur-[140px] pointer-events-none" />
           <div className="absolute bottom-0 right-1/4 w-[400px] h-[300px] bg-[#0d0d0d]/50 rounded-full blur-[100px] pointer-events-none" />
         </div>
@@ -632,13 +632,13 @@ export default function Home() {
       </section>
 
       {/* ─── FAQ ──────────────────────────────────────────── */}
-      <section ref={faqGradRef} className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-faq">
+      <section ref={faqGradRef} className="relative py-28 px-6 dot-grid overflow-x-hidden" data-testid="section-faq">
         <Constellation
           opacity={0.07}
           points={[[88,15],[94,30],[86,48],[92,62],[84,78],[78,60],[82,35]]}
           connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,1],[2,6],[3,5]]}
         />
-        <div style={{ opacity: faqGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: faqGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
           <div className="absolute left-0 top-1/3 w-[400px] h-[500px] bg-[#7FFFD4]/[0.02] rounded-full blur-[130px] pointer-events-none" />
           <div className="absolute right-0 bottom-1/4 w-[350px] h-[350px] bg-[#FAD6A5]/[0.02] rounded-full blur-[120px] pointer-events-none" />
         </div>
@@ -690,13 +690,13 @@ export default function Home() {
       </section>
 
       {/* ─── Final CTA ────────────────────────────────────── */}
-      <section ref={finalCtaGradRef} className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-final-cta">
+      <section ref={finalCtaGradRef} className="relative py-28 px-6 dot-grid overflow-x-hidden" data-testid="section-final-cta">
         <Constellation
           opacity={0.09}
           points={[[20,25],[38,14],[58,22],[76,16],[88,38],[80,62],[60,76],[38,70],[18,55],[10,38]]}
           connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,0],[2,6],[1,7],[4,7]]}
         />
-        <div style={{ opacity: finalCtaGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: finalCtaGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-[#7FFFD4]/[0.06] rounded-full blur-[160px] pointer-events-none" />
           <div className="absolute top-0 left-1/3 w-[300px] h-[300px] bg-[#FAD6A5]/[0.015] rounded-full blur-[100px] pointer-events-none" />
         </div>

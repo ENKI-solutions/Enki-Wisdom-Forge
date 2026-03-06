@@ -77,13 +77,13 @@ export default function Contact() {
       <Nav />
 
       {/* Hero */}
-      <section ref={contactHeroGradRef} className="relative pt-40 pb-16 px-6 text-center dot-grid overflow-hidden" data-testid="section-contact-hero">
+      <section ref={contactHeroGradRef} className="relative pt-40 pb-16 px-6 text-center dot-grid overflow-x-hidden" data-testid="section-contact-hero">
         <Constellation
           opacity={0.07}
           points={[[8,15],[15,38],[6,60],[14,80],[82,20],[90,45],[84,68],[78,88]]}
           connections={[[0,1],[1,2],[2,3],[0,2],[4,5],[5,6],[6,7],[4,6]]}
         />
-        <div style={{ opacity: contactHeroGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: contactHeroGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#7FFFD4]/[0.04] rounded-full blur-[140px] pointer-events-none" />
           <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-[#FAD6A5]/[0.02] rounded-full blur-[120px] pointer-events-none" />
         </div>
@@ -107,13 +107,13 @@ export default function Contact() {
         </div>
       </section>
 
-      <section ref={contactMainGradRef} className="relative pb-28 px-6 dot-grid overflow-hidden" data-testid="section-contact-main">
+      <section ref={contactMainGradRef} className="relative pb-28 px-6 dot-grid overflow-x-hidden" data-testid="section-contact-main">
         <Constellation
           opacity={0.06}
           points={[[5,25],[10,50],[4,75],[88,18],[95,42],[90,65],[84,85]]}
           connections={[[0,1],[1,2],[3,4],[4,5],[5,6],[0,2],[4,6]]}
         />
-        <div style={{ opacity: contactMainGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: contactMainGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-[#7FFFD4]/[0.015] rounded-full blur-[150px] pointer-events-none" />
         </div>
 
