@@ -6,7 +6,7 @@ import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import Constellation from "@/components/constellation";
 
-function useScrollReveal() {
+function useScrollReveal(threshold = 0.1) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -14,12 +14,66 @@ function useScrollReveal() {
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
+      { threshold }
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold]);
   return { ref, visible };
+}
+
+function useCountUp(target: number, duration = 1800, active = false, suffix = "") {
+  const [display, setDisplay] = useState("0" + suffix);
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    if (!active || done) return;
+    const start = performance.now();
+    const isDecimal = target % 1 !== 0;
+    function tick(now: number) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = eased * target;
+      if (isDecimal) {
+        setDisplay(current.toFixed(1) + suffix);
+      } else {
+        setDisplay(Math.floor(current).toLocaleString() + suffix);
+      }
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        setDone(true);
+        if (isDecimal) {
+          setDisplay(target.toFixed(1) + suffix);
+        } else {
+          setDisplay(target.toLocaleString() + suffix);
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  }, [active, target, duration, suffix, done]);
+  return { display, done };
+}
+
+function AnimatedRing({ percent, active, size = 90, strokeWidth = 3 }: { percent: number; active: boolean; size?: number; strokeWidth?: number }) {
+  const r = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * r;
+  const offset = circumference - (percent / 100) * circumference;
+  return (
+    <svg width={size} height={size} className="absolute -top-1 -left-1" style={{ transform: "rotate(-90deg)" }}>
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(127,255,212,0.08)" strokeWidth={strokeWidth} />
+      <circle
+        cx={size / 2} cy={size / 2} r={r} fill="none"
+        stroke="#7FFFD4" strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeDasharray={circumference}
+        strokeDashoffset={active ? offset : circumference}
+        style={{
+          transition: active ? `stroke-dashoffset 1.8s cubic-bezier(0.16, 1, 0.3, 1)` : "none",
+        }}
+      />
+    </svg>
+  );
 }
 
 function RevealSection({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -32,6 +86,171 @@ function RevealSection({ children, className = "", delay = 0 }: { children: Reac
     >
       {children}
     </div>
+  );
+}
+
+const painStats = [
+  {
+    value: 47,
+    suffix: "hrs",
+    label: "Average lead response time across businesses",
+    source: "Dialzara",
+    ring: 47,
+    accent: false,
+  },
+  {
+    value: 78,
+    suffix: "%",
+    label: "of customers buy from the first company that responds",
+    source: "Teamgate",
+    ring: 78,
+    accent: true,
+  },
+  {
+    value: 62,
+    suffix: "%",
+    label: "of inbound calls missed by home service companies",
+    source: "Medium",
+    ring: 62,
+    accent: false,
+  },
+  {
+    value: 126000,
+    suffix: "",
+    prefix: "$",
+    label: "lost per year to missed calls alone — per small business",
+    source: "Dialzara",
+    ring: null,
+    accent: true,
+  },
+  {
+    value: 100,
+    suffix: "x",
+    label: "more likely to connect if you respond in 5 min vs 30 min",
+    source: "Industry research",
+    ring: null,
+    accent: false,
+  },
+];
+
+function StatBubble({ stat, active, index }: { stat: typeof painStats[0]; active: boolean; index: number }) {
+  const { display, done } = useCountUp(stat.value, stat.value > 1000 ? 2200 : 1800, active, stat.suffix);
+  const hasRing = stat.ring !== null && stat.ring !== undefined;
+  const prefix = (stat as any).prefix || "";
+
+  return (
+    <div
+      className={`stat-bubble stat-float-in rounded-2xl border border-white/[0.07] p-6 sm:p-7 flex flex-col items-center text-center bg-white/[0.025] ${
+        stat.accent ? "lg:scale-105" : ""
+      }`}
+      style={{ animationDelay: `${index * 120}ms` }}
+      data-testid={`stat-bubble-${index}`}
+    >
+      <div className="relative w-[88px] h-[88px] flex items-center justify-center mb-5">
+        {hasRing && <AnimatedRing percent={stat.ring!} active={active} size={92} strokeWidth={3} />}
+        {!hasRing && (
+          <div className="absolute inset-0 rounded-full border-2 border-[#7FFFD4]/15" />
+        )}
+        <span
+          className={`relative z-10 font-bold text-[#7FFFD4] ${
+            stat.value >= 1000 ? "text-xl" : "text-3xl"
+          } ${done ? "stat-number-active" : ""}`}
+          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+          data-testid={`stat-value-${index}`}
+        >
+          {prefix}{display}
+        </span>
+      </div>
+
+      <p className="text-[#FAD6A5]/70 text-sm leading-relaxed mb-3 max-w-[200px]">
+        {stat.label}
+      </p>
+      <span className="text-[#7FFFD4]/40 text-[10px] font-medium uppercase tracking-widest">
+        {stat.source}
+      </span>
+    </div>
+  );
+}
+
+function PainSection() {
+  const { ref, visible } = useScrollReveal(0.15);
+
+  return (
+    <section ref={ref} className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-pain">
+      <Constellation
+        opacity={0.08}
+        points={[[6,18],[14,42],[20,28],[28,55],[10,68],[18,80],[35,65]]}
+        connections={[[0,1],[1,2],[2,0],[1,3],[3,4],[4,5],[5,6],[3,6],[2,3]]}
+      />
+      <div className="absolute -left-32 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FAD6A5]/[0.035] rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute right-0 bottom-0 w-[300px] h-[300px] bg-[#7FFFD4]/[0.02] rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute left-1/2 top-0 -translate-x-1/2 w-[600px] h-[300px] bg-[#7FFFD4]/[0.015] rounded-full blur-[130px] pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto relative z-10">
+        <div className="text-center mb-16">
+          <RevealSection>
+            <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-5">The reality</p>
+          </RevealSection>
+          <RevealSection delay={80}>
+            <h2
+              className="text-[#FAD6A5] text-4xl sm:text-5xl font-bold leading-tight mb-6"
+              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              data-testid="heading-pain"
+            >
+              Your business is leaking money<br />
+              <span className="text-[#7FFFD4]">and you might not even know it.</span>
+            </h2>
+          </RevealSection>
+          <RevealSection delay={120}>
+            <p className="text-[#FAD6A5]/55 text-lg leading-relaxed max-w-2xl mx-auto">
+              While you're on the job, leads go cold, calls go unanswered, and customers move on to whoever picks up first. These aren't guesses — they're industry numbers.
+            </p>
+          </RevealSection>
+        </div>
+
+        {visible && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-16" data-testid="stat-grid">
+            {painStats.map((stat, i) => (
+              <StatBubble key={i} stat={stat} active={visible} index={i} />
+            ))}
+          </div>
+        )}
+
+        {!visible && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-16 opacity-0">
+            {painStats.map((_, i) => (
+              <div key={i} className="h-[260px]" />
+            ))}
+          </div>
+        )}
+
+        <RevealSection delay={300}>
+          <div className="max-w-3xl mx-auto">
+            <div className="p-8 bg-white/[0.025] border border-white/[0.07] rounded-xl">
+              <div className="flex flex-col md:flex-row gap-8 items-start">
+                <div className="flex-1 space-y-4">
+                  <p className="text-[#FAD6A5]/70 text-base leading-relaxed">
+                    Meanwhile, you're spending your evenings on admin instead of with your family. Answering the same questions over and over. Chasing down estimates that never turned into jobs.
+                  </p>
+                  <p className="text-[#FAD6A5] text-base leading-relaxed font-medium">
+                    You're not behind — you're just stuck where every small business owner gets stuck. And now there's a way out.
+                  </p>
+                </div>
+                <div className="flex-shrink-0 w-px h-auto self-stretch bg-gradient-to-b from-transparent via-[#7FFFD4]/20 to-transparent hidden md:block" />
+                <div className="flex-shrink-0 md:max-w-[200px]">
+                  <p className="text-[#7FFFD4] text-sm font-semibold mb-2" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                    That's where we come in.
+                  </p>
+                  <p className="text-[#FAD6A5]/50 text-sm leading-relaxed">
+                    Enki Solutions closes the gap between where you are and where AI can take you.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </RevealSection>
+      </div>
+    </section>
   );
 }
 
@@ -151,77 +370,7 @@ export default function Home() {
       </section>
 
       {/* ─── Pain Point ───────────────────────────────────── */}
-      <section className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-pain">
-        <Constellation
-          opacity={0.08}
-          points={[[6,18],[14,42],[20,28],[28,55],[10,68],[18,80],[35,65]]}
-          connections={[[0,1],[1,2],[2,0],[1,3],[3,4],[4,5],[5,6],[3,6],[2,3]]}
-        />
-        <div className="absolute -left-32 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FAD6A5]/[0.035] rounded-full blur-[150px] pointer-events-none" />
-        <div className="absolute right-0 bottom-0 w-[300px] h-[300px] bg-[#7FFFD4]/[0.02] rounded-full blur-[120px] pointer-events-none" />
-
-        <div className="max-w-4xl mx-auto relative z-10">
-          <RevealSection>
-            <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-6">Sound familiar?</p>
-          </RevealSection>
-
-          <RevealSection delay={100}>
-            <h2
-              className="text-[#FAD6A5] text-4xl sm:text-5xl font-bold leading-tight mb-10"
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              data-testid="heading-pain"
-            >
-              You know AI is changing everything.
-            </h2>
-          </RevealSection>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <RevealSection delay={150}>
-              <div className="space-y-6">
-                <p className="text-[#FAD6A5]/70 text-lg leading-relaxed">
-                  You've heard about it. Maybe tried something. But nothing stuck. Your team is still buried in repetitive work. Leads still fall through the cracks. Marketing still feels out of reach.
-                </p>
-                <p className="text-[#FAD6A5]/70 text-lg leading-relaxed">
-                  Meanwhile, you're spending your evenings on admin instead of with your family. Answering the same questions over and over. Chasing down estimates that never turned into jobs.
-                </p>
-                <p className="text-[#FAD6A5] text-lg leading-relaxed font-medium">
-                  You're not behind. You're just stuck where everyone gets stuck.
-                </p>
-              </div>
-            </RevealSection>
-
-            <RevealSection delay={200}>
-              <div className="space-y-4">
-                {[
-                  "Leads come in but nobody follows up in time",
-                  "You're quoting jobs but losing track of where they stand",
-                  "Your competitors are showing up online and you're not",
-                  "Phones ring after hours with no one to answer them",
-                  "Repetitive tasks eat hours you don't have",
-                  "You know something has to change — but what?",
-                ].map((pain, i) => (
-                  <div
-                    key={i}
-                    className="flex items-start gap-3 p-4 bg-white/[0.03] border border-white/[0.06] rounded-md"
-                    data-testid={`pain-item-${i}`}
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#7FFFD4]/60 mt-2 flex-shrink-0" />
-                    <span className="text-[#FAD6A5]/60 text-sm leading-relaxed">{pain}</span>
-                  </div>
-                ))}
-              </div>
-            </RevealSection>
-          </div>
-
-          <RevealSection delay={250}>
-            <div className="mt-14 pt-10 border-t border-white/[0.06]">
-              <p className="text-[#FAD6A5] text-xl sm:text-2xl font-semibold leading-relaxed max-w-3xl">
-                That's why Enki Solutions exists — to close that gap between where you are and where AI can take you.
-              </p>
-            </div>
-          </RevealSection>
-        </div>
-      </section>
+      <PainSection />
 
       {/* ─── About / Philosophy ───────────────────────────── */}
       <section className="relative py-28 px-6 dot-grid overflow-hidden" data-testid="section-about">
