@@ -6,6 +6,7 @@ import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import Constellation from "@/components/constellation";
 import { useInView } from "@/hooks/use-in-view";
+import benjaminPhoto from "@assets/FB_IMG_1708596776273_1772787574450.jpg";
 
 function useScrollReveal(threshold = 0.1) {
   const ref = useRef<HTMLDivElement>(null);
@@ -432,20 +433,15 @@ export default function Home() {
 
             <div className="lg:col-span-2">
               <RevealSection delay={150}>
-                <div className="space-y-4">
-                  {[
-                    { label: "Creativity", desc: "We approach every business with fresh eyes and build what fits — not what's easiest to sell." },
-                    { label: "Wisdom", desc: "We choose the right tool for the right job, not the flashiest one." },
-                    { label: "Humanity", desc: "AI should make your work more human, not less. We never lose sight of that." },
-                  ].map((value, i) => (
-                    <div key={i} className="p-5 bg-white/[0.03] border border-white/[0.07] rounded-md" data-testid={`value-card-${i}`}>
-                      <div className="flex items-center gap-3 mb-2">
-                        <span className="w-2 h-2 rounded-full bg-[#7FFFD4]" />
-                        <p className="text-[#FAD6A5] text-sm font-semibold">{value.label}</p>
-                      </div>
-                      <p className="text-[#FAD6A5]/50 text-sm leading-relaxed">{value.desc}</p>
-                    </div>
-                  ))}
+                <div className="relative h-[520px] rounded-md overflow-hidden">
+                  <img
+                    src={benjaminPhoto}
+                    alt="Benjamin Rytting, founder of Enki Solutions"
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: 'center 10%', filter: 'grayscale(85%) brightness(0.72)' }}
+                    data-testid="img-benjamin"
+                  />
+                  <div className="absolute inset-0 bg-[#7FFFD4]/[0.06] pointer-events-none" />
                 </div>
               </RevealSection>
             </div>
