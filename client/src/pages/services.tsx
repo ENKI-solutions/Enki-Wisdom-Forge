@@ -137,7 +137,7 @@ export default function Services() {
       <Nav />
 
       {/* Hero */}
-      <section ref={heroGradRef} className="relative pt-40 pb-20 px-6 text-center dot-grid overflow-x-hidden" data-testid="section-services-hero">
+      <section ref={heroGradRef} className="relative pt-40 pb-20 px-6 text-center dot-grid" data-testid="section-services-hero">
         <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: heroGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#7FFFD4]/[0.05] rounded-full blur-[160px] pointer-events-none" />
           <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-[#FAD6A5]/[0.02] rounded-full blur-[120px] pointer-events-none" />
@@ -252,7 +252,7 @@ export default function Services() {
       ))}
 
       {/* Consulting Tools Section */}
-      <section ref={toolsGradRef} className="relative py-20 px-6 dot-grid overflow-x-hidden" data-testid="section-tools">
+      <section ref={toolsGradRef} className="relative py-20 px-6 dot-grid" data-testid="section-tools">
         <Constellation
           opacity={0.06}
           points={[[5,30],[12,58],[6,82],[88,22],[95,50],[90,78]]}
@@ -290,7 +290,7 @@ export default function Services() {
       </section>
 
       {/* CTA */}
-      <section ref={ctaGradRef} className="relative py-24 px-6 dot-grid overflow-x-hidden" data-testid="section-services-cta">
+      <section ref={ctaGradRef} className="relative py-24 px-6 dot-grid" data-testid="section-services-cta">
         <Constellation
           opacity={0.08}
           points={[[15,20],[30,12],[50,18],[70,12],[85,22],[90,50],[80,75],[55,82],[30,75],[10,55]]}

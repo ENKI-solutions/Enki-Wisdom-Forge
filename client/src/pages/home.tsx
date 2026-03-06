@@ -194,7 +194,7 @@ function PainSection() {
   }, []);
 
   return (
-    <section ref={ref} className="relative py-28 px-6 dot-grid overflow-x-hidden" data-testid="section-pain">
+    <section ref={ref} className="relative py-28 px-6 dot-grid" data-testid="section-pain">
       <Constellation
         opacity={0.08}
         points={[[6,18],[14,42],[20,28],[28,55],[10,68],[18,80],[35,65]]}
@@ -339,7 +339,7 @@ export default function Home() {
       <Nav />
 
       {/* ─── Hero ─────────────────────────────────────────── */}
-      <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 dot-grid overflow-x-hidden" data-testid="section-hero">
+      <section className="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20 dot-grid" data-testid="section-hero">
         <Constellation
           opacity={0.07}
           points={[[18,22],[32,14],[50,32],[68,16],[80,38],[72,62],[50,72],[28,58],[10,45]]}
@@ -395,7 +395,7 @@ export default function Home() {
       <PainSection />
 
       {/* ─── About / Philosophy ───────────────────────────── */}
-      <section ref={aboutGradRef} className="relative py-28 px-6 dot-grid overflow-x-hidden" data-testid="section-about">
+      <section ref={aboutGradRef} className="relative py-28 px-6 dot-grid" data-testid="section-about">
         <Constellation
           opacity={0.13}
           points={[[72,-6],[100,10],[112,32],[106,58],[95,85],[75,102],[60,72],[65,38],[84,48],[90,22]]}
@@ -450,7 +450,7 @@ export default function Home() {
       </section>
 
       {/* ─── Services Overview ────────────────────────────── */}
-      <section ref={servicesGradRef} className="relative py-28 px-6 dot-grid overflow-x-hidden" data-testid="section-services">
+      <section ref={servicesGradRef} className="relative py-28 px-6 dot-grid" data-testid="section-services">
         <Constellation
           opacity={0.08}
           points={[[12,72],[25,58],[38,78],[50,50],[62,68],[78,55],[90,72],[70,85],[40,88]]}
@@ -517,7 +517,7 @@ export default function Home() {
       </section>
 
       {/* ─── Fourth Wall ──────────────────────────────────── */}
-      <section ref={fourthWallGradRef} className="relative py-16 px-6 dot-grid overflow-x-hidden" data-testid="section-fourth-wall">
+      <section ref={fourthWallGradRef} className="relative py-16 px-6 dot-grid" data-testid="section-fourth-wall">
         <Constellation
           opacity={0.06}
           points={[[5,20],[12,50],[8,80],[20,35],[22,70]]}
@@ -562,7 +562,7 @@ export default function Home() {
       </section>
 
       {/* ─── Social Proof ─────────────────────────────────── */}
-      <section ref={socialProofGradRef} className="relative py-28 px-6 dot-grid overflow-x-hidden" data-testid="section-social-proof">
+      <section ref={socialProofGradRef} className="relative py-28 px-6 dot-grid" data-testid="section-social-proof">
         <Constellation
           opacity={0.08}
           points={[[72,10],[84,22],[90,8],[78,32],[92,38],[86,52],[74,46]]}
@@ -624,7 +624,7 @@ export default function Home() {
       </section>
 
       {/* ─── FAQ ──────────────────────────────────────────── */}
-      <section ref={faqGradRef} className="relative py-28 px-6 dot-grid overflow-x-hidden" data-testid="section-faq">
+      <section ref={faqGradRef} className="relative py-28 px-6 dot-grid" data-testid="section-faq">
         <Constellation
           opacity={0.07}
           points={[[88,15],[94,30],[86,48],[92,62],[84,78],[78,60],[82,35]]}
@@ -682,7 +682,7 @@ export default function Home() {
       </section>
 
       {/* ─── Final CTA ────────────────────────────────────── */}
-      <section ref={finalCtaGradRef} className="relative py-28 px-6 dot-grid overflow-x-hidden" data-testid="section-final-cta">
+      <section ref={finalCtaGradRef} className="relative py-28 px-6 dot-grid" data-testid="section-final-cta">
         <Constellation
           opacity={0.09}
           points={[[20,25],[38,14],[58,22],[76,16],[88,38],[80,62],[60,76],[38,70],[18,55],[10,38]]}

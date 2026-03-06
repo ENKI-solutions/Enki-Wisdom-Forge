@@ -21,7 +21,7 @@ export default function Blog() {
     <div className="min-h-screen bg-[#111111]" style={{ fontFamily: "'Inter', sans-serif" }}>
       <Nav />
 
-      <section ref={blogHeroGradRef} className="relative pt-40 pb-32 px-6 dot-grid overflow-x-hidden" data-testid="section-blog-hero">
+      <section ref={blogHeroGradRef} className="relative pt-40 pb-32 px-6 dot-grid" data-testid="section-blog-hero">
         <Constellation
           opacity={0.07}
           points={[[10,20],[18,42],[8,62],[20,78],[30,55],[25,32],[42,18],[38,48]]}

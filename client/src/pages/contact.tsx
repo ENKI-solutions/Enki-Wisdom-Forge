@@ -77,7 +77,7 @@ export default function Contact() {
       <Nav />
 
       {/* Hero */}
-      <section ref={contactHeroGradRef} className="relative pt-40 pb-16 px-6 text-center dot-grid overflow-x-hidden" data-testid="section-contact-hero">
+      <section ref={contactHeroGradRef} className="relative pt-40 pb-16 px-6 text-center dot-grid" data-testid="section-contact-hero">
         <Constellation
           opacity={0.07}
           points={[[8,15],[15,38],[6,60],[14,80],[82,20],[90,45],[84,68],[78,88]]}
@@ -107,7 +107,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section ref={contactMainGradRef} className="relative pb-28 px-6 dot-grid overflow-x-hidden" data-testid="section-contact-main">
+      <section ref={contactMainGradRef} className="relative pb-28 px-6 dot-grid" data-testid="section-contact-main">
         <Constellation
           opacity={0.06}
           points={[[5,25],[10,50],[4,75],[88,18],[95,42],[90,65],[84,85]]}
