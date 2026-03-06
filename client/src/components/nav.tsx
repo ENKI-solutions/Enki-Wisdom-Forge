@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { EnkiMark } from "@/components/logo-mark";
 
 export default function Nav() {
   const [location] = useLocation();
@@ -43,25 +44,9 @@ export default function Nav() {
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link href="/" data-testid="link-logo">
-            <div className="flex items-center gap-3 group cursor-pointer">
-              <div className="w-8 h-8 relative">
-                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                  <polygon
-                    points="16,2 30,26 2,26"
-                    fill="none"
-                    stroke="#7FFFD4"
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                  />
-                  <polygon
-                    points="16,9 24,23 8,23"
-                    fill="#7FFFD4"
-                    opacity="0.25"
-                  />
-                  <circle cx="16" cy="16" r="2.5" fill="#7FFFD4" />
-                </svg>
-              </div>
-              <span className="text-[#FAD6A5] font-semibold text-lg tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>ENKI Solutions</span>
+            <div className="flex items-center gap-3 cursor-pointer">
+              <EnkiMark color="#FAD6A5" size={34} />
+              <span className="text-[#FAD6A5] font-semibold text-lg tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Enki Solutions</span>
             </div>
           </Link>
 

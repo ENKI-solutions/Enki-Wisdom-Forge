@@ -8,6 +8,7 @@ import Home from "@/pages/home";
 import Services from "@/pages/services";
 import Contact from "@/pages/contact";
 import Blog from "@/pages/blog";
+import LogoPreview from "@/pages/logo-preview";
 
 function Router() {
   return (
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/services" component={Services} />
       <Route path="/contact" component={Contact} />
       <Route path="/blog" component={Blog} />
+      <Route path="/logo-preview" component={LogoPreview} />
       <Route component={NotFound} />
     </Switch>
   );
