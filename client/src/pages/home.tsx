@@ -403,7 +403,6 @@ export default function Home() {
         />
         <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: aboutGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
           <div className="absolute right-0 top-1/3 w-[500px] h-[600px] bg-[#7FFFD4]/[0.03] rounded-full blur-[140px] pointer-events-none" />
-          <div className="absolute left-0 bottom-0 w-[400px] h-[400px] bg-[#0d0d0d]/20 rounded-full blur-[120px] pointer-events-none" />
         </div>
 
         <div className="max-w-4xl mx-auto relative z-10">
