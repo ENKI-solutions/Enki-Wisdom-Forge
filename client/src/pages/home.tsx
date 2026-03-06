@@ -415,21 +415,17 @@ export default function Home() {
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                   data-testid="heading-about"
                 >
-                  Built on creativity<br />and wisdom.
+                  Built to promote human creativity
                 </h2>
                 <div className="space-y-5">
-                  <p className="text-[#FAD6A5]/70 text-lg leading-relaxed">
-                    Enki is the ancient Sumerian god of creation and wisdom — a builder who believed that knowledge should be used to help people flourish. That's not just a name. It's a philosophy.
+            
+                  <p className="text-[#FAD6A5]/70 text-base leading-relaxed">
+                    At Enki, we use AI as a tool to help people flourish. We do not automate away the human work. But we do give you back your time and energy to build your dreams.
                   </p>
                   <p className="text-[#FAD6A5]/70 text-base leading-relaxed">
-                    We believe AI should serve people, not replace them. The goal isn't to automate away the human element — it's to give you back the time and energy to do what you do best, and let the machines handle the rest.
+                    My name is Benjamin Rytting, founder of Enki Solutions. I built this ai agency because I believe that new technologies should work for the good of individuals. We build solutions that help devoted people to succeed in their craft. We clean up your operations so that you can focus on what you do best.
                   </p>
-                  <p className="text-[#FAD6A5]/70 text-base leading-relaxed">
-                    My name is Benjamin Rytting. I founded Enki Solutions because I kept seeing the same problem: small business owners who were good at their craft but drowning in the operational side. The tools to fix that exist. Most people just need a trusted guide to actually use them.
-                  </p>
-                  <p className="text-[#FAD6A5] text-base leading-relaxed font-medium">
-                    That's what I do. No jargon. No hype. Just practical AI that fits your business and actually works.
-                  </p>
+            
                 </div>
               </RevealSection>
             </div>
