@@ -1,4 +1,4 @@
-import { EnkiMark, EnkiLogo } from "@/components/logo-mark";
+import { EnkiMark, EnkiLogo, downloadEnkiSVG } from "@/components/logo-mark";
 
 export default function LogoPreview() {
   return (
@@ -18,6 +18,13 @@ export default function LogoPreview() {
           </p>
           <EnkiMark color="#1a1a1a" size={100} />
           <EnkiLogo variant="dark" size={48} />
+          <button
+            onClick={() => downloadEnkiSVG("#1a1a1a", "enki-mark-dark.svg")}
+            className="text-[10px] uppercase tracking-widest font-semibold text-[#1a1a1a]/50 hover:text-[#1a1a1a] border border-[#1a1a1a]/20 hover:border-[#1a1a1a]/50 rounded px-4 py-2 transition-colors"
+            data-testid="button-download-dark"
+          >
+            Download SVG
+          </button>
         </div>
 
         {/* Version 2 — Beige mark on dark background */}
@@ -30,6 +37,13 @@ export default function LogoPreview() {
           </p>
           <EnkiMark color="#FAD6A5" size={100} />
           <EnkiLogo variant="light" size={48} />
+          <button
+            onClick={() => downloadEnkiSVG("#FAD6A5", "enki-mark-light.svg")}
+            className="text-[10px] uppercase tracking-widest font-semibold text-[#FAD6A5]/40 hover:text-[#FAD6A5] border border-[#FAD6A5]/20 hover:border-[#FAD6A5]/50 rounded px-4 py-2 transition-colors"
+            data-testid="button-download-light"
+          >
+            Download SVG
+          </button>
         </div>
       </div>
 
@@ -44,7 +58,7 @@ export default function LogoPreview() {
       </div>
 
       <p className="text-[#FAD6A5]/20 text-xs text-center max-w-sm">
-        Preview page — not linked in navigation. Visit /logo-preview to review.
+        SVG files download at 500×500px on a transparent background — ready for any use.
       </p>
     </div>
   );

@@ -24,7 +24,7 @@ function makeStripePath(a1: number, a2: number): string {
 
   // Quadratic bezier control points — pull each side toward the stripe's
   // midpoint angle direction, creating a gentle inward curvature
-  const f = 0.28;
+  const f = 0.44;
   const c1x = (1 - f) * (x1 / 2)        + f * mx;
   const c1y = (1 - f) * ((50 + y1) / 2) + f * my;
   const c2x = (1 - f) * (x2 / 2)        + f * mx;
@@ -42,6 +42,29 @@ function makeStripePath(a1: number, a2: number): string {
     `Q ${c2xs},${c2ys} 0,50`,
     `Z`,
   ].join(" ");
+}
+
+export function generateEnkiSVG(color: string): string {
+  const paths = STRIPE_ANGLES.map(([a1, a2]) => makeStripePath(a1, a2));
+  return [
+    `<svg width="500" height="500" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">`,
+    `  <defs><clipPath id="c"><circle cx="50" cy="50" r="49.5"/></clipPath></defs>`,
+    `  <g clip-path="url(#c)">`,
+    ...paths.map((d) => `    <path d="${d}" fill="${color}"/>`),
+    `  </g>`,
+    `</svg>`,
+  ].join("\n");
+}
+
+export function downloadEnkiSVG(color: string, filename: string) {
+  const svg = generateEnkiSVG(color);
+  const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 interface EnkiMarkProps {
