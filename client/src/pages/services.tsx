@@ -43,7 +43,7 @@ const services = [
     tag: "Most popular",
     title: "Ads & Social Media Marketing/Automation",
     headline: "Always advertising. Always picking up new clients.",
-    description: "Word of mouth is great, but isn't always reliable. Whether the phone gets quiet or you are too busy working, Digital marketing provides a backup to always find your clients. Especially while you are busy.",
+    description: "Word of mouth is great, but isn't always reliable. Whether the phone gets quiet or you are too busy working, Digital marketing provides a backup to always find you more clients. Especially when you are busy.",
     body: null,
     stat: {
       rank: "#2",
@@ -54,7 +54,7 @@ const services = [
     outcomes: [
       "Ad campaigns targeted to your local area and trade",
       "Automated content calendar and social posting",
-      "Landing pages designed to convert",
+      "Landing pages designed to convert leads",
       "Lead tracking so you know where customers come from",
       "Retargeting to bring warm leads back",
     ],
@@ -81,13 +81,13 @@ const services = [
     icon: <Phone size={28} className="text-[#7FFFD4]" />,
     tag: null,
     title: "AI Voice Agents",
-    headline: "Answer every call, even at 2am.",
-    description: "Missed calls cost money. A customer calls for a quote, you're on a job, and they move on to the next contractor on the list. It happens dozens of times a month in most trades businesses — and it's almost invisible.",
-    body: "AI voice agents handle incoming calls, qualify leads, schedule callbacks, answer common questions, and follow up with customers automatically. They sound natural, respond instantly, and never have a bad day. You stay in control of conversations that need you — and the system handles everything else.",
+    headline: "Answer every call",
+    description: "Missed calls cost money. We provide voice agents who never sleep and provide the best customer experience.",
+    body: "AI voice agents handle incoming calls, qualify leads, schedule appointments, answer common questions, and follow up with customers automatically. Our agents are friendly and natural, and they respond immediately.",
     stat: null,
     outcomes: [
       "24/7 call handling for your business",
-      "Lead qualification and intake without manual work",
+      "Lead qualification and intake",
       "Automated scheduling and callback setup",
       "After-hours coverage with zero overhead",
       "Custom scripts built around your services",
@@ -237,7 +237,7 @@ export default function Services() {
                     <div className="flex items-center gap-4 p-5 bg-white/[0.025] border border-white/[0.07] rounded-xl" data-testid={`stat-block-${service.id}`}>
                       <div className="flex-shrink-0 text-center min-w-[60px]">
                         <div className="text-[#7FFFD4] text-4xl font-bold leading-none" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{service.stat.rank}</div>
-                        <div className="text-[#7FFFD4]/40 text-[9px] uppercase tracking-widest mt-1.5">in the world</div>
+                        <div className="text-[#7FFFD4]/40 text-[9px] uppercase tracking-widest mt-1.5">for ROI</div>
                       </div>
                       <div className="w-px self-stretch bg-white/[0.08]" />
                       <div className="flex-1 min-w-0">
