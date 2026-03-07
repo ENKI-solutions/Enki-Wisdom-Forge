@@ -156,7 +156,7 @@ export default function Services() {
             data-testid="heading-services-hero"
           >
             <span className="text-[#7FFFD4] block mb-2">Our Services</span>
-            <span>We help you <span className="win-glow">Win</span> with AI.</span>
+            <span>We help you <span className="win-glow">Win</span> with ai.</span>
           </h1>
           <p className="text-[#FAD6A5]/60 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
             We focus on the services that deliver the clearest, fastest ROI for small businesses in trades industries — then build them with the craft they deserve.

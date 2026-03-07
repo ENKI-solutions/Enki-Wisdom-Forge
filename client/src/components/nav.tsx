@@ -22,7 +22,6 @@ export default function Nav() {
   const links = [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
-    { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ];
 
