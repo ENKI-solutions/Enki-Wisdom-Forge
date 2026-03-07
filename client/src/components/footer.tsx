@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { EnkiMark } from "@/components/logo-mark";
 
 export default function Footer() {
   return (
@@ -9,13 +10,7 @@ export default function Footer() {
             {/* Brand */}
             <div className="md:col-span-1">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-7 h-7">
-                  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                    <polygon points="16,2 30,26 2,26" fill="none" stroke="#7FFFD4" strokeWidth="2" strokeLinejoin="round" />
-                    <polygon points="16,9 24,23 8,23" fill="#7FFFD4" opacity="0.25" />
-                    <circle cx="16" cy="16" r="2.5" fill="#7FFFD4" />
-                  </svg>
-                </div>
+                <EnkiMark color="#FAD6A5" size={28} />
                 <span className="text-[#FAD6A5] font-semibold text-base" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
                   Enki Solutions
                 </span>
