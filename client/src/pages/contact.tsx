@@ -124,9 +124,9 @@ export default function Contact() {
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
 
             {/* Left: Sidebar panel */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-2 flex flex-col items-start">
               <div
-                className="p-8 rounded-xl h-full"
+                className="p-8 rounded-xl w-full"
                 style={{ background: '#F5ECD7' }}
                 data-testid="card-book-call"
               >
