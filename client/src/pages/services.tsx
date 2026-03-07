@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Users, BarChart3, Phone, Globe, Settings, CheckCircle, Zap } from "lucide-react";
+import { ArrowRight, Users, BarChart3, Phone, Globe, CheckCircle } from "lucide-react";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import Constellation from "@/components/constellation";
@@ -110,23 +110,6 @@ const services = [
       "Contact forms, booking links, and review integration",
     ],
   },
-  {
-    id: "consulting",
-    icon: <Settings size={28} className="text-[#7FFFD4]" />,
-    tag: null,
-    title: "General AI Consulting & Automations",
-    headline: "Find the hours you didn't know you were losing.",
-    description: "Not every problem needs a big system. Sometimes it's one repetitive task that eats two hours a day. Sometimes it's a reporting process that could run itself. Sometimes you just need someone to look at how your business runs and say: here's what AI can fix.",
-    body: "We dig into your operations, identify the highest-value opportunities for automation, and build targeted solutions using tools like n8n, Go High Level, Replit, and more. No bloated consulting decks. Just practical improvements that save time and reduce cost.",
-    stat: null,
-    outcomes: [
-      "Process audit to find automation opportunities",
-      "Custom automations for your specific workflows",
-      "Integration between your existing tools",
-      "Training your team to use new systems confidently",
-      "Ongoing support as your needs evolve",
-    ],
-  },
 ];
 
 const serviceGradients = [
@@ -139,7 +122,6 @@ const serviceGradients = [
 
 export default function Services() {
   const { ref: heroGradRef, inView: heroGradIn } = useInView();
-  const { ref: toolsGradRef, inView: toolsGradIn } = useInView();
   const { ref: ctaGradRef, inView: ctaGradIn } = useInView();
 
   return (
@@ -351,119 +333,6 @@ export default function Services() {
             >
               Let&apos;s Build Yours <ArrowRight size={14} />
             </a>
-          </RevealSection>
-        </div>
-      </section>
-
-      {/* Consulting — Diagnostic */}
-      <section id="consulting" className="relative py-28 px-6 bg-[#111111] overflow-hidden" data-testid="section-service-consulting">
-        <div className="absolute inset-0 flex items-center justify-end pointer-events-none select-none overflow-hidden" aria-hidden="true">
-          <span style={{ fontSize: 'clamp(110px, 20vw, 280px)', fontFamily: "'Space Grotesk', sans-serif", fontWeight: 900, letterSpacing: '-0.04em', color: 'rgba(250,214,165,0.035)', lineHeight: 1, paddingRight: '2rem' }}>AUDIT</span>
-        </div>
-        <Constellation opacity={0.05} points={[[6,18],[10,42],[5,66],[14,84],[20,58],[15,30]]} connections={[[0,1],[1,2],[2,3],[1,4],[4,5],[0,5],[2,4]]} />
-        <div className="max-w-4xl mx-auto relative z-10">
-          <RevealSection>
-            <div className="mb-16">
-              <p className="text-[#7FFFD4] text-xs font-semibold uppercase tracking-widest mb-4">General AI Consulting & Automations</p>
-              <h2
-                className="text-[#FAD6A5] text-4xl sm:text-5xl font-bold leading-tight"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                data-testid="heading-service-consulting"
-              >
-                Find the hours you<br className="hidden sm:block" /> didn&apos;t know you were losing.
-              </h2>
-            </div>
-          </RevealSection>
-
-          <div className="mb-20 border-t border-white/[0.07]">
-            {[
-              {
-                problem: "Hours disappear into manual tasks that repeat every single day.",
-                fix: "Automated workflows that run without you.",
-              },
-              {
-                problem: "Your tools are all separate — nothing flows between them.",
-                fix: "Custom integrations that connect what you already use.",
-              },
-              {
-                problem: "You're guessing which work is actually worth your time.",
-                fix: "Reporting that shows you the truth, fast.",
-              },
-            ].map((pair, i) => (
-              <RevealSection key={i} delay={i * 80}>
-                <div
-                  className="grid grid-cols-1 sm:grid-cols-2 border-b border-white/[0.07] py-8 gap-6"
-                  data-testid={`outcome-consulting-${i}`}
-                >
-                  <div className="sm:pr-10 sm:border-r border-white/[0.07]">
-                    <p className="text-[#FAD6A5]/30 text-sm sm:text-base leading-relaxed">{pair.problem}</p>
-                  </div>
-                  <div className="sm:pl-10">
-                    <p className="text-[#7FFFD4]/75 text-sm sm:text-base leading-relaxed font-medium">{pair.fix}</p>
-                  </div>
-                </div>
-              </RevealSection>
-            ))}
-          </div>
-
-          <RevealSection delay={260}>
-            <div
-              className="flex flex-col sm:flex-row items-center justify-between gap-6 border border-white/[0.08] rounded-xl p-8 bg-white/[0.02]"
-              data-testid="banner-consulting-cta"
-            >
-              <div>
-                <p className="text-[#FAD6A5] font-semibold text-xl mb-1" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Ready to find your leaks?</p>
-                <p className="text-[#FAD6A5]/35 text-sm">One call. Honest assessment. No pitch.</p>
-              </div>
-              <a
-                href="https://calendly.com/enkisolutions"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#7FFFD4] text-[#111111] font-semibold px-7 py-3 rounded-md text-sm btn-glow flex-shrink-0 whitespace-nowrap"
-                data-testid="button-service-cta-consulting"
-              >
-                Book the Audit Call <ArrowRight size={14} />
-              </a>
-            </div>
-          </RevealSection>
-        </div>
-      </section>
-
-      {/* Consulting Tools Section */}
-      <section ref={toolsGradRef} className="relative py-20 px-6 dot-grid" data-testid="section-tools">
-        <Constellation
-          opacity={0.06}
-          points={[[5,30],[12,58],[6,82],[88,22],[95,50],[90,78]]}
-          connections={[[0,1],[1,2],[3,4],[4,5],[0,2],[3,5]]}
-        />
-        <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: toolsGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[#FAD6A5]/[0.08] rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute top-0 right-0 w-[350px] h-[350px] bg-[#FAD6A5]/[0.05] rounded-full blur-[100px] pointer-events-none" />
-        </div>
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <RevealSection>
-            <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-4">Tools We Use</p>
-            <h2
-              className="text-[#FAD6A5] text-3xl font-bold mb-5"
-              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              data-testid="heading-tools"
-            >
-              The right tool for the right job.
-            </h2>
-            <p className="text-[#FAD6A5]/55 text-base leading-relaxed mb-10 max-w-xl mx-auto">
-              We're not wedded to any single platform. We choose based on what actually fits your business.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              {["Go High Level", "n8n", "Replit", "OpenAI", "Make.com", "Zapier", "Twilio", "Google Ads", "Meta Ads"].map((tool) => (
-                <span
-                  key={tool}
-                  className="px-4 py-2 bg-white/[0.04] border border-white/[0.08] rounded-md text-[#FAD6A5]/50 text-sm font-medium"
-                  data-testid={`tool-badge-${tool.toLowerCase().replace(/ /g, '-')}`}
-                >
-                  {tool}
-                </span>
-              ))}
-            </div>
           </RevealSection>
         </div>
       </section>
