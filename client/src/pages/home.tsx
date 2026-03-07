@@ -699,11 +699,11 @@ export default function Home() {
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               data-testid="heading-final-cta"
             >
-              Stop surviving the AI revolution.<br />
-              <span className="text-[#7FFFD4]">Start leading it.</span>
+              Don't run from the future.<br />
+              <span className="text-[#7FFFD4]">Build it.</span>
             </h2>
             <p className="text-[#FAD6A5]/60 text-lg leading-relaxed mb-10 max-w-xl mx-auto">
-              The first conversation is free. No pitch, no pressure. Just a straightforward conversation about your business and whether we can help.
+              The first conversation is free. No pressure. Just a straightforward conversation about your business and whether we can help you save time and money.
             </p>
             <Button
               asChild
@@ -715,7 +715,6 @@ export default function Home() {
                 Book Your Free Call <ArrowRight size={16} className="ml-2" />
               </a>
             </Button>
-            <p className="mt-4 text-[#FAD6A5]/30 text-xs">No commitment. No pressure. Just a conversation.</p>
           </RevealSection>
         </div>
       </section>
