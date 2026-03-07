@@ -155,8 +155,8 @@ export default function Services() {
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             data-testid="heading-services-hero"
           >
-            <span className="text-[#7FFFD4] block mb-2">Everything your business</span>
-            <span>needs to win with AI.</span>
+            <span className="text-[#7FFFD4] block mb-2">Our Services</span>
+            <span>We help you win with AI.</span>
           </h1>
           <p className="text-[#FAD6A5]/60 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
             We focus on the services that deliver the clearest, fastest ROI for small businesses in trades industries — then build them with the craft they deserve.
