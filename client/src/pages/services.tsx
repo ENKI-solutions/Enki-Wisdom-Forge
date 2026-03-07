@@ -38,25 +38,9 @@ function RevealSection({ children, className = "", delay = 0 }: { children: Reac
 
 const services = [
   {
-    id: "marketing",
-    icon: <BarChart3 size={28} className="text-[#7FFFD4]" />,
-    tag: "Most popular",
-    title: "Ads & Social Media Marketing/Automation",
-    headline: "Always advertising. Always picking up new clients.",
-    description: "Word of mouth is great, but isn't reliable nor . That's gt — until it isn't. The pipeline dries up, the phone gets quiet, and there's no backup plan. Digital marketing changes that.",
-    body: "We open up a world of lead generation that most trades businesses have never touched. Targeted ad campaigns on Facebook, Instagram, and Google. Automated social media content that keeps you visible. Lead magnets that bring people in. We build the system, manage the setup, and show you what's actually bringing in business.",
-    outcomes: [
-      "Ad campaigns targeted to your local area and trade",
-      "Automated content calendar and social posting",
-      "Landing pages designed to convert",
-      "Lead tracking so you know where customers come from",
-      "Retargeting to bring warm leads back",
-    ],
-  },
-  {
     id: "crm",
     icon: <Users size={28} className="text-[#7FFFD4]" />,
-    tag: null,
+    tag: "Most popular",
     title: "CRM Setup & Automation",
     headline: "Never lose another lead.",
     description: "Most trades businesses track jobs through their phone, a calendar reminder, on paper, or a spreadsheet. But through each of these methods, leads still fall through the cracks. Follow-ups are too late or don't happen at all. Good businesses lose because the good work falls through.",
@@ -67,6 +51,22 @@ const services = [
       "Pipelines built around how you actually sell",
       "Reminders, tasks, and nurture sequences set up for you",
       "Reports that show you what's working",
+    ],
+  },
+  {
+    id: "marketing",
+    icon: <BarChart3 size={28} className="text-[#7FFFD4]" />,
+    tag: null,
+    title: "Ads & Social Media Marketing/Automation",
+    headline: "Always advertising. Always picking up new clients.",
+    description: "Word of mouth is great, but isn't always reliable. Whether the phone gets quiet or you are too busy working, Digital marketing provides a backup to always find your clients. Especially while you are busy.",
+    body: "We open up a world of lead generation that most trades businesses have never touched. Targeted ad campaigns on Facebook, Instagram, and Google. Automated social media content that keeps you visible. Lead magnets that bring people in. We build the system, manage the setup, and show you what's actually bringing in business.",
+    outcomes: [
+      "Ad campaigns targeted to your local area and trade",
+      "Automated content calendar and social posting",
+      "Landing pages designed to convert",
+      "Lead tracking so you know where customers come from",
+      "Retargeting to bring warm leads back",
     ],
   },
   {
