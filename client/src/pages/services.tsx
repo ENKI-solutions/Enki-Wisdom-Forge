@@ -56,7 +56,7 @@ const services = [
   {
     id: "marketing",
     icon: <BarChart3 size={28} className="text-[#7FFFD4]" />,
-    tag: "High impact",
+    tag: null,
     title: "Ads & Social Media Marketing Automation",
     headline: "Put your business where your customers are.",
     description: "Most trades businesses get work through word of mouth. That's great — until it isn't. The pipeline dries up, the phone gets quiet, and there's no backup plan. Digital marketing changes that.",
@@ -72,7 +72,7 @@ const services = [
   {
     id: "voice",
     icon: <Phone size={28} className="text-[#7FFFD4]" />,
-    tag: "New",
+    tag: null,
     title: "AI Voice Agents",
     headline: "Answer every call, even at 2am.",
     description: "Missed calls cost money. A customer calls for a quote, you're on a job, and they move on to the next contractor on the list. It happens dozens of times a month in most trades businesses — and it's almost invisible.",
