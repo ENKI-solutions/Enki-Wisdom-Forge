@@ -715,6 +715,7 @@ export default function Home() {
                 Book Your Free Call <ArrowRight size={16} className="ml-2" />
               </a>
             </Button>
+            <p className="mt-4 text-[#FAD6A5]/30 text-xs">No commitment. No pressure. Just a conversation.</p>
           </RevealSection>
         </div>
       </section>

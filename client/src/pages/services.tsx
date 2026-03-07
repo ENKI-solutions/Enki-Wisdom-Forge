@@ -43,8 +43,8 @@ const services = [
     tag: "Most popular",
     title: "CRM Setup & Automation",
     headline: "Never lose another lead.",
-    description: "Most trades businesses track jobs in their head, on paper, or in a spreadsheet that hasn't been updated since last quarter. Leads fall through the cracks. Follow-ups don't happen. Good work gets lost because the business side didn't keep up.",
-    body: "We build and automate your entire customer relationship management system using platforms like Go High Level — setting up pipelines, automating follow-up sequences, organizing your contacts, and making sure every lead gets the attention it deserves. Whether it's a text, an email, or a task reminder, the system works for you even when you're on the job.",
+    description: "Most trades businesses track jobs through their phone, a calendar reminder, on paper, or a spreadsheet. But through each of these methods, leads still fall through the cracks. Follow-ups are too late or don't happen at all. Good businesses lose because the good work falls through.",
+    body: "We build and automate your entire customer relationship management (CRM) systems: setting up pipelines, automating follow-up sequences, organizing your contacts, and making sure that every lead gets the attention it deserves. Whether it's a text, email, phone call, or website click, our systems will work for you even when you're unavailable.",
     outcomes: [
       "Automated follow-up that never forgets",
       "Clear visibility into every active lead",
@@ -150,7 +150,6 @@ export default function Services() {
           <div className="absolute top-0 right-0 w-[350px] h-[350px] bg-[#FAD6A5]/[0.04] rounded-full blur-[100px] pointer-events-none" />
         </div>
         <div className="max-w-3xl mx-auto relative z-10">
-          <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-5">Our Services</p>
           <h1
             className="text-[#FAD6A5] text-5xl sm:text-6xl font-bold leading-tight mb-6"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
