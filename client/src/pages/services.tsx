@@ -44,7 +44,13 @@ const services = [
     title: "Ads & Social Media Marketing/Automation",
     headline: "Always advertising. Always picking up new clients.",
     description: "Word of mouth is great, but isn't always reliable. Whether the phone gets quiet or you are too busy working, Digital marketing provides a backup to always find your clients. Especially while you are busy.",
-    body: "According to HubSpot's 2026 State of Marketing Report — surveying 1,500+ marketers — paid social media is the #2 highest ROI-generating marketing channel in the world. (#1 is Websites/SEO, which we also offer.) Most trades businesses aren't using either.",
+    body: null,
+    stat: {
+      rank: "#2",
+      label: "highest ROI-generating marketing channel in the world",
+      note: "#1 is Websites/SEO — which we also build.",
+      source: "HubSpot 2026 State of Marketing Report · 1,500+ marketers surveyed",
+    },
     outcomes: [
       "Ad campaigns targeted to your local area and trade",
       "Automated content calendar and social posting",
@@ -61,6 +67,7 @@ const services = [
     headline: "Never lose another lead.",
     description: "Most trades businesses track jobs through their phone, a calendar reminder, on paper, or a spreadsheet. But through each of these methods, leads still fall through the cracks. Follow-ups are too late or don't happen at all. Good businesses lose because the good work falls through.",
     body: "We build and automate your entire customer relationship management (CRM) systems: setting up pipelines, automating follow-up sequences, organizing your contacts, and making sure that every lead gets the attention it deserves. Whether it's a text, email, phone call, or website click, our systems will work for you even when you're unavailable.",
+    stat: null,
     outcomes: [
       "Automated follow-up that never forgets",
       "Clear visibility into every active lead",
@@ -77,6 +84,7 @@ const services = [
     headline: "Answer every call, even at 2am.",
     description: "Missed calls cost money. A customer calls for a quote, you're on a job, and they move on to the next contractor on the list. It happens dozens of times a month in most trades businesses — and it's almost invisible.",
     body: "AI voice agents handle incoming calls, qualify leads, schedule callbacks, answer common questions, and follow up with customers automatically. They sound natural, respond instantly, and never have a bad day. You stay in control of conversations that need you — and the system handles everything else.",
+    stat: null,
     outcomes: [
       "24/7 call handling for your business",
       "Lead qualification and intake without manual work",
@@ -93,6 +101,7 @@ const services = [
     headline: "Your business deserves a home online.",
     description: "Your website is often the first thing a potential customer sees. It needs to load fast, look professional, and convince someone in under ten seconds that you're the right call to make. Most trades websites fail this test — and it costs real business.",
     body: "We build clean, fast, conversion-focused websites that work on every device. No bloated templates, no DIY page builders, no generic design. We handle everything: copywriting, design, development, and launch. (The site you're looking at right now? This is the kind of work we do.)",
+    stat: null,
     outcomes: [
       "Professional design that reflects your trade",
       "Fast-loading on mobile and desktop",
@@ -109,6 +118,7 @@ const services = [
     headline: "Find the hours you didn't know you were losing.",
     description: "Not every problem needs a big system. Sometimes it's one repetitive task that eats two hours a day. Sometimes it's a reporting process that could run itself. Sometimes you just need someone to look at how your business runs and say: here's what AI can fix.",
     body: "We dig into your operations, identify the highest-value opportunities for automation, and build targeted solutions using tools like n8n, Go High Level, Replit, and more. No bloated consulting decks. Just practical improvements that save time and reduce cost.",
+    stat: null,
     outcomes: [
       "Process audit to find automation opportunities",
       "Custom automations for your specific workflows",
@@ -223,9 +233,24 @@ export default function Services() {
                   <p className="text-[#FAD6A5]/70 text-base leading-relaxed mb-5">
                     {service.description}
                   </p>
-                  <p className="text-[#FAD6A5]/60 text-sm leading-relaxed">
-                    {service.body}
-                  </p>
+                  {service.stat ? (
+                    <div className="flex items-center gap-4 p-5 bg-white/[0.025] border border-white/[0.07] rounded-xl" data-testid={`stat-block-${service.id}`}>
+                      <div className="flex-shrink-0 text-center min-w-[60px]">
+                        <div className="text-[#7FFFD4] text-4xl font-bold leading-none" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>{service.stat.rank}</div>
+                        <div className="text-[#7FFFD4]/40 text-[9px] uppercase tracking-widest mt-1.5">in the world</div>
+                      </div>
+                      <div className="w-px self-stretch bg-white/[0.08]" />
+                      <div className="flex-1 min-w-0">
+                        <p className="text-[#FAD6A5]/80 text-sm leading-snug mb-1.5">{service.stat.label}</p>
+                        <p className="text-[#7FFFD4]/55 text-xs leading-relaxed">{service.stat.note}</p>
+                        <p className="text-[#FAD6A5]/30 text-[10px] mt-3">{service.stat.source}</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <p className="text-[#FAD6A5]/60 text-sm leading-relaxed">
+                      {service.body}
+                    </p>
+                  )}
                 </div>
               </RevealSection>
 
