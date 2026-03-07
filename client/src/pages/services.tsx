@@ -120,11 +120,11 @@ const services = [
 ];
 
 const serviceGradients = [
-  { right: 0, top: "25%", width: 400, height: 500, background: "rgba(127,255,212,0.025)" },
-  { left: 0, bottom: "25%", width: 350, height: 400, background: "rgba(250,214,165,0.025)" },
-  { right: 0, bottom: "33%", width: 500, height: 400, background: "rgba(127,255,212,0.02)" },
-  { left: 0, top: "33%", width: 400, height: 500, background: "rgba(250,214,165,0.02)" },
-  { right: 0, top: "50%", width: 350, height: 350, background: "rgba(127,255,212,0.025)" },
+  { right: 0, top: "20%", width: 600, height: 550, background: "rgba(250,214,165,0.08)" },
+  { left: 0, bottom: "20%", width: 600, height: 550, background: "rgba(250,214,165,0.08)" },
+  { right: 0, bottom: "25%", width: 600, height: 500, background: "rgba(250,214,165,0.07)" },
+  { left: 0, top: "25%", width: 600, height: 550, background: "rgba(250,214,165,0.08)" },
+  { right: 0, top: "30%", width: 550, height: 500, background: "rgba(250,214,165,0.07)" },
 ];
 
 export default function Services() {
@@ -266,7 +266,8 @@ export default function Services() {
           connections={[[0,1],[1,2],[3,4],[4,5],[0,2],[3,5]]}
         />
         <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: toolsGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
-          <div className="absolute left-1/2 top-0 -translate-x-1/2 w-[500px] h-[400px] bg-[#FAD6A5]/[0.02] rounded-full blur-[140px] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[#FAD6A5]/[0.08] rounded-full blur-[120px] pointer-events-none" />
+          <div className="absolute top-0 right-0 w-[350px] h-[350px] bg-[#FAD6A5]/[0.05] rounded-full blur-[100px] pointer-events-none" />
         </div>
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <RevealSection>
@@ -304,7 +305,9 @@ export default function Services() {
           connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,0],[2,7],[1,8]]}
         />
         <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: ctaGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-[#7FFFD4]/[0.05] rounded-full blur-[150px] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-[#FAD6A5]/[0.09] rounded-full blur-[120px] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#FAD6A5]/[0.06] rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute top-0 right-0 w-[350px] h-[350px] bg-[#FAD6A5]/[0.05] rounded-full blur-[100px] pointer-events-none" />
         </div>
 
         <div className="max-w-2xl mx-auto text-center relative z-10">
