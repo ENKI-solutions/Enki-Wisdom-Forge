@@ -138,9 +138,13 @@ export default function Services() {
 
       {/* Hero */}
       <section ref={heroGradRef} className="relative pt-40 pb-20 px-6 text-center dot-grid" data-testid="section-services-hero">
+        <Constellation
+          opacity={0.07}
+          points={[[15,18],[38,8],[60,22],[82,10],[90,38],[84,65],[62,80],[36,72],[10,52],[50,44]]}
+          connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,0],[2,9],[9,6],[1,9],[3,5],[7,9]]}
+        />
         <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: heroGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#7FFFD4]/[0.05] rounded-full blur-[160px] pointer-events-none" />
-          <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-[#FAD6A5]/[0.02] rounded-full blur-[120px] pointer-events-none" />
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#FAD6A5]/[0.06] rounded-full blur-[140px] pointer-events-none" />
         </div>
         <div className="max-w-3xl mx-auto relative z-10">
           <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-5">Our Services</p>
@@ -149,7 +153,7 @@ export default function Services() {
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
             data-testid="heading-services-hero"
           >
-            Everything your business needs to win with AI.
+            <span className="text-[#7FFFD4]">Everything your business</span>{" "}needs to win with AI.
           </h1>
           <p className="text-[#FAD6A5]/60 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
             We focus on the services that deliver the clearest, fastest ROI for small businesses in trades industries — then build them with the craft they deserve.
