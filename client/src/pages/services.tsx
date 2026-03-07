@@ -98,7 +98,7 @@ const services = [
     icon: <Globe size={28} className="text-[#7FFFD4]" />,
     tag: null,
     title: "Website Builds",
-    headline: "Your business deserves a home online.",
+    headline: "Your business deserves a good home online.",
     description: "Your website is often the first thing a potential customer sees. It needs to load fast, look professional, and convince someone in under ten seconds that you're the right call to make. Most trades websites fail this test — and it costs real business.",
     body: "We build clean, fast, conversion-focused websites that work on every device. No bloated templates, no DIY page builders, no generic design. We handle everything: copywriting, design, development, and launch. (The site you're looking at right now? This is the kind of work we do.)",
     stat: null,
@@ -272,7 +272,9 @@ export default function Services() {
 
       {/* Websites — Editorial */}
       <section id="websites" className="relative py-28 px-6" style={{ background: '#FDF6EC' }} data-testid="section-service-websites">
-        <div className="max-w-4xl mx-auto">
+        <Constellation opacity={0.12} color="#1a1208" points={[[5,10],[12,30],[8,55],[15,75],[22,45],[18,20]]} connections={[[0,1],[1,2],[2,3],[1,4],[4,5],[0,5],[2,4]]} />
+        <Constellation opacity={0.08} color="#1a1208" points={[[78,12],[88,28],[94,50],[86,72],[76,55],[82,32]]} connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,4]]} />
+        <div className="max-w-4xl mx-auto relative z-10">
           <RevealSection>
             <p className="text-[#111111]/35 text-xs font-semibold uppercase tracking-widest mb-5">Website Builds</p>
             <h2
@@ -280,7 +282,7 @@ export default function Services() {
               style={{ fontFamily: "'Space Grotesk', sans-serif" }}
               data-testid="heading-service-websites"
             >
-              Your business deserves<br />a home online.
+              Your business deserves<br />a good home online.
             </h2>
             <p className="text-[#111111]/50 text-lg max-w-lg leading-relaxed mb-16">
               Ten seconds. That's what you get to make an impression. We make sure they count.
@@ -368,11 +370,10 @@ export default function Services() {
           </RevealSection>
 
           <RevealSection delay={160}>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 border-t border-[#111111]/10 pt-10 mb-14">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 border-t border-[#111111]/10 pt-10 mb-14">
               {[
                 "Loads fast on every device.",
                 "Turns visitors into calls and inquiries.",
-                "SEO foundations built in from day one.",
               ].map((item, j) => (
                 <p key={j} className="text-[#111111]/55 text-sm leading-relaxed" data-testid={`outcome-websites-${j}`}>{item}</p>
               ))}

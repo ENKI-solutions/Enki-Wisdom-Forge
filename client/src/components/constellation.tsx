@@ -1,7 +1,8 @@
-export default function Constellation({ points, connections, opacity = 0.09 }: {
+export default function Constellation({ points, connections, opacity = 0.09, color = "white" }: {
   points: [number, number][];
   connections: [number, number][];
   opacity?: number;
+  color?: string;
 }) {
   return (
     <svg
@@ -18,7 +19,7 @@ export default function Constellation({ points, connections, opacity = 0.09 }: {
           y1={`${points[a][1]}%`}
           x2={`${points[b][0]}%`}
           y2={`${points[b][1]}%`}
-          stroke="white"
+          stroke={color}
           strokeWidth="0.6"
           vectorEffect="non-scaling-stroke"
         />
@@ -29,7 +30,7 @@ export default function Constellation({ points, connections, opacity = 0.09 }: {
           cx={`${x}%`}
           cy={`${y}%`}
           r="1.8"
-          fill="white"
+          fill={color}
           vectorEffect="non-scaling-stroke"
         />
       ))}
