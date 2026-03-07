@@ -144,38 +144,13 @@ export default function Contact() {
                 </p>
                 <Button
                   asChild
-                  className="w-full bg-[#1a1208] text-[#F5ECD7] font-semibold rounded-md hover:bg-[#2a1f0e] transition-colors mb-8"
+                  className="w-full bg-[#1a1208] text-[#F5ECD7] font-semibold rounded-md hover:bg-[#2a1f0e] transition-colors"
                   data-testid="button-book-call-calendly"
                 >
                   <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
                     Schedule on Calendly <ArrowRight size={14} className="ml-2" />
                   </a>
                 </Button>
-
-                <div className="border-t border-[#1a1208]/10 pt-7 space-y-6">
-                  <div data-testid="card-email">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Mail size={13} className="text-[#1a1208]/40" />
-                      <p className="text-[#1a1208]/40 text-xs font-semibold uppercase tracking-widest">Email</p>
-                    </div>
-                    <a
-                      href="mailto:benjamin.rytting@enkisolutions.net"
-                      className="text-[#1a1208]/80 text-sm hover:text-[#1a1208] transition-colors"
-                      data-testid="link-contact-email"
-                    >
-                      benjamin.rytting@enkisolutions.net
-                    </a>
-                  </div>
-
-                  <div data-testid="card-response-time">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Clock size={13} className="text-[#1a1208]/40" />
-                      <p className="text-[#1a1208]/40 text-xs font-semibold uppercase tracking-widest">Response Time</p>
-                    </div>
-                    <p className="text-[#1a1208]/80 text-sm">Within 24–48 hours</p>
-                    <p className="text-[#1a1208]/35 text-xs mt-0.5">Usually much faster.</p>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -331,7 +306,7 @@ export default function Contact() {
                   <Button
                     type="submit"
                     disabled={submitting}
-                    className="w-full bg-[#7FFFD4] text-[#111111] font-bold py-3 rounded-md text-sm btn-glow"
+                    className="w-full bg-[#1a1208] text-[#F5ECD7] font-bold py-3 rounded-md text-sm"
                     data-testid="button-contact-submit"
                   >
                     {submitting ? "Sending..." : "Send Message"}
