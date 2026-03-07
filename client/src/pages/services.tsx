@@ -242,8 +242,8 @@ export default function Services() {
                       <div className="w-px self-stretch bg-white/[0.08]" />
                       <div className="flex-1 min-w-0">
                         <p className="text-[#FAD6A5]/80 text-sm leading-snug mb-1.5">{service.stat.label}</p>
-                        <p className="text-[#FAD6A5]/30 text-[10px] leading-relaxed">{service.stat.note}</p>
-                        <p className="text-[#7FFFD4]/55 text-xs mt-3">{service.stat.source}</p>
+                        <p className="text-[#7FFFD4]/55 text-xs">{service.stat.source}</p>
+                        <p className="text-[#FAD6A5]/30 text-[10px] leading-relaxed mt-3">{service.stat.note}</p>
                       </div>
                     </div>
                   ) : (
