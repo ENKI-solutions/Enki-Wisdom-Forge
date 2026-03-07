@@ -38,9 +38,25 @@ function RevealSection({ children, className = "", delay = 0 }: { children: Reac
 
 const services = [
   {
+    id: "marketing",
+    icon: <BarChart3 size={28} className="text-[#7FFFD4]" />,
+    tag: "Most popular",
+    title: "Ads & Social Media Marketing/Automation",
+    headline: "Put your business where your customers are.",
+    description: "Most trades businesses get work through word of mouth. That's great — until it isn't. The pipeline dries up, the phone gets quiet, and there's no backup plan. Digital marketing changes that.",
+    body: "We open up a world of lead generation that most trades businesses have never touched. Targeted ad campaigns on Facebook, Instagram, and Google. Automated social media content that keeps you visible. Lead magnets that bring people in. We build the system, manage the setup, and show you what's actually bringing in business.",
+    outcomes: [
+      "Ad campaigns targeted to your local area and trade",
+      "Automated content calendar and social posting",
+      "Landing pages designed to convert",
+      "Lead tracking so you know where customers come from",
+      "Retargeting to bring warm leads back",
+    ],
+  },
+  {
     id: "crm",
     icon: <Users size={28} className="text-[#7FFFD4]" />,
-    tag: "Most popular",
+    tag: null,
     title: "CRM Setup & Automation",
     headline: "Never lose another lead.",
     description: "Most trades businesses track jobs through their phone, a calendar reminder, on paper, or a spreadsheet. But through each of these methods, leads still fall through the cracks. Follow-ups are too late or don't happen at all. Good businesses lose because the good work falls through.",
@@ -51,22 +67,6 @@ const services = [
       "Pipelines built around how you actually sell",
       "Reminders, tasks, and nurture sequences set up for you",
       "Reports that show you what's working",
-    ],
-  },
-  {
-    id: "marketing",
-    icon: <BarChart3 size={28} className="text-[#7FFFD4]" />,
-    tag: null,
-    title: "Ads & Social Media Marketing Automation",
-    headline: "Put your business where your customers are.",
-    description: "Most trades businesses get work through word of mouth. That's great — until it isn't. The pipeline dries up, the phone gets quiet, and there's no backup plan. Digital marketing changes that.",
-    body: "We open up a world of lead generation that most trades businesses have never touched. Targeted ad campaigns on Facebook, Instagram, and Google. Automated social media content that keeps you visible. Lead magnets that bring people in. We build the system, manage the setup, and show you what's actually bringing in business.",
-    outcomes: [
-      "Ad campaigns targeted to your local area and trade",
-      "Automated content calendar and social posting",
-      "Landing pages designed to convert",
-      "Lead tracking so you know where customers come from",
-      "Retargeting to bring warm leads back",
     ],
   },
   {
@@ -159,7 +159,7 @@ export default function Services() {
             <span>We help you <span className="win-glow">Win</span> with ai.</span>
           </h1>
           <p className="text-[#FAD6A5]/60 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
-            We focus on the services that deliver the clearest, fastest ROI for small businesses in trades industries — then build them with the craft they deserve.
+            Our services deliver the clearest and fastest ROI for growing businesses.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {services.map((s) => (
