@@ -79,9 +79,7 @@ export default function Footer() {
             <p className="text-[#FAD6A5]/30 text-xs">
               © 2026 Benjamin Rytting · Enki Solutions. All rights reserved.
             </p>
-            <p className="text-[#FAD6A5]/20 text-xs italic">
-              Wisdom-driven AI for businesses ready to grow.
-            </p>
+            <p className="text-[#FAD6A5]/20 text-xs italic">Let's be wise with ai</p>
           </div>
         </div>
       </div>
