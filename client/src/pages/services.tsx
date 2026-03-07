@@ -38,25 +38,9 @@ function RevealSection({ children, className = "", delay = 0 }: { children: Reac
 
 const services = [
   {
-    id: "crm",
-    icon: <Users size={28} className="text-[#7FFFD4]" />,
-    tag: "Most popular",
-    title: "CRM Setup & Automation",
-    headline: "Never lose another lead.",
-    description: "Most trades businesses track jobs through their phone, a calendar reminder, on paper, or a spreadsheet. But through each of these methods, leads still fall through the cracks. Follow-ups are too late or don't happen at all. Good businesses lose because the good work falls through.",
-    body: "We build and automate your entire customer relationship management (CRM) systems: setting up pipelines, automating follow-up sequences, organizing your contacts, and making sure that every lead gets the attention it deserves. Whether it's a text, email, phone call, or website click, our systems will work for you even when you're unavailable.",
-    outcomes: [
-      "Automated follow-up that never forgets",
-      "Clear visibility into every active lead",
-      "Pipelines built around how you actually sell",
-      "Reminders, tasks, and nurture sequences set up for you",
-      "Reports that show you what's working",
-    ],
-  },
-  {
     id: "marketing",
     icon: <BarChart3 size={28} className="text-[#7FFFD4]" />,
-    tag: null,
+    tag: "Most popular",
     title: "Ads & Social Media Marketing/Automation",
     headline: "Always advertising. Always picking up new clients.",
     description: "Word of mouth is great, but isn't always reliable. Whether the phone gets quiet or you are too busy working, Digital marketing provides a backup to always find your clients. Especially while you are busy.",
@@ -67,6 +51,22 @@ const services = [
       "Landing pages designed to convert",
       "Lead tracking so you know where customers come from",
       "Retargeting to bring warm leads back",
+    ],
+  },
+  {
+    id: "crm",
+    icon: <Users size={28} className="text-[#7FFFD4]" />,
+    tag: null,
+    title: "CRM Setup & Automation",
+    headline: "Never lose another lead.",
+    description: "Most trades businesses track jobs through their phone, a calendar reminder, on paper, or a spreadsheet. But through each of these methods, leads still fall through the cracks. Follow-ups are too late or don't happen at all. Good businesses lose because the good work falls through.",
+    body: "We build and automate your entire customer relationship management (CRM) systems: setting up pipelines, automating follow-up sequences, organizing your contacts, and making sure that every lead gets the attention it deserves. Whether it's a text, email, phone call, or website click, our systems will work for you even when you're unavailable.",
+    outcomes: [
+      "Automated follow-up that never forgets",
+      "Clear visibility into every active lead",
+      "Pipelines built around how you actually sell",
+      "Reminders, tasks, and nurture sequences set up for you",
+      "Reports that show you what's working",
     ],
   },
   {
