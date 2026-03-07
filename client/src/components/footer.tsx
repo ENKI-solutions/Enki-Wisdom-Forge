@@ -15,9 +15,7 @@ export default function Footer() {
                   Enki Solutions
                 </span>
               </div>
-              <p className="text-[#FAD6A5]/50 text-sm leading-relaxed max-w-xs">
-                AI built on creativity and wisdom. We help businesses use technology to do what they've always done — just better, faster, and smarter.
-              </p>
+              <p className="text-[#FAD6A5]/50 text-sm leading-relaxed max-w-xs">AI built on helping people flourish. We help businesses use technology to build their dreams smarter, faster, and stronger.</p>
             </div>
 
             {/* Pages */}
