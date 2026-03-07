@@ -5,11 +5,11 @@ export default function Constellation({ points, connections, opacity = 0.09 }: {
 }) {
   return (
     <svg
-      className="absolute inset-0 w-full h-full pointer-events-none"
+      className="absolute top-0 w-full h-full pointer-events-none"
       xmlns="http://www.w3.org/2000/svg"
       preserveAspectRatio="none"
       overflow="visible"
-      style={{ opacity }}
+      style={{ opacity, height: '600px' }}
     >
       {connections.map(([a, b], i) => (
         <line

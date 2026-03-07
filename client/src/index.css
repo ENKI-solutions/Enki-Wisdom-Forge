@@ -234,9 +234,26 @@
     display: inline-block;
     cursor: default;
   }
+
   .lightning-hover:hover {
-    animation: crackle 1s ease-in-out infinite;
+    animation: glow-pulse 3s ease-in-out infinite;
   }
+
+  @keyframes glow-pulse {
+    0% {
+      text-shadow: 0 0 0px rgba(127, 255, 212, 0);
+      color: #7FFFD4;
+    }
+    50% {
+      text-shadow: 0 0 20px rgba(127, 255, 212, 0.8), 0 0 40px rgba(127, 255, 212, 0.4);
+      color: #ffffff;
+    }
+    100% {
+      text-shadow: 0 0 0px rgba(127, 255, 212, 0);
+      color: #7FFFD4;
+    }
+  }
+
   .lightning-hover::before,
   .lightning-hover::after {
     content: '';
@@ -248,11 +265,13 @@
     opacity: 0;
     pointer-events: none;
   }
+
   .lightning-hover:hover::before {
-    animation: spark-left 1s ease-in-out infinite;
+    animation: spark-left 3s ease-in-out infinite;
   }
+
   .lightning-hover:hover::after {
-    animation: spark-right 1s ease-in-out 0.25s infinite;
+    animation: spark-right 3s ease-in-out 0.25s infinite;
   }
 
   @keyframes crackle {

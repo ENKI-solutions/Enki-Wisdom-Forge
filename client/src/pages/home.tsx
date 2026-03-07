@@ -275,19 +275,19 @@ const services = [
   {
     icon: <Users size={22} className="text-[#7FFFD4]" />,
     title: "CRM Setup & Automation",
-    description: "Never lose a lead again. We build and automate your entire customer pipeline — from first contact to signed contract — so nothing falls through the cracks.",
+    description: "Never lose a lead again. We build and automate your entire customer pipeline — from first contact to signed contract. Nobody falls through the cracks.",
     href: "/services#crm",
   },
   {
     icon: <BarChart3 size={22} className="text-[#7FFFD4]" />,
     title: "Ads & Social Media",
-    description: "Most trades businesses have never touched digital marketing. We open that door — automated campaigns, social presence, and lead generation that runs while you work.",
+    description: "Most trades businesses don't touch digital marketing. We open that door — automated campaigns, social presence, and lead generation that runs through your online social platforms.",
     href: "/services#marketing",
   },
   {
     icon: <Phone size={22} className="text-[#7FFFD4]" />,
     title: "AI Voice Agents",
-    description: "Automated voice systems that handle incoming calls, follow-ups, and customer interactions — without hiring more staff or missing a single opportunity.",
+    description: "Not a phone tree. Not 'Press 1 for billing.' A real conversational AI that listens, understands, and actually helps your customers — any time of day, without putting them on hold.",
     href: "/services#voice",
   },
   {
@@ -301,28 +301,25 @@ const services = [
 const faqs = [
   {
     q: "Do I need to understand AI for this to work?",
-    a: "Not even a little. Our job is to understand it so you don't have to. You tell us what's slowing you down or what goals you're chasing — we figure out the right tools and set everything up. You just use it.",
+    a: "Not even a little. Our job is to not only implement these solutions for you, but also to help you understand exactly what we're doing. Full transparency. You tell us what's slowing you down or what goals you're chasing — we figure out the right tools and set everything up.",
   },
   {
     q: "How quickly will I see results?",
-    a: "Most clients start seeing measurable improvements within the first 30 to 60 days — faster response times, fewer lost leads, more consistent marketing. Some wins happen in the first week. It depends on what we're building.",
+    a: "Most clients start seeing measurable improvements within the first 30 days. This includes faster response times, fewer lost leads, and more consistent and penetrative marketing. Some wins will be evident in the first week. It depends on what we're building.",
   },
   {
     q: "What does this actually cost?",
-    a: "It varies by project, but we work with small business budgets — not enterprise pricing. The best first step is a free call where we learn about your business and give you a clear picture of what's involved before any commitment.",
+    a: "It varies by project, but we work with small business budgets — not enterprise pricing. We negotiate pricing on our free consultation where we learn about your business and give you a clear picture of what's involved before any commitment.",
   },
   {
     q: "We've tried technology before and it didn't stick. Why is this different?",
-    a: "Because most technology is built by people who've never run a trades business. We're not selling you software — we're setting up systems that fit the way you actually work, then staying with you to make sure it holds.",
+    a: "Because most technology is built by people who've never run a trades business. We're not selling you software — we're setting up custom systems that fit the way you actually work, then staying with you to make sure it holds.",
   },
   {
     q: "We're a small operation. Is this for businesses like ours?",
-    a: "Especially for businesses like yours. Larger companies have entire IT departments. You don't — and that gap is exactly where we fit. AI tools are finally accessible to small businesses, but only if someone helps you use them right.",
+    a: "Especially for businesses like yours. Larger companies have entire IT departments. You don't — and that gap is exactly where we fit. AI tools are finally accessible to small businesses, and we're here to help you get the most out of them.",
   },
-  {
-    q: "What industries do you specialize in?",
-    a: "We have deep familiarity with trades: construction, plumbing, contracting, cement work, landscaping, and related fields. That said, if you're a small or mid-size business owner of any kind who feels behind on AI, we'd love to talk.",
-  },
+ 
 ];
 
 export default function Home() {
@@ -416,7 +413,7 @@ export default function Home() {
                   style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                   data-testid="heading-about"
                 >
-                  Built to promote human creativity
+                  Built to promote Human creativity
                 </h2>
                 <div className="space-y-5">
             
@@ -424,7 +421,7 @@ export default function Home() {
                     At Enki, we use AI as a tool to help people flourish. We do not automate away the human work. But we do give you back your time and energy to build your dreams.
                   </p>
                   <p className="text-[#FAD6A5]/70 text-base leading-relaxed">
-                    My name is Benjamin Rytting, founder of Enki Solutions. I built this ai agency because I believe that new technologies should work for the good of individuals. We build solutions that help devoted people to succeed in their craft. We clean up your operations so that you can focus on what you do best.
+                    My name is Benjamin Rytting, founder of Enki Solutions. I built Enki because I believe that new technologies should work for the good of individuals. We build solutions that help devoted people to succeed in their craft. We clean up your operations so that you can focus on what you do best.
                   </p>
             
                 </div>
@@ -438,7 +435,7 @@ export default function Home() {
                     src={benjaminPhoto}
                     alt="Benjamin Rytting, founder of Enki Solutions"
                     className="w-full h-full object-cover"
-                    style={{ objectPosition: 'center 10%', filter: 'grayscale(45%) brightness(0.72)' }}
+                    style={{ objectPosition: 'center 10%', filter: 'grayscale(45%) brightness(0.82)' }}
                     data-testid="img-benjamin"
                   />
                   <div className="absolute inset-0 bg-[#7FFFD4]/[0.06] pointer-events-none" />
@@ -470,7 +467,7 @@ export default function Home() {
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 data-testid="heading-services"
               >
-                Services built for<br />real businesses.
+                Multi-service Approach
               </h2>
             </div>
           </RevealSection>
@@ -545,7 +542,7 @@ export default function Home() {
                     Want a website like this one?
                   </h3>
                   <p className="text-[#FAD6A5]/60 text-base leading-relaxed">
-                    Building fast, professional, conversion-focused websites for businesses like yours is one of our core services. What you're looking at right now? That's exactly the kind of work we do.
+                    Building fast, professional, conversion-focused websites for businesses like yours is one of our core services. We will deliver you your dream website.
                   </p>
                 </div>
                 <Button
@@ -587,15 +584,15 @@ export default function Home() {
               Currently accepting<br />founding clients.
             </h2>
             <p className="text-[#FAD6A5]/60 text-lg leading-relaxed max-w-2xl mx-auto mb-12">
-              Be among the first businesses to experience Enki Solutions. Founding clients receive personal attention, priority scheduling, and partnership pricing as we build something great together.
+              We're selectively taking on our first clients and we intend to make them our best advocates by going above and beyond. Founding clients receive our complete attention, partnership pricing, and agents who are genuinely invested in your success.
             </p>
           </RevealSection>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
             {[
               { stat: "100%", label: "Focus on your success" },
-              { stat: "48hr", label: "Average response time" },
-              { stat: "Free", label: "Discovery call — always" },
+              { stat: "24hr", label: "Same day response time" },
+              { stat: "Free", label: "Discovery call " },
             ].map((item, i) => (
               <RevealSection key={i} delay={i * 80}>
                 <div className="p-6 bg-white/[0.03] border border-white/[0.07] rounded-md" data-testid={`stat-card-${i}`}>
@@ -625,11 +622,13 @@ export default function Home() {
 
       {/* ─── FAQ ──────────────────────────────────────────── */}
       <section ref={faqGradRef} className="relative py-28 px-6 dot-grid" data-testid="section-faq">
-        <Constellation
-          opacity={0.07}
-          points={[[88,15],[94,30],[86,48],[92,62],[84,78],[78,60],[82,35]]}
-          connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,1],[2,6],[3,5]]}
-        />
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <Constellation
+            opacity={0.07}
+            points={[[88,15],[94,30],[86,48],[92,62],[84,78],[78,60],[82,35]]}
+            connections={[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,1],[2,6],[3,5]]}
+          />
+        </div>
         <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity: faqGradIn ? 1 : 0, transition: 'opacity 0.7s ease' }}>
           <div className="absolute left-0 top-1/3 w-[400px] h-[500px] bg-[#7FFFD4]/[0.02] rounded-full blur-[130px] pointer-events-none" />
           <div className="absolute right-0 bottom-1/4 w-[350px] h-[350px] bg-[#FAD6A5]/[0.02] rounded-full blur-[120px] pointer-events-none" />
@@ -638,13 +637,13 @@ export default function Home() {
         <div className="max-w-3xl mx-auto relative z-10">
           <RevealSection>
             <div className="text-center mb-14">
-              <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-4">Common Questions</p>
+              <p className="text-[#7FFFD4] text-sm font-semibold uppercase tracking-widest mb-4">FAQ</p>
               <h2
                 className="text-[#FAD6A5] text-4xl sm:text-5xl font-bold"
                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}
                 data-testid="heading-faq"
               >
-                You probably have<br />a few questions.
+                Frequently Asked Questions
               </h2>
             </div>
           </RevealSection>
