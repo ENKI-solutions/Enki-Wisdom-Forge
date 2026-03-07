@@ -187,7 +187,7 @@ export default function Services() {
       </section>
 
       {/* Services List */}
-      {services.map((service, i) => (
+      {services.slice(0, 3).map((service, i) => (
         <section
           key={service.id}
           id={service.id}
@@ -282,6 +282,152 @@ export default function Services() {
           </div>
         </section>
       ))}
+
+      {/* Websites — Editorial */}
+      <section id="websites" className="relative py-28 px-6" style={{ background: '#FDF6EC' }} data-testid="section-service-websites">
+        <div className="max-w-4xl mx-auto">
+          <RevealSection>
+            <p className="text-[#111111]/35 text-xs font-semibold uppercase tracking-widest mb-5">Website Builds</p>
+            <h2
+              className="text-[#111111] text-5xl sm:text-6xl font-bold leading-[1.1] mb-6"
+              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+              data-testid="heading-service-websites"
+            >
+              Your business deserves<br />a home online.
+            </h2>
+            <p className="text-[#111111]/50 text-lg max-w-lg leading-relaxed mb-16">
+              Ten seconds. That's what you get to make an impression. We make sure they count.
+            </p>
+          </RevealSection>
+
+          <RevealSection delay={100}>
+            <div className="mb-16 max-w-3xl" style={{ boxShadow: '0 24px 80px rgba(26,18,8,0.12)' }}>
+              <div className="rounded-t-xl bg-[#1a1208] px-5 py-3 flex items-center gap-2">
+                <div className="flex gap-1.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/[0.06]" />
+                </div>
+                <div className="flex-1 mx-4">
+                  <div className="bg-white/[0.07] rounded px-3 py-1 text-white/20 text-xs flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#7FFFD4]/50 flex-shrink-0" />
+                    yourcompany.com
+                  </div>
+                </div>
+              </div>
+              <div className="rounded-b-xl bg-[#111111] p-8 sm:p-10">
+                <div className="w-20 h-1 bg-[#FAD6A5]/15 rounded-full mb-5" />
+                <div className="w-64 h-6 bg-[#FAD6A5]/20 rounded mb-2" />
+                <div className="w-44 h-6 bg-[#7FFFD4]/18 rounded mb-8" />
+                <div className="space-y-2 mb-8">
+                  <div className="w-52 h-1.5 bg-[#FAD6A5]/[0.07] rounded-full" />
+                  <div className="w-44 h-1.5 bg-[#FAD6A5]/[0.07] rounded-full" />
+                  <div className="w-48 h-1.5 bg-[#FAD6A5]/[0.07] rounded-full" />
+                </div>
+                <div className="w-28 h-7 bg-[#7FFFD4]/35 rounded" />
+              </div>
+            </div>
+          </RevealSection>
+
+          <RevealSection delay={160}>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 border-t border-[#111111]/10 pt-10 mb-14">
+              {[
+                "Loads fast on every device.",
+                "Turns visitors into calls and inquiries.",
+                "SEO foundations built in from day one.",
+              ].map((item, j) => (
+                <p key={j} className="text-[#111111]/55 text-sm leading-relaxed" data-testid={`outcome-websites-${j}`}>{item}</p>
+              ))}
+            </div>
+          </RevealSection>
+
+          <RevealSection delay={200}>
+            <a
+              href="https://calendly.com/enkisolutions"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#1a1208] text-[#FDF6EC] font-semibold px-7 py-3 rounded-md text-sm hover:bg-[#2a1f0e] transition-colors"
+              data-testid="button-service-cta-websites"
+            >
+              Let&apos;s Build Yours <ArrowRight size={14} />
+            </a>
+          </RevealSection>
+        </div>
+      </section>
+
+      {/* Consulting — Diagnostic */}
+      <section id="consulting" className="relative py-28 px-6 bg-[#111111] overflow-hidden" data-testid="section-service-consulting">
+        <div className="absolute inset-0 flex items-center justify-end pointer-events-none select-none overflow-hidden" aria-hidden="true">
+          <span style={{ fontSize: 'clamp(110px, 20vw, 280px)', fontFamily: "'Space Grotesk', sans-serif", fontWeight: 900, letterSpacing: '-0.04em', color: 'rgba(250,214,165,0.035)', lineHeight: 1, paddingRight: '2rem' }}>AUDIT</span>
+        </div>
+        <Constellation opacity={0.05} points={[[6,18],[10,42],[5,66],[14,84],[20,58],[15,30]]} connections={[[0,1],[1,2],[2,3],[1,4],[4,5],[0,5],[2,4]]} />
+        <div className="max-w-4xl mx-auto relative z-10">
+          <RevealSection>
+            <div className="mb-16">
+              <p className="text-[#7FFFD4] text-xs font-semibold uppercase tracking-widest mb-4">General AI Consulting & Automations</p>
+              <h2
+                className="text-[#FAD6A5] text-4xl sm:text-5xl font-bold leading-tight"
+                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                data-testid="heading-service-consulting"
+              >
+                Find the hours you<br className="hidden sm:block" /> didn&apos;t know you were losing.
+              </h2>
+            </div>
+          </RevealSection>
+
+          <div className="mb-20 border-t border-white/[0.07]">
+            {[
+              {
+                problem: "Hours disappear into manual tasks that repeat every single day.",
+                fix: "Automated workflows that run without you.",
+              },
+              {
+                problem: "Your tools are all separate — nothing flows between them.",
+                fix: "Custom integrations that connect what you already use.",
+              },
+              {
+                problem: "You're guessing which work is actually worth your time.",
+                fix: "Reporting that shows you the truth, fast.",
+              },
+            ].map((pair, i) => (
+              <RevealSection key={i} delay={i * 80}>
+                <div
+                  className="grid grid-cols-1 sm:grid-cols-2 border-b border-white/[0.07] py-8 gap-6"
+                  data-testid={`outcome-consulting-${i}`}
+                >
+                  <div className="sm:pr-10 sm:border-r border-white/[0.07]">
+                    <p className="text-[#FAD6A5]/30 text-sm sm:text-base leading-relaxed">{pair.problem}</p>
+                  </div>
+                  <div className="sm:pl-10">
+                    <p className="text-[#7FFFD4]/75 text-sm sm:text-base leading-relaxed font-medium">{pair.fix}</p>
+                  </div>
+                </div>
+              </RevealSection>
+            ))}
+          </div>
+
+          <RevealSection delay={260}>
+            <div
+              className="flex flex-col sm:flex-row items-center justify-between gap-6 border border-white/[0.08] rounded-xl p-8 bg-white/[0.02]"
+              data-testid="banner-consulting-cta"
+            >
+              <div>
+                <p className="text-[#FAD6A5] font-semibold text-xl mb-1" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>Ready to find your leaks?</p>
+                <p className="text-[#FAD6A5]/35 text-sm">One call. Honest assessment. No pitch.</p>
+              </div>
+              <a
+                href="https://calendly.com/enkisolutions"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-[#7FFFD4] text-[#111111] font-semibold px-7 py-3 rounded-md text-sm btn-glow flex-shrink-0 whitespace-nowrap"
+                data-testid="button-service-cta-consulting"
+              >
+                Book the Audit Call <ArrowRight size={14} />
+              </a>
+            </div>
+          </RevealSection>
+        </div>
+      </section>
 
       {/* Consulting Tools Section */}
       <section ref={toolsGradRef} className="relative py-20 px-6 dot-grid" data-testid="section-tools">
