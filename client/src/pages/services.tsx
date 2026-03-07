@@ -166,7 +166,7 @@ export default function Services() {
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className="px-4 py-1.5 bg-white/[0.04] border border-white/[0.08] rounded-full text-[#FAD6A5]/50 text-xs font-medium hover:text-[#FAD6A5] hover:border-white/20 transition-colors"
+                className="px-4 py-1.5 bg-[#7FFFD4]/[0.04] border border-[#7FFFD4]/[0.15] rounded-full text-[#7FFFD4]/60 text-xs font-medium hover:text-[#7FFFD4] hover:border-[#7FFFD4]/40 transition-colors"
                 data-testid={`link-jump-${s.id}`}
               >
                 {s.title}
