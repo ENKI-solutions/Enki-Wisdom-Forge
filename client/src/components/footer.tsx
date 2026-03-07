@@ -62,7 +62,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <a
-                    href="https://calendly.com/enkisolutions"
+                    href="https://calendly.com/benjamin-rytting-enkisolutions/30min"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#7FFFD4] text-sm hover:text-[#afffec] transition-colors"

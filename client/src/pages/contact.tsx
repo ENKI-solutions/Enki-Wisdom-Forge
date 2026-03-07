@@ -147,7 +147,7 @@ export default function Contact() {
                   className="w-full bg-[#1a1208] text-[#F5ECD7] font-semibold rounded-md hover:bg-[#2a1f0e] transition-colors"
                   data-testid="button-book-call-calendly"
                 >
-                  <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
+                  <a href="https://calendly.com/benjamin-rytting-enkisolutions/30min" target="_blank" rel="noopener noreferrer">
                     Schedule on Calendly <ArrowRight size={14} className="ml-2" />
                   </a>
                 </Button>
@@ -178,7 +178,7 @@ export default function Contact() {
                       Thank you for reaching out. We&apos;ll get back to you within 24–48 hours. In the meantime, feel free to book a call directly on Calendly.
                     </p>
                     <a
-                      href="https://calendly.com/enkisolutions"
+                      href="https://calendly.com/benjamin-rytting-enkisolutions/30min"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-block mt-6 text-[#1a1208]/60 text-sm font-medium hover:text-[#1a1208] transition-colors"
@@ -313,7 +313,7 @@ export default function Contact() {
                   </Button>
                   <p className="text-[#1a1208]/30 text-xs text-center">
                     Or skip the form and{" "}
-                    <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer" className="text-[#1a1208]/60 hover:text-[#1a1208] underline transition-colors">
+                    <a href="https://calendly.com/benjamin-rytting-enkisolutions/30min" target="_blank" rel="noopener noreferrer" className="text-[#1a1208]/60 hover:text-[#1a1208] underline transition-colors">
                       book a call directly
                     </a>.
                   </p>

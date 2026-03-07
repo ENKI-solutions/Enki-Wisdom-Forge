@@ -258,7 +258,7 @@ export default function Services() {
                       className="w-full bg-[#7FFFD4] text-[#111111] font-semibold rounded-md btn-glow"
                       data-testid={`button-service-cta-${service.id}`}
                     >
-                      <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
+                      <a href="https://calendly.com/benjamin-rytting-enkisolutions/30min" target="_blank" rel="noopener noreferrer">
                         Talk About This Service <ArrowRight size={14} className="ml-2" />
                       </a>
                     </Button>
@@ -382,7 +382,7 @@ export default function Services() {
 
           <RevealSection delay={200}>
             <a
-              href="https://calendly.com/enkisolutions"
+              href="https://calendly.com/benjamin-rytting-enkisolutions/30min"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#1a1208] text-[#FDF6EC] font-semibold px-7 py-3 rounded-md text-sm hover:bg-[#2a1f0e] transition-colors"
@@ -426,7 +426,7 @@ export default function Services() {
                 className="bg-[#7FFFD4] text-[#111111] font-semibold px-8 rounded-md btn-glow"
                 data-testid="button-services-book-call"
               >
-                <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
+                <a href="https://calendly.com/benjamin-rytting-enkisolutions/30min" target="_blank" rel="noopener noreferrer">
                   Book a Free Call
                 </a>
               </Button>

@@ -365,7 +365,7 @@ export default function Home() {
               className="bg-[#7FFFD4] text-[#111111] font-semibold px-8 rounded-md btn-glow"
               data-testid="button-hero-book-call"
             >
-              <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
+              <a href="https://calendly.com/benjamin-rytting-enkisolutions/30min" target="_blank" rel="noopener noreferrer">
                 Book a Free Call
               </a>
             </Button>
@@ -711,7 +711,7 @@ export default function Home() {
               className="bg-[#7FFFD4] text-[#111111] font-semibold px-10 rounded-md text-base btn-glow"
               data-testid="button-final-cta"
             >
-              <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
+              <a href="https://calendly.com/benjamin-rytting-enkisolutions/30min" target="_blank" rel="noopener noreferrer">
                 Book Your Free Call <ArrowRight size={16} className="ml-2" />
               </a>
             </Button>

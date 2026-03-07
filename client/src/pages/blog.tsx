@@ -84,7 +84,7 @@ export default function Blog() {
               className="bg-[#7FFFD4] text-[#111111] font-semibold px-7 rounded-md btn-glow"
               data-testid="button-blog-book-call"
             >
-              <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
+              <a href="https://calendly.com/benjamin-rytting-enkisolutions/30min" target="_blank" rel="noopener noreferrer">
                 Book a Free Call
               </a>
             </Button>

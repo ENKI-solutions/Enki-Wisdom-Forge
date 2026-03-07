@@ -70,7 +70,7 @@ export default function Nav() {
                 className="bg-[#7FFFD4] text-[#111111] font-semibold px-5 rounded-md btn-glow"
                 data-testid="button-nav-book-call"
               >
-                <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
+                <a href="https://calendly.com/benjamin-rytting-enkisolutions/30min" target="_blank" rel="noopener noreferrer">
                   Book a Free Call
                 </a>
               </Button>
@@ -114,7 +114,7 @@ export default function Nav() {
                 className="w-full bg-[#7FFFD4] text-[#111111] font-semibold rounded-md btn-glow"
                 data-testid="button-mobile-book-call"
               >
-                <a href="https://calendly.com/enkisolutions" target="_blank" rel="noopener noreferrer">
+                <a href="https://calendly.com/benjamin-rytting-enkisolutions/30min" target="_blank" rel="noopener noreferrer">
                   Book a Free Call
                 </a>
               </Button>
