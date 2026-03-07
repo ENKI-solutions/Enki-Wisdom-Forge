@@ -44,7 +44,7 @@ const services = [
     title: "Ads & Social Media Marketing/Automation",
     headline: "Always advertising. Always picking up new clients.",
     description: "Word of mouth is great, but isn't always reliable. Whether the phone gets quiet or you are too busy working, Digital marketing provides a backup to always find your clients. Especially while you are busy.",
-    body: "We open up a world of lead generation that most trades businesses have never touched. Targeted ad campaigns on Facebook, Instagram, and Google. Automated social media content that keeps you visible. Lead magnets that bring people in. We build the system, manage the setup, and show you what's actually bringing in business.",
+    body: "According to HubSpot's 2026 State of Marketing Report — surveying 1,500+ marketers — paid social media is the #2 highest ROI-generating marketing channel in the world. (#1 is Websites/SEO, which we also offer.) Most trades businesses aren't using either.",
     outcomes: [
       "Ad campaigns targeted to your local area and trade",
       "Automated content calendar and social posting",
