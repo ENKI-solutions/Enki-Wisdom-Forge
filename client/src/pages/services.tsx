@@ -123,6 +123,11 @@ const serviceGradients = [
 export default function Services() {
   const { ref: heroGradRef, inView: heroGradIn } = useInView();
   const { ref: ctaGradRef, inView: ctaGradIn } = useInView();
+  const [showLight, setShowLight] = useState(false);
+  useEffect(() => {
+    const id = setInterval(() => setShowLight(p => !p), 3000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#111111]" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -283,31 +288,82 @@ export default function Services() {
           </RevealSection>
 
           <RevealSection delay={100}>
-            <div className="mb-16 max-w-3xl" style={{ boxShadow: '0 24px 80px rgba(26,18,8,0.12)' }}>
-              <div className="rounded-t-xl bg-[#1a1208] px-5 py-3 flex items-center gap-2">
-                <div className="flex gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-white/[0.06]" />
-                </div>
-                <div className="flex-1 mx-4">
-                  <div className="bg-white/[0.07] rounded px-3 py-1 text-white/20 text-xs flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#7FFFD4]/50 flex-shrink-0" />
-                    yourcompany.com
+            <div className="relative mb-16 max-w-3xl" style={{ height: '320px' }}>
+
+              {/* Dark mockup */}
+              <div
+                className="absolute inset-0 transition-all duration-700 ease-in-out"
+                style={{
+                  opacity: showLight ? 0.55 : 1,
+                  transform: showLight ? 'translate(10px, 10px) scale(0.97)' : 'translate(0,0) scale(1)',
+                  zIndex: showLight ? 0 : 10,
+                  boxShadow: '0 24px 80px rgba(26,18,8,0.15)',
+                  borderRadius: '12px',
+                }}
+              >
+                <div className="rounded-t-xl bg-[#1a1208] px-5 py-3 flex items-center gap-2">
+                  <div className="flex gap-1.5">
+                    <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-white/[0.06]" />
+                  </div>
+                  <div className="flex-1 mx-4">
+                    <div className="bg-white/[0.07] rounded px-3 py-1 text-white/20 text-xs flex items-center gap-2">
+                      <div className="w-1.5 h-1.5 rounded-full bg-[#7FFFD4]/50 flex-shrink-0" />
+                      yourcompany.com
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="rounded-b-xl bg-[#111111] p-8 sm:p-10">
-                <div className="w-20 h-1 bg-[#FAD6A5]/15 rounded-full mb-5" />
-                <div className="w-64 h-6 bg-[#FAD6A5]/20 rounded mb-2" />
-                <div className="w-44 h-6 bg-[#7FFFD4]/18 rounded mb-8" />
-                <div className="space-y-2 mb-8">
-                  <div className="w-52 h-1.5 bg-[#FAD6A5]/[0.07] rounded-full" />
-                  <div className="w-44 h-1.5 bg-[#FAD6A5]/[0.07] rounded-full" />
-                  <div className="w-48 h-1.5 bg-[#FAD6A5]/[0.07] rounded-full" />
+                <div className="rounded-b-xl bg-[#111111] p-8 sm:p-10">
+                  <div className="w-20 h-1 bg-[#FAD6A5]/15 rounded-full mb-5" />
+                  <div className="w-64 h-6 bg-[#FAD6A5]/20 rounded mb-2" />
+                  <div className="w-44 h-6 bg-[#7FFFD4]/18 rounded mb-8" />
+                  <div className="space-y-2 mb-8">
+                    <div className="w-52 h-1.5 bg-[#FAD6A5]/[0.07] rounded-full" />
+                    <div className="w-44 h-1.5 bg-[#FAD6A5]/[0.07] rounded-full" />
+                    <div className="w-48 h-1.5 bg-[#FAD6A5]/[0.07] rounded-full" />
+                  </div>
+                  <div className="w-28 h-7 bg-[#7FFFD4]/35 rounded" />
                 </div>
-                <div className="w-28 h-7 bg-[#7FFFD4]/35 rounded" />
               </div>
+
+              {/* Light mockup */}
+              <div
+                className="absolute inset-0 transition-all duration-700 ease-in-out"
+                style={{
+                  opacity: showLight ? 1 : 0.55,
+                  transform: showLight ? 'translate(0,0) scale(1)' : 'translate(10px, 10px) scale(0.97)',
+                  zIndex: showLight ? 10 : 0,
+                  boxShadow: '0 24px 80px rgba(26,18,8,0.10)',
+                  borderRadius: '12px',
+                }}
+              >
+                <div className="rounded-t-xl bg-[#e8ddd0] px-5 py-3 flex items-center gap-2">
+                  <div className="flex gap-1.5">
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#1a1208]/25" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#1a1208]/15" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#1a1208]/08" />
+                  </div>
+                  <div className="flex-1 mx-4">
+                    <div className="bg-[#1a1208]/[0.07] rounded px-3 py-1 text-[#1a1208]/30 text-xs flex items-center gap-2">
+                      <div className="w-1.5 h-1.5 rounded-full bg-[#2a7a5a]/60 flex-shrink-0" />
+                      yourcompany.com
+                    </div>
+                  </div>
+                </div>
+                <div className="rounded-b-xl bg-[#FDF6EC] p-8 sm:p-10">
+                  <div className="w-20 h-1 bg-[#1a1208]/15 rounded-full mb-5" />
+                  <div className="w-64 h-6 bg-[#1a1208]/18 rounded mb-2" />
+                  <div className="w-44 h-6 bg-[#2a7a5a]/20 rounded mb-8" />
+                  <div className="space-y-2 mb-8">
+                    <div className="w-52 h-1.5 bg-[#1a1208]/[0.08] rounded-full" />
+                    <div className="w-44 h-1.5 bg-[#1a1208]/[0.08] rounded-full" />
+                    <div className="w-48 h-1.5 bg-[#1a1208]/[0.08] rounded-full" />
+                  </div>
+                  <div className="w-28 h-7 bg-[#1a1208]/20 rounded" />
+                </div>
+              </div>
+
             </div>
           </RevealSection>
 
