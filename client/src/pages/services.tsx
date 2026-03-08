@@ -129,6 +129,21 @@ export default function Services() {
     return () => clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const attempt = (retries: number) => {
+      const el = document.getElementById(hash);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 100;
+        window.scrollTo({ top, behavior: "smooth" });
+      } else if (retries > 0) {
+        setTimeout(() => attempt(retries - 1), 150);
+      }
+    };
+    setTimeout(() => attempt(5), 100);
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#111111]" style={{ fontFamily: "'Inter', sans-serif" }}>
       <Nav />
