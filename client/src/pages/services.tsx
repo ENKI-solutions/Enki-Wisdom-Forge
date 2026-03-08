@@ -132,6 +132,7 @@ export default function Services() {
   useEffect(() => {
     const hash = window.location.hash.slice(1);
     if (!hash) return;
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     const attempt = (retries: number) => {
       const el = document.getElementById(hash);
       if (el) {
@@ -141,7 +142,7 @@ export default function Services() {
         setTimeout(() => attempt(retries - 1), 150);
       }
     };
-    setTimeout(() => attempt(5), 100);
+    setTimeout(() => attempt(5), 300);
   }, []);
 
   return (
