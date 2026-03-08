@@ -488,11 +488,9 @@ export default function Home() {
                   <p className="text-[#FAD6A5]/55 text-sm leading-relaxed mb-5">
                     {service.description}
                   </p>
-                  <Link href={service.href} data-testid={`link-service-learn-more-${i}`}>
-                    <span className="text-[#7FFFD4] text-sm font-medium hover:text-[#afffec] transition-colors cursor-pointer inline-flex items-center gap-1">
-                      Learn more <ArrowRight size={14} />
-                    </span>
-                  </Link>
+                  <a href={service.href} data-testid={`link-service-learn-more-${i}`} className="text-[#7FFFD4] text-sm font-medium hover:text-[#afffec] transition-colors cursor-pointer inline-flex items-center gap-1">
+                    Learn more <ArrowRight size={14} />
+                  </a>
                 </div>
               </RevealSection>
             ))}
